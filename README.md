@@ -120,4 +120,4 @@ npm run test:integration   # the real Codex CLI (on PATH, or CODEX_BIN) against 
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+MIT License. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Earlier history of this repository holds Codex help texts that are under the Apache License 2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)); NOTICE says which.

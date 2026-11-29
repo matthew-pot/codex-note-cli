@@ -1,7 +1,8 @@
-// Builds src/core/cliTable.ts from the help output of Codex CLI 0.172.0 (scripts/codex-help-0.172.0.json,
-// collected with `codex <command> --help`), limited to the commands in OpenAI's "Developer commands"
-// reference, plus the few that reference lists and this build of Codex hides or lacks (execpolicy, app,
-// macOS-only sandbox flags, flag aliases). Descriptions are not taken from Codex: they live in i18n-src/commands.
+// Builds src/core/cliTable.ts from the structure of Codex CLI 0.172.0's help output (scripts/codex-help-0.172.0.json:
+// command, subcommand, flag and argument names collected with `codex <command> --help`; Codex's own help
+// texts are not kept), limited to the commands in OpenAI's "Developer commands" reference, plus the few that
+// reference lists and this build of Codex hides or lacks (execpolicy, app, macOS-only sandbox flags, flag
+// aliases). Descriptions are not taken from Codex: they live in i18n-src/commands.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

@@ -12,9 +12,27 @@ the Codex CLI executable that is already installed on the user's computer
 interactive screen's pseudo-terminal is made by the Python already installed
 on the user's computer, from a small script of this project's own that is
 carried inside main.js. The protocol types used during development are
-generated from the installed Codex CLI and are erased at build time; if they
-are ever committed to the repository, they come from the Codex project
-(https://github.com/openai/codex), licensed under the Apache License 2.0.
+generated from the installed Codex CLI and are erased at build time.
+
+Material from Codex in this repository
+--------------------------------------
+Codex (https://github.com/openai/codex) is licensed under the Apache License,
+Version 2.0; a copy is in LICENSES/Apache-2.0.txt. Its NOTICE file reads, in
+the part that applies here:
+
+    OpenAI Codex
+
+    Copyright 2025 OpenAI
+
+- scripts/codex-help-0.172.0.json lists the command, subcommand, flag and
+  argument names shown by `codex <command> --help` in Codex CLI 0.172.0. It is
+  used only to build src/core/cliTable.ts, which holds names only. The command
+  and flag descriptions shown by the plugin are this project's own
+  (i18n-src/commands).
+- In the commit that published version 0.4.1 (tag 0.4.1), that file also held
+  Codex's own help texts, copied unchanged from the output of Codex CLI 0.172.0.
+  Those texts are part of Codex and remain under the Apache License 2.0, not
+  under this project's MIT License. They were removed in the following commit.
 
 The user-interface translations started from those of Claude Note CLI 0.5.1
 by the same author (MIT License).

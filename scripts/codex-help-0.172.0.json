@@ -1,6 +1,5 @@
 {
  "": {
-  "about": "Codex CLI",
   "subs": [
    "agents",
    "exec",
@@ -34,1094 +33,894 @@
     "e"
    ]
   },
+  "args": [
+   "[PROMPT]"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--remote",
     "short": null,
-    "value": "<ADDR>",
-    "about": "Connect the TUI to a remote app server endpoint."
+    "value": "<ADDR>"
    },
    {
     "long": "--remote-auth-token-env",
     "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Name of the environment variable containing the bearer token to send to a remote app"
+    "value": "<ENV_VAR>"
    },
    {
     "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": ""
    },
    {
     "long": "--image",
     "short": "-i",
-    "value": "<FILE>...",
-    "about": "Optional image(s) to attach to the initial prompt"
+    "value": "<FILE>..."
    },
    {
     "long": "--model",
     "short": "-m",
-    "value": "<MODEL>",
-    "about": "Model the agent should use"
+    "value": "<MODEL>"
    },
    {
     "long": "--oss",
     "short": null,
-    "value": "",
-    "about": "Use open-source provider"
+    "value": ""
    },
    {
     "long": "--local-provider",
     "short": null,
-    "value": "<OSS_PROVIDER>",
-    "about": "Specify which local provider to use (lmstudio or ollama). If not specified with --oss,"
+    "value": "<OSS_PROVIDER>"
    },
    {
     "long": "--profile",
     "short": "-p",
-    "value": "<CONFIG_PROFILE_V2>",
-    "about": "Layer $CODEX_HOME/<name>.config.toml on top of the base user config"
+    "value": "<CONFIG_PROFILE_V2>"
    },
    {
     "long": "--sandbox",
     "short": "-s",
-    "value": "<SANDBOX_MODE>",
-    "about": "Select the sandbox policy to use when executing model-generated shell commands"
+    "value": "<SANDBOX_MODE>"
    },
    {
     "long": "--approve-for-me",
     "short": null,
-    "value": "",
-    "about": "Route approval requests through automatic review using the workspace-write sandbox"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-approvals-and-sandbox",
     "short": null,
-    "value": "",
-    "about": "Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-hook-trust",
     "short": null,
-    "value": "",
-    "about": "Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS."
+    "value": ""
    },
    {
     "long": "--cd",
     "short": "-C",
-    "value": "<DIR>",
-    "about": "Tell the agent to use the specified directory as its working root"
+    "value": "<DIR>"
    },
    {
     "long": "--worktree",
     "short": null,
-    "value": "",
-    "about": "Run the session in a new managed Git worktree"
+    "value": ""
    },
    {
     "long": "--add-dir",
     "short": null,
-    "value": "<DIR>",
-    "about": "Additional directories that should be writable alongside the primary workspace"
+    "value": "<DIR>"
    },
    {
     "long": "--ask-for-approval",
     "short": "-a",
-    "value": "<APPROVAL_POLICY>",
-    "about": "Configure when the model requires human approval before executing a command"
+    "value": "<APPROVAL_POLICY>"
    },
    {
     "long": "--search",
     "short": null,
-    "value": "",
-    "about": "Enable live web search. When enabled, the native Responses `web_search` tool is available"
+    "value": ""
    },
    {
     "long": "--no-alt-screen",
     "short": null,
-    "value": "",
-    "about": "Disable alternate screen mode"
+    "value": ""
    },
    {
     "long": "--no-daemon",
     "short": null,
-    "value": "",
-    "about": "Run without the shared background server, even if it is already running"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    },
    {
     "long": "--version",
     "short": "-V",
-    "value": "",
-    "about": "Print version"
+    "value": ""
    }
-  ],
-  "args": [
-   "[PROMPT]"
-  ],
-  "usage": [
-   "Usage: codex [OPTIONS] [PROMPT]"
   ]
  },
  "agents": {
-  "about": "Open the agent command center to browse and switch sessions",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--no-daemon",
     "short": null,
-    "value": "",
-    "about": "Run the agents overview with an embedded app server"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--remote",
     "short": null,
-    "value": "<ADDR>",
-    "about": "Connect the TUI to a remote app server endpoint."
+    "value": "<ADDR>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--remote-auth-token-env",
     "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Name of the environment variable containing the bearer token to send to a remote app"
+    "value": "<ENV_VAR>"
    },
    {
     "long": "--cd",
     "short": "-C",
-    "value": "<DIR>",
-    "about": "Use this directory for new tasks on a remote server"
+    "value": "<DIR>"
    },
    {
     "long": "--no-alt-screen",
     "short": null,
-    "value": "",
-    "about": "Disable alternate screen mode"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex agents [OPTIONS]"
   ]
  },
  "exec": {
-  "about": "Run Codex non-interactively",
   "subs": [
    "resume",
    "fork",
    "review"
   ],
   "aliases": {},
+  "args": [
+   "[PROMPT]"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--remote",
     "short": null,
-    "value": "<ADDR>",
-    "about": "Connect to an existing app server"
+    "value": "<ADDR>"
    },
    {
     "long": "--remote-auth-token-env",
     "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Environment variable containing the remote WebSocket bearer token"
+    "value": "<ENV_VAR>"
    },
    {
     "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": ""
    },
    {
     "long": "--image",
     "short": "-i",
-    "value": "<FILE>...",
-    "about": "Optional image(s) to attach to the initial prompt"
+    "value": "<FILE>..."
    },
    {
     "long": "--model",
     "short": "-m",
-    "value": "<MODEL>",
-    "about": "Model the agent should use"
+    "value": "<MODEL>"
    },
    {
     "long": "--oss",
     "short": null,
-    "value": "",
-    "about": "Use open-source provider"
+    "value": ""
    },
    {
     "long": "--local-provider",
     "short": null,
-    "value": "<OSS_PROVIDER>",
-    "about": "Specify which local provider to use (lmstudio or ollama). If not specified with --oss,"
+    "value": "<OSS_PROVIDER>"
    },
    {
     "long": "--profile",
     "short": "-p",
-    "value": "<CONFIG_PROFILE_V2>",
-    "about": "Layer $CODEX_HOME/<name>.config.toml on top of the base user config"
+    "value": "<CONFIG_PROFILE_V2>"
    },
    {
     "long": "--sandbox",
     "short": "-s",
-    "value": "<SANDBOX_MODE>",
-    "about": "Select the sandbox policy to use when executing model-generated shell commands"
+    "value": "<SANDBOX_MODE>"
    },
    {
     "long": "--approve-for-me",
     "short": null,
-    "value": "",
-    "about": "Route approval requests through automatic review using the workspace-write sandbox"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-approvals-and-sandbox",
     "short": null,
-    "value": "",
-    "about": "Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-hook-trust",
     "short": null,
-    "value": "",
-    "about": "Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS."
+    "value": ""
    },
    {
     "long": "--cd",
     "short": "-C",
-    "value": "<DIR>",
-    "about": "Tell the agent to use the specified directory as its working root"
+    "value": "<DIR>"
    },
    {
     "long": "--worktree",
     "short": null,
-    "value": "",
-    "about": "Run the session in a new managed Git worktree"
+    "value": ""
    },
    {
     "long": "--add-dir",
     "short": null,
-    "value": "<DIR>",
-    "about": "Additional directories that should be writable alongside the primary workspace"
+    "value": "<DIR>"
    },
    {
     "long": "--thread-source",
     "short": null,
-    "value": "<SOURCE>",
-    "about": "Source classification for newly created or forked threads"
+    "value": "<SOURCE>"
    },
    {
     "long": "--cyber-access-program",
     "short": null,
-    "value": "<PROGRAM>",
-    "about": "Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to"
+    "value": "<PROGRAM>"
    },
    {
     "long": "--skip-git-repo-check",
     "short": null,
-    "value": "",
-    "about": "Allow running Codex outside a Git repository"
+    "value": ""
    },
    {
     "long": "--trust",
     "short": null,
-    "value": "",
-    "about": "Save trust for this project and future chats, including MCP commands outside the sandbox."
+    "value": ""
    },
    {
     "long": "--ephemeral",
     "short": null,
-    "value": "",
-    "about": "Run without persisting session files to disk"
+    "value": ""
    },
    {
     "long": "--ignore-user-config",
     "short": null,
-    "value": "",
-    "about": "Do not load `$CODEX_HOME/config.toml`; auth still uses `CODEX_HOME`"
+    "value": ""
    },
    {
     "long": "--ignore-rules",
     "short": null,
-    "value": "",
-    "about": "Do not load user or project execpolicy `.rules` files"
+    "value": ""
    },
    {
     "long": "--output-schema",
     "short": null,
-    "value": "<FILE>",
-    "about": "Path to a JSON Schema file describing the model's final response shape"
+    "value": "<FILE>"
    },
    {
     "long": "--color",
     "short": null,
-    "value": "<COLOR>",
-    "about": "Specifies color settings for use in the output"
+    "value": "<COLOR>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Print events to stdout as JSONL"
+    "value": ""
    },
    {
     "long": "--output-last-message",
     "short": "-o",
-    "value": "<FILE>",
-    "about": "Specifies file where the last message from the agent should be written"
+    "value": "<FILE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    },
    {
     "long": "--version",
     "short": "-V",
-    "value": "",
-    "about": "Print version"
+    "value": ""
    }
-  ],
-  "args": [
-   "[PROMPT]"
-  ],
-  "usage": [
-   "Usage: codex exec [OPTIONS] [PROMPT]"
   ]
  },
  "exec resume": {
-  "about": "Resume a previous session by id or pick the most recent with --last",
   "subs": [],
   "aliases": {},
-  "flags": [
-   {
-    "long": "--config",
-    "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
-   },
-   {
-    "long": "--last",
-    "short": null,
-    "value": "",
-    "about": "Resume the most recent recorded session (newest) without specifying an id"
-   },
-   {
-    "long": "--all",
-    "short": null,
-    "value": "",
-    "about": "Show all sessions (disables cwd filtering)"
-   },
-   {
-    "long": "--enable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
-   },
-   {
-    "long": "--disable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
-   },
-   {
-    "long": "--image",
-    "short": "-i",
-    "value": "<FILE>",
-    "about": "Optional image(s) to attach to the prompt sent after resuming"
-   },
-   {
-    "long": "--remote",
-    "short": null,
-    "value": "<ADDR>",
-    "about": "Connect to an existing app server"
-   },
-   {
-    "long": "--remote-auth-token-env",
-    "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Environment variable containing the remote WebSocket bearer token"
-   },
-   {
-    "long": "--strict-config",
-    "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
-   },
-   {
-    "long": "--model",
-    "short": "-m",
-    "value": "<MODEL>",
-    "about": "Model the agent should use"
-   },
-   {
-    "long": "--dangerously-bypass-approvals-and-sandbox",
-    "short": null,
-    "value": "",
-    "about": "Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY"
-   },
-   {
-    "long": "--dangerously-bypass-hook-trust",
-    "short": null,
-    "value": "",
-    "about": "Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS."
-   },
-   {
-    "long": "--worktree",
-    "short": null,
-    "value": "",
-    "about": "Run the session in a new managed Git worktree"
-   },
-   {
-    "long": "--thread-source",
-    "short": null,
-    "value": "<SOURCE>",
-    "about": "Source classification for newly created or forked threads"
-   },
-   {
-    "long": "--cyber-access-program",
-    "short": null,
-    "value": "<PROGRAM>",
-    "about": "Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to"
-   },
-   {
-    "long": "--skip-git-repo-check",
-    "short": null,
-    "value": "",
-    "about": "Allow running Codex outside a Git repository"
-   },
-   {
-    "long": "--trust",
-    "short": null,
-    "value": "",
-    "about": "Save trust for this project and future chats, including MCP commands outside the sandbox."
-   },
-   {
-    "long": "--ephemeral",
-    "short": null,
-    "value": "",
-    "about": "Run without persisting session files to disk"
-   },
-   {
-    "long": "--ignore-user-config",
-    "short": null,
-    "value": "",
-    "about": "Do not load `$CODEX_HOME/config.toml`; auth still uses `CODEX_HOME`"
-   },
-   {
-    "long": "--ignore-rules",
-    "short": null,
-    "value": "",
-    "about": "Do not load user or project execpolicy `.rules` files"
-   },
-   {
-    "long": "--output-schema",
-    "short": null,
-    "value": "<FILE>",
-    "about": "Path to a JSON Schema file describing the model's final response shape"
-   },
-   {
-    "long": "--json",
-    "short": null,
-    "value": "",
-    "about": "Print events to stdout as JSONL"
-   },
-   {
-    "long": "--output-last-message",
-    "short": "-o",
-    "value": "<FILE>",
-    "about": "Specifies file where the last message from the agent should be written"
-   },
-   {
-    "long": "--help",
-    "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
-   }
-  ],
   "args": [
    "[SESSION_ID]",
    "[PROMPT]"
   ],
-  "usage": [
-   "Usage: codex exec resume [OPTIONS] [SESSION_ID] [PROMPT]"
-  ]
- },
- "exec fork": {
-  "about": "Fork a previous session by id into a new session",
-  "subs": [],
-  "aliases": {},
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
+   },
+   {
+    "long": "--last",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--all",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--enable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--disable",
+    "short": null,
+    "value": "<FEATURE>"
    },
    {
     "long": "--image",
     "short": "-i",
-    "value": "<FILE>",
-    "about": "Optional image(s) to attach to the prompt sent after forking"
-   },
-   {
-    "long": "--enable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
-   },
-   {
-    "long": "--disable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FILE>"
    },
    {
     "long": "--remote",
     "short": null,
-    "value": "<ADDR>",
-    "about": "Connect to an existing app server"
+    "value": "<ADDR>"
    },
    {
     "long": "--remote-auth-token-env",
     "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Environment variable containing the remote WebSocket bearer token"
+    "value": "<ENV_VAR>"
    },
    {
     "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": ""
    },
    {
     "long": "--model",
     "short": "-m",
-    "value": "<MODEL>",
-    "about": "Model the agent should use"
+    "value": "<MODEL>"
    },
    {
     "long": "--dangerously-bypass-approvals-and-sandbox",
     "short": null,
-    "value": "",
-    "about": "Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-hook-trust",
     "short": null,
-    "value": "",
-    "about": "Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS."
+    "value": ""
    },
    {
     "long": "--worktree",
     "short": null,
-    "value": "",
-    "about": "Run the session in a new managed Git worktree"
+    "value": ""
    },
    {
     "long": "--thread-source",
     "short": null,
-    "value": "<SOURCE>",
-    "about": "Source classification for newly created or forked threads"
+    "value": "<SOURCE>"
    },
    {
     "long": "--cyber-access-program",
     "short": null,
-    "value": "<PROGRAM>",
-    "about": "Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to"
+    "value": "<PROGRAM>"
    },
    {
     "long": "--skip-git-repo-check",
     "short": null,
-    "value": "",
-    "about": "Allow running Codex outside a Git repository"
+    "value": ""
    },
    {
     "long": "--trust",
     "short": null,
-    "value": "",
-    "about": "Save trust for this project and future chats, including MCP commands outside the sandbox."
+    "value": ""
    },
    {
     "long": "--ephemeral",
     "short": null,
-    "value": "",
-    "about": "Run without persisting session files to disk"
+    "value": ""
    },
    {
     "long": "--ignore-user-config",
     "short": null,
-    "value": "",
-    "about": "Do not load `$CODEX_HOME/config.toml`; auth still uses `CODEX_HOME`"
+    "value": ""
    },
    {
     "long": "--ignore-rules",
     "short": null,
-    "value": "",
-    "about": "Do not load user or project execpolicy `.rules` files"
+    "value": ""
    },
    {
     "long": "--output-schema",
     "short": null,
-    "value": "<FILE>",
-    "about": "Path to a JSON Schema file describing the model's final response shape"
+    "value": "<FILE>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Print events to stdout as JSONL"
+    "value": ""
    },
    {
     "long": "--output-last-message",
     "short": "-o",
-    "value": "<FILE>",
-    "about": "Specifies file where the last message from the agent should be written"
+    "value": "<FILE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
+  ]
+ },
+ "exec fork": {
+  "subs": [],
+  "aliases": {},
   "args": [
    "<SESSION_ID>",
    "[PROMPT]"
   ],
-  "usage": [
-   "Usage: codex exec fork [OPTIONS] <SESSION_ID> [PROMPT]"
-  ]
- },
- "exec review": {
-  "about": "Run a code review against the current repository",
-  "subs": [],
-  "aliases": {},
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
-    "long": "--uncommitted",
-    "short": null,
-    "value": "",
-    "about": "Review staged, unstaged, and untracked changes"
-   },
-   {
-    "long": "--base",
-    "short": null,
-    "value": "<BRANCH>",
-    "about": "Review changes against the given base branch"
+    "long": "--image",
+    "short": "-i",
+    "value": "<FILE>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
-   },
-   {
-    "long": "--commit",
-    "short": null,
-    "value": "<SHA>",
-    "about": "Review the changes introduced by a commit"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--remote",
     "short": null,
-    "value": "<ADDR>",
-    "about": "Connect to an existing app server"
-   },
-   {
-    "long": "--title",
-    "short": null,
-    "value": "<TITLE>",
-    "about": "Optional commit title to display in the review summary"
+    "value": "<ADDR>"
    },
    {
     "long": "--remote-auth-token-env",
     "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Environment variable containing the remote WebSocket bearer token"
+    "value": "<ENV_VAR>"
    },
    {
     "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": ""
    },
    {
     "long": "--model",
     "short": "-m",
-    "value": "<MODEL>",
-    "about": "Model the agent should use"
+    "value": "<MODEL>"
    },
    {
     "long": "--dangerously-bypass-approvals-and-sandbox",
     "short": null,
-    "value": "",
-    "about": "Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-hook-trust",
     "short": null,
-    "value": "",
-    "about": "Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS."
+    "value": ""
    },
    {
     "long": "--worktree",
     "short": null,
-    "value": "",
-    "about": "Run the session in a new managed Git worktree"
+    "value": ""
    },
    {
     "long": "--thread-source",
     "short": null,
-    "value": "<SOURCE>",
-    "about": "Source classification for newly created or forked threads"
+    "value": "<SOURCE>"
    },
    {
     "long": "--cyber-access-program",
     "short": null,
-    "value": "<PROGRAM>",
-    "about": "Request an experimental Cyber access program for this turn (OpenAI provider only). Omit to"
+    "value": "<PROGRAM>"
    },
    {
     "long": "--skip-git-repo-check",
     "short": null,
-    "value": "",
-    "about": "Allow running Codex outside a Git repository"
+    "value": ""
    },
    {
     "long": "--trust",
     "short": null,
-    "value": "",
-    "about": "Save trust for this project and future chats, including MCP commands outside the sandbox."
+    "value": ""
    },
    {
     "long": "--ephemeral",
     "short": null,
-    "value": "",
-    "about": "Run without persisting session files to disk"
+    "value": ""
    },
    {
     "long": "--ignore-user-config",
     "short": null,
-    "value": "",
-    "about": "Do not load `$CODEX_HOME/config.toml`; auth still uses `CODEX_HOME`"
+    "value": ""
    },
    {
     "long": "--ignore-rules",
     "short": null,
-    "value": "",
-    "about": "Do not load user or project execpolicy `.rules` files"
+    "value": ""
    },
    {
     "long": "--output-schema",
     "short": null,
-    "value": "<FILE>",
-    "about": "Path to a JSON Schema file describing the model's final response shape"
+    "value": "<FILE>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Print events to stdout as JSONL"
+    "value": ""
    },
    {
     "long": "--output-last-message",
     "short": "-o",
-    "value": "<FILE>",
-    "about": "Specifies file where the last message from the agent should be written"
+    "value": "<FILE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
+  ]
+ },
+ "exec review": {
+  "subs": [],
+  "aliases": {},
   "args": [
    "[PROMPT]"
   ],
-  "usage": [
-   "Usage: codex exec review [OPTIONS] [PROMPT]"
-  ]
- },
- "review": {
-  "about": "Run a code review non-interactively",
-  "subs": [],
-  "aliases": {},
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
-   },
-   {
-    "long": "--strict-config",
-    "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
-   },
-   {
-    "long": "--enable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
-   },
-   {
-    "long": "--trust",
-    "short": null,
-    "value": "",
-    "about": "Save trust for this project and future chats, including MCP commands outside the sandbox."
-   },
-   {
-    "long": "--disable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<key=value>"
    },
    {
     "long": "--uncommitted",
     "short": null,
-    "value": "",
-    "about": "Review staged, unstaged, and untracked changes"
+    "value": ""
    },
    {
     "long": "--base",
     "short": null,
-    "value": "<BRANCH>",
-    "about": "Review changes against the given base branch"
+    "value": "<BRANCH>"
+   },
+   {
+    "long": "--enable",
+    "short": null,
+    "value": "<FEATURE>"
    },
    {
     "long": "--commit",
     "short": null,
-    "value": "<SHA>",
-    "about": "Review the changes introduced by a commit"
+    "value": "<SHA>"
+   },
+   {
+    "long": "--disable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--remote",
+    "short": null,
+    "value": "<ADDR>"
    },
    {
     "long": "--title",
     "short": null,
-    "value": "<TITLE>",
-    "about": "Optional commit title to display in the review summary"
+    "value": "<TITLE>"
+   },
+   {
+    "long": "--remote-auth-token-env",
+    "short": null,
+    "value": "<ENV_VAR>"
+   },
+   {
+    "long": "--strict-config",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--model",
+    "short": "-m",
+    "value": "<MODEL>"
+   },
+   {
+    "long": "--dangerously-bypass-approvals-and-sandbox",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--dangerously-bypass-hook-trust",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--worktree",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--thread-source",
+    "short": null,
+    "value": "<SOURCE>"
+   },
+   {
+    "long": "--cyber-access-program",
+    "short": null,
+    "value": "<PROGRAM>"
+   },
+   {
+    "long": "--skip-git-repo-check",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--trust",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--ephemeral",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--ignore-user-config",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--ignore-rules",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--output-schema",
+    "short": null,
+    "value": "<FILE>"
+   },
+   {
+    "long": "--json",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--output-last-message",
+    "short": "-o",
+    "value": "<FILE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
+  ]
+ },
+ "review": {
+  "subs": [],
+  "aliases": {},
   "args": [
    "[PROMPT]"
   ],
-  "usage": [
-   "Usage: codex review [OPTIONS] [PROMPT]"
+  "flags": [
+   {
+    "long": "--config",
+    "short": "-c",
+    "value": "<key=value>"
+   },
+   {
+    "long": "--strict-config",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--enable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--trust",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--disable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--uncommitted",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--base",
+    "short": null,
+    "value": "<BRANCH>"
+   },
+   {
+    "long": "--commit",
+    "short": null,
+    "value": "<SHA>"
+   },
+   {
+    "long": "--title",
+    "short": null,
+    "value": "<TITLE>"
+   },
+   {
+    "long": "--help",
+    "short": "-h",
+    "value": ""
+   }
   ]
  },
  "login": {
-  "about": "Manage login",
   "subs": [
    "status"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--with-api-key",
     "short": null,
-    "value": "",
-    "about": "Read the API key from stdin (e.g. `printenv OPENAI_API_KEY | codex login --with-api-key`)"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--with-access-token",
     "short": null,
-    "value": "",
-    "about": "Read the access token from stdin (e.g. `printenv CODEX_ACCESS_TOKEN | codex login"
+    "value": ""
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--device-auth",
     "short": null,
-    "value": "",
-    "about": ""
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex login [OPTIONS] [COMMAND]"
   ]
  },
  "login status": {
-  "about": "Show login status",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex login status [OPTIONS]"
   ]
  },
  "logout": {
-  "about": "Remove stored authentication credentials",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex logout [OPTIONS]"
   ]
  },
  "mcp": {
-  "about": "Manage external MCP servers for Codex",
   "subs": [
    "list",
    "get",
@@ -1131,332 +930,264 @@
    "logout"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex mcp [OPTIONS] <COMMAND>"
   ]
  },
  "mcp list": {
-  "about": "Usage: codex mcp list [OPTIONS]",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Output the configured servers as JSON"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex mcp list [OPTIONS]"
   ]
  },
  "mcp get": {
-  "about": "Usage: codex mcp get [OPTIONS] <NAME>",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<NAME>"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Output the server configuration as JSON"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<NAME>"
-  ],
-  "usage": [
-   "Usage: codex mcp get [OPTIONS] <NAME>"
   ]
  },
  "mcp add": {
-  "about": "Usage: codex mcp add [OPTIONS] <NAME> (--url <URL> | -- <COMMAND>...)",
   "subs": [],
   "aliases": {},
-  "flags": [
-   {
-    "long": "--config",
-    "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
-   },
-   {
-    "long": "--env",
-    "short": null,
-    "value": "<KEY=VALUE>",
-    "about": "Environment variables to set when launching the server. Only valid with stdio servers"
-   },
-   {
-    "long": "--enable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
-   },
-   {
-    "long": "--url",
-    "short": null,
-    "value": "<URL>",
-    "about": "URL for a streamable HTTP MCP server"
-   },
-   {
-    "long": "--bearer-token-env-var",
-    "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Optional environment variable to read for a bearer token. Only valid with streamable HTTP"
-   },
-   {
-    "long": "--disable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
-   },
-   {
-    "long": "--oauth-client-id",
-    "short": null,
-    "value": "<CLIENT_ID>",
-    "about": "Optional OAuth client identifier to use for this MCP server"
-   },
-   {
-    "long": "--oauth-client-secret",
-    "short": null,
-    "value": "<CLIENT_SECRET>",
-    "about": "Optional OAuth client secret for the pre-registered client"
-   },
-   {
-    "long": "--oauth-client-registration",
-    "short": null,
-    "value": "<AUTO|CIMD|DCR>",
-    "about": "OAuth client-registration strategy for the immediate login only"
-   },
-   {
-    "long": "--oauth-resource",
-    "short": null,
-    "value": "<RESOURCE>",
-    "about": "Optional OAuth resource parameter to include during MCP login"
-   },
-   {
-    "long": "--help",
-    "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
-   }
-  ],
   "args": [
    "<NAME>",
    "[COMMAND]..."
   ],
-  "usage": [
-   "Usage: codex mcp add [OPTIONS] <NAME> (--url <URL> | -- <COMMAND>...)"
-  ]
- },
- "mcp remove": {
-  "about": "Usage: codex mcp remove [OPTIONS] <NAME>",
-  "subs": [],
-  "aliases": {},
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
+   },
+   {
+    "long": "--env",
+    "short": null,
+    "value": "<KEY=VALUE>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--url",
+    "short": null,
+    "value": "<URL>"
+   },
+   {
+    "long": "--bearer-token-env-var",
+    "short": null,
+    "value": "<ENV_VAR>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
-    "long": "--help",
-    "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
-   }
-  ],
-  "args": [
-   "<NAME>"
-  ],
-  "usage": [
-   "Usage: codex mcp remove [OPTIONS] <NAME>"
-  ]
- },
- "mcp login": {
-  "about": "Usage: codex mcp login [OPTIONS] <NAME>",
-  "subs": [],
-  "aliases": {},
-  "flags": [
-   {
-    "long": "--config",
-    "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
-   },
-   {
-    "long": "--no-browser",
+    "long": "--oauth-client-id",
     "short": null,
-    "value": "",
-    "about": "Print the authorization URL and accept the callback URL without opening a browser"
+    "value": "<CLIENT_ID>"
    },
    {
-    "long": "--enable",
+    "long": "--oauth-client-secret",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
-   },
-   {
-    "long": "--scopes",
-    "short": null,
-    "value": "<SCOPE,SCOPE>",
-    "about": "Comma-separated list of OAuth scopes to request"
-   },
-   {
-    "long": "--disable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<CLIENT_SECRET>"
    },
    {
     "long": "--oauth-client-registration",
     "short": null,
-    "value": "<AUTO|CIMD|DCR>",
-    "about": "OAuth client-registration strategy for this login only"
+    "value": "<AUTO|CIMD|DCR>"
+   },
+   {
+    "long": "--oauth-resource",
+    "short": null,
+    "value": "<RESOURCE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
+  ]
+ },
+ "mcp remove": {
+  "subs": [],
+  "aliases": {},
   "args": [
    "<NAME>"
   ],
-  "usage": [
-   "Usage: codex mcp login [OPTIONS] <NAME>"
-  ]
- },
- "mcp logout": {
-  "about": "Usage: codex mcp logout [OPTIONS] <NAME>",
-  "subs": [],
-  "aliases": {},
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
+  ]
+ },
+ "mcp login": {
+  "subs": [],
+  "aliases": {},
   "args": [
    "<NAME>"
   ],
-  "usage": [
-   "Usage: codex mcp logout [OPTIONS] <NAME>"
+  "flags": [
+   {
+    "long": "--config",
+    "short": "-c",
+    "value": "<key=value>"
+   },
+   {
+    "long": "--no-browser",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--enable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--scopes",
+    "short": null,
+    "value": "<SCOPE,SCOPE>"
+   },
+   {
+    "long": "--disable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--oauth-client-registration",
+    "short": null,
+    "value": "<AUTO|CIMD|DCR>"
+   },
+   {
+    "long": "--help",
+    "short": "-h",
+    "value": ""
+   }
+  ]
+ },
+ "mcp logout": {
+  "subs": [],
+  "aliases": {},
+  "args": [
+   "<NAME>"
+  ],
+  "flags": [
+   {
+    "long": "--config",
+    "short": "-c",
+    "value": "<key=value>"
+   },
+   {
+    "long": "--enable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--disable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--help",
+    "short": "-h",
+    "value": ""
+   }
   ]
  },
  "plugin": {
-  "about": "Manage Codex plugins",
   "subs": [
    "add",
    "list",
@@ -1464,141 +1195,112 @@
    "remove"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex plugin [OPTIONS] <COMMAND>"
   ]
  },
  "plugin add": {
-  "about": "Install a plugin from a configured or remote marketplace.",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<PLUGIN"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--marketplace",
     "short": "-m",
-    "value": "<MARKETPLACE>",
-    "about": "Marketplace name to use when PLUGIN does not include @MARKETPLACE"
+    "value": "<MARKETPLACE>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Output install result as JSON"
+    "value": ""
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<PLUGIN"
-  ],
-  "usage": [
-   "Usage: codex plugin add [OPTIONS] <PLUGIN[@MARKETPLACE]>"
   ]
  },
  "plugin list": {
-  "about": "List plugins available from configured and remote marketplaces",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--marketplace",
     "short": "-m",
-    "value": "<MARKETPLACE>",
-    "about": "Only list plugins from this marketplace name"
+    "value": "<MARKETPLACE>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Output plugin list as JSON"
+    "value": ""
    },
    {
     "long": "--available",
     "short": null,
-    "value": "",
-    "about": "Include uninstalled marketplace plugins in the JSON output"
+    "value": ""
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex plugin list [OPTIONS]"
   ]
  },
  "plugin marketplace": {
-  "about": "Add, list, upgrade, or remove configured plugin marketplaces",
   "subs": [
    "add",
    "list",
@@ -1606,270 +1308,214 @@
    "remove"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex plugin marketplace [OPTIONS] <COMMAND>"
   ]
  },
  "plugin marketplace add": {
-  "about": "Add a local or Git marketplace to the configured marketplace sources",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<SOURCE>"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--ref",
     "short": null,
-    "value": "<REF>",
-    "about": "Git ref to fetch for Git marketplace sources"
+    "value": "<REF>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--sparse",
     "short": null,
-    "value": "<PATH>",
-    "about": "Sparse checkout path for Git marketplace sources. Can be repeated"
+    "value": "<PATH>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Output add result as JSON"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<SOURCE>"
-  ],
-  "usage": [
-   "Usage: codex plugin marketplace add [OPTIONS] <SOURCE>"
   ]
  },
  "plugin marketplace list": {
-  "about": "List plugin marketplaces Codex is currently considering and their roots",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Output marketplace list as JSON"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex plugin marketplace list [OPTIONS]"
   ]
  },
  "plugin marketplace upgrade": {
-  "about": "Refresh configured Git marketplace snapshots.",
   "subs": [],
   "aliases": {},
-  "flags": [
-   {
-    "long": "--config",
-    "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
-   },
-   {
-    "long": "--json",
-    "short": null,
-    "value": "",
-    "about": "Output upgrade result as JSON"
-   },
-   {
-    "long": "--enable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
-   },
-   {
-    "long": "--disable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
-   },
-   {
-    "long": "--help",
-    "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
-   }
-  ],
   "args": [
    "[MARKETPLACE_NAME]"
   ],
-  "usage": [
-   "Usage: codex plugin marketplace upgrade [OPTIONS] [MARKETPLACE_NAME]"
-  ]
- },
- "plugin marketplace remove": {
-  "about": "Remove a configured marketplace source by name",
-  "subs": [],
-  "aliases": {},
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Output remove result as JSON"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
+  ]
+ },
+ "plugin marketplace remove": {
+  "subs": [],
+  "aliases": {},
   "args": [
    "<MARKETPLACE_NAME>"
   ],
-  "usage": [
-   "Usage: codex plugin marketplace remove [OPTIONS] <MARKETPLACE_NAME>"
-  ]
- },
- "plugin remove": {
-  "about": "Uninstall a plugin and remove its local cache.",
-  "subs": [],
-  "aliases": {},
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
+   },
+   {
+    "long": "--json",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--enable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--disable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--help",
+    "short": "-h",
+    "value": ""
+   }
+  ]
+ },
+ "plugin remove": {
+  "subs": [],
+  "aliases": {},
+  "args": [
+   "<PLUGIN"
+  ],
+  "flags": [
+   {
+    "long": "--config",
+    "short": "-c",
+    "value": "<key=value>"
    },
    {
     "long": "--marketplace",
     "short": "-m",
-    "value": "<MARKETPLACE>",
-    "about": "Marketplace name to use when PLUGIN does not include @MARKETPLACE"
+    "value": "<MARKETPLACE>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Output remove result as JSON"
+    "value": ""
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<PLUGIN"
-  ],
-  "usage": [
-   "Usage: codex plugin remove [OPTIONS] <PLUGIN[@MARKETPLACE]>"
   ]
  },
  "app-server": {
-  "about": "[experimental] Run the app server or related tooling",
   "subs": [
    "daemon",
    "proxy",
@@ -1877,135 +1523,111 @@
    "generate-json-schema"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--startup-sign-out",
     "short": null,
-    "value": "",
-    "about": "Sign out using the managed auth path before loading fresh startup requirements"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--print-startup-config",
     "short": null,
-    "value": "",
-    "about": "Validate configuration and print requirements as JSON without starting the app server"
+    "value": ""
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--startup-client-info",
     "short": null,
-    "value": "<STARTUP_CLIENT_INFO>",
-    "about": "ClientInfo JSON used for configuration/auth request identity"
+    "value": "<STARTUP_CLIENT_INFO>"
    },
    {
     "long": "--cloud-skills-snapshot",
     "short": null,
-    "value": "<PATH>",
-    "about": "Load frozen cloud skills from a JSON snapshot instead of a live skill service"
+    "value": "<PATH>"
    },
    {
     "long": "--code-mode-host",
     "short": null,
-    "value": "<URL>",
-    "about": "Connect to a remote code-mode host instead of starting a local host"
+    "value": "<URL>"
    },
    {
     "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": ""
    },
    {
     "long": "--listen",
     "short": null,
-    "value": "<URL>",
-    "about": "Transport endpoint URL. Supported values: `stdio://` (default), `unix://`, `unix://PATH`,"
+    "value": "<URL>"
    },
    {
     "long": "--stdio",
     "short": null,
-    "value": "",
-    "about": "Use stdio as the transport (equivalent to `--listen stdio://`)"
+    "value": ""
    },
    {
     "long": "--analytics-default-enabled",
     "short": null,
-    "value": "",
-    "about": "Controls whether analytics are enabled by default."
+    "value": ""
    },
    {
     "long": "--ws-auth",
     "short": null,
-    "value": "<MODE>",
-    "about": "Authentication mode for incoming WebSocket connections"
+    "value": "<MODE>"
    },
    {
     "long": "--ws-token-file",
     "short": null,
-    "value": "<PATH>",
-    "about": "Absolute path to the capability-token file"
+    "value": "<PATH>"
    },
    {
     "long": "--ws-token-sha256",
     "short": null,
-    "value": "<HEX>",
-    "about": "Hex-encoded SHA-256 digest of the capability token"
+    "value": "<HEX>"
    },
    {
     "long": "--ws-shared-secret-file",
     "short": null,
-    "value": "<PATH>",
-    "about": "Absolute path to the shared secret file for signed JWT bearer tokens"
+    "value": "<PATH>"
    },
    {
     "long": "--ws-issuer",
     "short": null,
-    "value": "<ISSUER>",
-    "about": "Expected issuer for signed JWT bearer tokens"
+    "value": "<ISSUER>"
    },
    {
     "long": "--ws-audience",
     "short": null,
-    "value": "<AUDIENCE>",
-    "about": "Expected audience for signed JWT bearer tokens"
+    "value": "<AUDIENCE>"
    },
    {
     "long": "--ws-max-clock-skew-seconds",
     "short": null,
-    "value": "<SECONDS>",
-    "about": "Maximum clock skew when validating signed JWT bearer tokens"
+    "value": "<SECONDS>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server [OPTIONS] [COMMAND]"
   ]
  },
  "app-server daemon": {
-  "about": "Manage the local app-server daemon",
   "subs": [
    "bootstrap",
    "start",
@@ -2017,2067 +1639,1653 @@
    "version"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server daemon [OPTIONS] <COMMAND>"
   ]
  },
  "app-server daemon bootstrap": {
-  "about": "Install durable local app-server management for SSH-driven use",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--remote-control",
     "short": null,
-    "value": "",
-    "about": "Launch the managed app-server with remote control enabled"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server daemon bootstrap [OPTIONS]"
   ]
  },
  "app-server daemon start": {
-  "about": "Start the local app server daemon if it is not already running",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server daemon start [OPTIONS]"
   ]
  },
  "app-server daemon restart": {
-  "about": "Restart the local app server daemon",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server daemon restart [OPTIONS]"
   ]
  },
  "app-server daemon update": {
-  "about": "Update the daemon package (may interrupt running work)",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--from-cli",
     "short": null,
-    "value": "",
-    "about": "Copy and pin this CLI package"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--yes",
     "short": "-y",
-    "value": "",
-    "about": "Confirm replacing the daemon package without an interactive prompt"
+    "value": ""
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server daemon update [OPTIONS]"
   ]
  },
  "app-server daemon enable-remote-control": {
-  "about": "Enable remote control for future starts and a currently running managed daemon",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server daemon enable-remote-control [OPTIONS]"
   ]
  },
  "app-server daemon disable-remote-control": {
-  "about": "Disable remote control for future starts and a currently running managed daemon",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server daemon disable-remote-control [OPTIONS]"
   ]
  },
  "app-server daemon stop": {
-  "about": "Stop the local app server daemon",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server daemon stop [OPTIONS]"
   ]
  },
  "app-server daemon version": {
-  "about": "Print local CLI and running app-server versions as JSON",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server daemon version [OPTIONS]"
   ]
  },
  "app-server proxy": {
-  "about": "Proxy stdio bytes to the running app-server control socket",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--sock",
     "short": null,
-    "value": "<SOCKET_PATH>",
-    "about": "Path to the app-server Unix domain socket to connect to"
+    "value": "<SOCKET_PATH>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server proxy [OPTIONS]"
   ]
  },
  "app-server generate-ts": {
-  "about": "[experimental] Generate TypeScript bindings for the app server protocol",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--out",
     "short": "-o",
-    "value": "<DIR>",
-    "about": "Output directory where .ts files will be written"
+    "value": "<DIR>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--prettier",
     "short": "-p",
-    "value": "<PRETTIER_BIN>",
-    "about": "Optional path to the Prettier executable to format generated files"
+    "value": "<PRETTIER_BIN>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--experimental",
     "short": null,
-    "value": "",
-    "about": "Include experimental methods and fields in the generated output"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server generate-ts [OPTIONS] --out <DIR>"
   ]
  },
  "app-server generate-json-schema": {
-  "about": "[experimental] Generate JSON Schema for the app server protocol",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--out",
     "short": "-o",
-    "value": "<DIR>",
-    "about": "Output directory where the schema bundle will be written"
+    "value": "<DIR>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--experimental",
     "short": null,
-    "value": "",
-    "about": "Include experimental methods and fields in the generated output"
+    "value": ""
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex app-server generate-json-schema [OPTIONS] --out <DIR>"
   ]
  },
  "remote-control": {
-  "about": "[experimental] Manage the app-server daemon with remote control enabled",
   "subs": [
    "start",
    "stop",
    "pair"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Emit machine-readable JSON"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--no-daemon",
     "short": null,
-    "value": "",
-    "about": "Run an embedded app-server in the foreground until Ctrl-C"
+    "value": ""
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex remote-control [OPTIONS] [COMMAND]"
   ]
  },
  "remote-control start": {
-  "about": "Start the app-server daemon with remote control enabled",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Emit machine-readable JSON"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex remote-control start [OPTIONS]"
   ]
  },
  "remote-control stop": {
-  "about": "Stop the app-server daemon",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Emit machine-readable JSON"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex remote-control stop [OPTIONS]"
   ]
  },
  "remote-control pair": {
-  "about": "Create and print a short-lived manual pairing code",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Emit machine-readable JSON"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex remote-control pair [OPTIONS]"
   ]
  },
  "completion": {
-  "about": "Generate shell completion scripts",
   "subs": [],
   "aliases": {},
-  "flags": [
-   {
-    "long": "--config",
-    "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
-   },
-   {
-    "long": "--enable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
-   },
-   {
-    "long": "--disable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
-   },
-   {
-    "long": "--help",
-    "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
-   }
-  ],
   "args": [
    "[SHELL]"
   ],
-  "usage": [
-   "Usage: codex completion [OPTIONS] [SHELL]"
-  ]
- },
- "update": {
-  "about": "Update Codex to the latest version",
-  "subs": [],
-  "aliases": {},
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex update [OPTIONS]"
   ]
  },
- "doctor": {
-  "about": "Diagnose local Codex installation, config, auth, and runtime health",
+ "update": {
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--disable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--help",
+    "short": "-h",
+    "value": ""
+   }
+  ]
+ },
+ "doctor": {
+  "subs": [],
+  "aliases": {},
+  "args": [],
+  "flags": [
+   {
+    "long": "--config",
+    "short": "-c",
+    "value": "<key=value>"
+   },
+   {
+    "long": "--enable",
+    "short": null,
+    "value": "<FEATURE>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Emit a redacted machine-readable report"
+    "value": ""
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--network-only",
     "short": null,
-    "value": "",
-    "about": "Run config, network environment, provider HTTP, and Responses WebSocket checks"
+    "value": ""
    },
    {
     "long": "--summary",
     "short": null,
-    "value": "",
-    "about": "Only show grouped check rows and the final count summary"
+    "value": ""
    },
    {
     "long": "--all",
     "short": null,
-    "value": "",
-    "about": "Expand long lists in detailed human output"
+    "value": ""
    },
    {
     "long": "--no-color",
     "short": null,
-    "value": "",
-    "about": "Disable ANSI color in human output"
+    "value": ""
    },
    {
     "long": "--ascii",
     "short": null,
-    "value": "",
-    "about": "Use ASCII status labels and separators in human output"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex doctor [OPTIONS]"
   ]
  },
  "sandbox": {
-  "about": "Run commands within a Codex-provided sandbox",
   "subs": [
    "uninstall"
   ],
   "aliases": {},
+  "args": [
+   "[COMMAND]..."
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--transparent-tcp",
     "short": null,
-    "value": "",
-    "about": "Route outbound TCP through the managed SOCKS proxy"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--sandbox-state-json",
     "short": null,
-    "value": "<JSON>",
-    "about": "Opaque JSON value from `codex/sandbox-state` to apply directly"
+    "value": "<JSON>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--sandbox-state-readable-root",
     "short": null,
-    "value": "<SANDBOX_STATE_READABLE_ROOT>",
-    "about": "Add a readable root to the supplied sandbox state. Repeat for multiple roots"
+    "value": "<SANDBOX_STATE_READABLE_ROOT>"
    },
    {
     "long": "--sandbox-state-disable-network",
     "short": null,
-    "value": "",
-    "about": "Disable direct network access in the supplied sandbox state"
+    "value": ""
    },
    {
     "long": "--permission-profile",
     "short": "-P",
-    "value": "<NAME>",
-    "about": "Named permissions profile to apply from the active configuration stack"
+    "value": "<NAME>"
    },
    {
     "long": "--profile",
     "short": "-p",
-    "value": "<CONFIG_PROFILE>",
-    "about": "Layer $CODEX_HOME/<name>.config.toml on top of the base user config"
+    "value": "<CONFIG_PROFILE>"
    },
    {
     "long": "--cd",
     "short": "-C",
-    "value": "<DIR>",
-    "about": "Working directory used for profile resolution and command execution"
+    "value": "<DIR>"
    },
    {
     "long": "--include-managed-config",
     "short": null,
-    "value": "",
-    "about": "Include managed requirements while resolving an explicit permissions profile"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "[COMMAND]..."
-  ],
-  "usage": [
-   "Usage: codex sandbox [OPTIONS] [COMMAND]... [COMMAND]"
   ]
  },
  "sandbox uninstall": {
-  "about": "Remove the legacy Windows sandbox's machine-wide accounts and network rules",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex sandbox uninstall [OPTIONS]"
   ]
  },
  "debug": {
-  "about": "Debugging tools",
   "subs": [
    "models",
    "app-server",
    "prompt-input"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex debug [OPTIONS] <COMMAND>"
   ]
  },
  "debug models": {
-  "about": "Render the raw model catalog as JSON",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--bundled",
     "short": null,
-    "value": "",
-    "about": "Skip refresh and dump only the bundled catalog shipped with this binary"
+    "value": ""
    },
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex debug models [OPTIONS]"
   ]
  },
  "debug app-server": {
-  "about": "Tooling: helps debug the app server",
   "subs": [
    "send-message-v2"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex debug app-server [OPTIONS] <COMMAND>"
   ]
  },
  "debug app-server send-message-v2": {
-  "about": "Usage: codex debug app-server send-message-v2 [OPTIONS] <USER_MESSAGE>",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<USER_MESSAGE>"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<USER_MESSAGE>"
-  ],
-  "usage": [
-   "Usage: codex debug app-server send-message-v2 [OPTIONS] <USER_MESSAGE>"
   ]
  },
  "debug prompt-input": {
-  "about": "Render the model-visible prompt input list as JSON",
   "subs": [],
   "aliases": {},
+  "args": [
+   "[PROMPT]"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--image",
     "short": "-i",
-    "value": "<FILE>...",
-    "about": "Optional image(s) to attach to the user prompt"
+    "value": "<FILE>..."
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "[PROMPT]"
-  ],
-  "usage": [
-   "Usage: codex debug prompt-input [OPTIONS] [PROMPT]"
   ]
  },
  "apply": {
-  "about": "Apply the latest diff produced by Codex agent as a `git apply` to your local working tree",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<TASK_ID>"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<TASK_ID>"
-  ],
-  "usage": [
-   "Usage: codex apply [OPTIONS] <TASK_ID>"
   ]
  },
  "resume": {
-  "about": "Resume a previous interactive session (picker by default; use --last to continue the most recent)",
   "subs": [],
   "aliases": {},
+  "args": [
+   "[SESSION_ID]",
+   "[PROMPT]"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--last",
     "short": null,
-    "value": "",
-    "about": "Continue the most recent session without showing the picker"
+    "value": ""
    },
    {
     "long": "--all",
     "short": null,
-    "value": "",
-    "about": "Show all sessions (disables cwd filtering and shows CWD column)"
+    "value": ""
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--include-non-interactive",
     "short": null,
-    "value": "",
-    "about": "Include non-interactive sessions in the resume picker and --last selection"
+    "value": ""
    },
    {
     "long": "--remote",
     "short": null,
-    "value": "<ADDR>",
-    "about": "Connect the TUI to a remote app server endpoint."
+    "value": "<ADDR>"
    },
    {
     "long": "--remote-auth-token-env",
     "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Name of the environment variable containing the bearer token to send to a remote app"
+    "value": "<ENV_VAR>"
    },
    {
     "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": ""
    },
    {
     "long": "--image",
     "short": "-i",
-    "value": "<FILE>...",
-    "about": "Optional image(s) to attach to the initial prompt"
+    "value": "<FILE>..."
    },
    {
     "long": "--model",
     "short": "-m",
-    "value": "<MODEL>",
-    "about": "Model the agent should use"
+    "value": "<MODEL>"
    },
    {
     "long": "--oss",
     "short": null,
-    "value": "",
-    "about": "Use open-source provider"
+    "value": ""
    },
    {
     "long": "--local-provider",
     "short": null,
-    "value": "<OSS_PROVIDER>",
-    "about": "Specify which local provider to use (lmstudio or ollama). If not specified with --oss,"
+    "value": "<OSS_PROVIDER>"
    },
    {
     "long": "--profile",
     "short": "-p",
-    "value": "<CONFIG_PROFILE_V2>",
-    "about": "Layer $CODEX_HOME/<name>.config.toml on top of the base user config"
+    "value": "<CONFIG_PROFILE_V2>"
    },
    {
     "long": "--sandbox",
     "short": "-s",
-    "value": "<SANDBOX_MODE>",
-    "about": "Select the sandbox policy to use when executing model-generated shell commands"
+    "value": "<SANDBOX_MODE>"
    },
    {
     "long": "--approve-for-me",
     "short": null,
-    "value": "",
-    "about": "Route approval requests through automatic review using the workspace-write sandbox"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-approvals-and-sandbox",
     "short": null,
-    "value": "",
-    "about": "Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-hook-trust",
     "short": null,
-    "value": "",
-    "about": "Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS."
+    "value": ""
    },
    {
     "long": "--cd",
     "short": "-C",
-    "value": "<DIR>",
-    "about": "Tell the agent to use the specified directory as its working root"
+    "value": "<DIR>"
    },
    {
     "long": "--worktree",
     "short": null,
-    "value": "",
-    "about": "Run the session in a new managed Git worktree"
+    "value": ""
    },
    {
     "long": "--add-dir",
     "short": null,
-    "value": "<DIR>",
-    "about": "Additional directories that should be writable alongside the primary workspace"
+    "value": "<DIR>"
    },
    {
     "long": "--ask-for-approval",
     "short": "-a",
-    "value": "<APPROVAL_POLICY>",
-    "about": "Configure when the model requires human approval before executing a command"
+    "value": "<APPROVAL_POLICY>"
    },
    {
     "long": "--search",
     "short": null,
-    "value": "",
-    "about": "Enable live web search. When enabled, the native Responses `web_search` tool is available"
+    "value": ""
    },
    {
     "long": "--no-alt-screen",
     "short": null,
-    "value": "",
-    "about": "Disable alternate screen mode"
+    "value": ""
    },
    {
     "long": "--no-daemon",
     "short": null,
-    "value": "",
-    "about": "Run without the shared background server, even if it is already running"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    },
    {
     "long": "--version",
     "short": "-V",
-    "value": "",
-    "about": "Print version"
+    "value": ""
    }
-  ],
-  "args": [
-   "[SESSION_ID]",
-   "[PROMPT]"
-  ],
-  "usage": [
-   "Usage: codex resume [OPTIONS] [SESSION_ID] [PROMPT]"
   ]
  },
  "queue": {
-  "about": "Queue a message for an existing session",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--thread",
     "short": null,
-    "value": "<THREAD>",
-    "about": "Session UUID or exact session name"
+    "value": "<THREAD>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--message",
     "short": null,
-    "value": "<TEXT>",
-    "about": "Message text to queue"
+    "value": "<TEXT>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--resume",
     "short": null,
-    "value": "",
-    "about": "After queueing, try to resume the thread on the local daemon or selected --remote server."
+    "value": ""
    },
    {
     "long": "--remote",
     "short": null,
-    "value": "<ADDR>",
-    "about": "Connect the TUI to a remote app server endpoint."
+    "value": "<ADDR>"
    },
    {
     "long": "--remote-auth-token-env",
     "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Name of the environment variable containing the bearer token to send to a remote app"
+    "value": "<ENV_VAR>"
    },
    {
     "long": "--profile",
     "short": "-p",
-    "value": "<CONFIG_PROFILE_V2>",
-    "about": "Layer $CODEX_HOME/<name>.config.toml on top of the base user config"
+    "value": "<CONFIG_PROFILE_V2>"
    },
    {
     "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": ""
    },
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a startup configuration value (key=value). Queued messages use the thread's"
+    "value": "<key=value>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex queue [OPTIONS] --thread <THREAD> --message <TEXT>"
   ]
  },
  "archive": {
-  "about": "Archive a saved session by id or session name",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<SESSION>"
+  ],
   "flags": [
    {
     "long": "--remote",
     "short": null,
-    "value": "<ADDR>",
-    "about": "Connect the TUI to a remote app server endpoint."
+    "value": "<ADDR>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--remote-auth-token-env",
     "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Name of the environment variable containing the bearer token to send to a remote app"
+    "value": "<ENV_VAR>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--image",
     "short": "-i",
-    "value": "<FILE>...",
-    "about": "Optional image(s) to attach to the initial prompt"
+    "value": "<FILE>..."
    },
    {
     "long": "--model",
     "short": "-m",
-    "value": "<MODEL>",
-    "about": "Model the agent should use"
+    "value": "<MODEL>"
    },
    {
     "long": "--oss",
     "short": null,
-    "value": "",
-    "about": "Use open-source provider"
+    "value": ""
    },
    {
     "long": "--local-provider",
     "short": null,
-    "value": "<OSS_PROVIDER>",
-    "about": "Specify which local provider to use (lmstudio or ollama). If not specified with --oss,"
+    "value": "<OSS_PROVIDER>"
    },
    {
     "long": "--profile",
     "short": "-p",
-    "value": "<CONFIG_PROFILE_V2>",
-    "about": "Layer $CODEX_HOME/<name>.config.toml on top of the base user config"
+    "value": "<CONFIG_PROFILE_V2>"
    },
    {
     "long": "--sandbox",
     "short": "-s",
-    "value": "<SANDBOX_MODE>",
-    "about": "Select the sandbox policy to use when executing model-generated shell commands"
+    "value": "<SANDBOX_MODE>"
    },
    {
     "long": "--approve-for-me",
     "short": null,
-    "value": "",
-    "about": "Route approval requests through automatic review using the workspace-write sandbox"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-approvals-and-sandbox",
     "short": null,
-    "value": "",
-    "about": "Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-hook-trust",
     "short": null,
-    "value": "",
-    "about": "Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS."
+    "value": ""
    },
    {
     "long": "--cd",
     "short": "-C",
-    "value": "<DIR>",
-    "about": "Tell the agent to use the specified directory as its working root"
+    "value": "<DIR>"
    },
    {
     "long": "--worktree",
     "short": null,
-    "value": "",
-    "about": "Run the session in a new managed Git worktree"
+    "value": ""
    },
    {
     "long": "--add-dir",
     "short": null,
-    "value": "<DIR>",
-    "about": "Additional directories that should be writable alongside the primary workspace"
+    "value": "<DIR>"
    },
    {
     "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": ""
    },
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<SESSION>"
-  ],
-  "usage": [
-   "Usage: codex archive [OPTIONS] <SESSION>"
   ]
  },
  "delete": {
-  "about": "Permanently delete a saved session by id or session name",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<SESSION>"
+  ],
   "flags": [
    {
     "long": "--remote",
     "short": null,
-    "value": "<ADDR>",
-    "about": "Connect the TUI to a remote app server endpoint."
+    "value": "<ADDR>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--remote-auth-token-env",
     "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Name of the environment variable containing the bearer token to send to a remote app"
+    "value": "<ENV_VAR>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--image",
     "short": "-i",
-    "value": "<FILE>...",
-    "about": "Optional image(s) to attach to the initial prompt"
+    "value": "<FILE>..."
    },
    {
     "long": "--model",
     "short": "-m",
-    "value": "<MODEL>",
-    "about": "Model the agent should use"
+    "value": "<MODEL>"
    },
    {
     "long": "--oss",
     "short": null,
-    "value": "",
-    "about": "Use open-source provider"
+    "value": ""
    },
    {
     "long": "--local-provider",
     "short": null,
-    "value": "<OSS_PROVIDER>",
-    "about": "Specify which local provider to use (lmstudio or ollama). If not specified with --oss,"
+    "value": "<OSS_PROVIDER>"
    },
    {
     "long": "--profile",
     "short": "-p",
-    "value": "<CONFIG_PROFILE_V2>",
-    "about": "Layer $CODEX_HOME/<name>.config.toml on top of the base user config"
+    "value": "<CONFIG_PROFILE_V2>"
    },
    {
     "long": "--sandbox",
     "short": "-s",
-    "value": "<SANDBOX_MODE>",
-    "about": "Select the sandbox policy to use when executing model-generated shell commands"
+    "value": "<SANDBOX_MODE>"
    },
    {
     "long": "--approve-for-me",
     "short": null,
-    "value": "",
-    "about": "Route approval requests through automatic review using the workspace-write sandbox"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-approvals-and-sandbox",
     "short": null,
-    "value": "",
-    "about": "Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-hook-trust",
     "short": null,
-    "value": "",
-    "about": "Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS."
+    "value": ""
    },
    {
     "long": "--cd",
     "short": "-C",
-    "value": "<DIR>",
-    "about": "Tell the agent to use the specified directory as its working root"
+    "value": "<DIR>"
    },
    {
     "long": "--worktree",
     "short": null,
-    "value": "",
-    "about": "Run the session in a new managed Git worktree"
+    "value": ""
    },
    {
     "long": "--add-dir",
     "short": null,
-    "value": "<DIR>",
-    "about": "Additional directories that should be writable alongside the primary workspace"
+    "value": "<DIR>"
    },
    {
     "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": ""
    },
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--force",
     "short": null,
-    "value": "",
-    "about": "Delete without prompting. SESSION must be a UUID"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<SESSION>"
-  ],
-  "usage": [
-   "Usage: codex delete [OPTIONS] <SESSION>"
   ]
  },
  "migrate-rollouts": {
-  "about": "Inspect or migrate legacy local sessions to paginated thread history",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--apply",
     "short": null,
-    "value": "",
-    "about": "Publish the migration. Without this flag the command only reports eligible sessions"
+    "value": ""
    },
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--thread",
     "short": null,
-    "value": "<THREAD_ID>",
-    "about": "Restrict inspection or migration to one or more thread IDs"
+    "value": "<THREAD_ID>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--max-mib-per-second",
     "short": null,
-    "value": "<MIB>",
-    "about": "Limit aggregate rollout read and write throughput, in MiB per second"
+    "value": "<MIB>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Emit the complete per-thread report as JSON"
+    "value": ""
    },
    {
     "long": "--verbose",
     "short": null,
-    "value": "",
-    "about": "Print one line for every inspected rollout"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex migrate-rollouts [OPTIONS]"
   ]
  },
  "migrate-nfs-db": {
-  "about": "[experimental] Migrate configured SQLite databases to DELETE mode in place",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--staging-dir",
     "short": null,
-    "value": "<STAGING_DIR>",
-    "about": "Use a local directory with space for the database and WAL files. The default is the system"
+    "value": "<STAGING_DIR>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex migrate-nfs-db [OPTIONS]"
   ]
  },
  "unarchive": {
-  "about": "Unarchive a saved session by id or session name",
   "subs": [],
   "aliases": {},
-  "flags": [
-   {
-    "long": "--remote",
-    "short": null,
-    "value": "<ADDR>",
-    "about": "Connect the TUI to a remote app server endpoint."
-   },
-   {
-    "long": "--enable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
-   },
-   {
-    "long": "--remote-auth-token-env",
-    "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Name of the environment variable containing the bearer token to send to a remote app"
-   },
-   {
-    "long": "--disable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
-   },
-   {
-    "long": "--image",
-    "short": "-i",
-    "value": "<FILE>...",
-    "about": "Optional image(s) to attach to the initial prompt"
-   },
-   {
-    "long": "--model",
-    "short": "-m",
-    "value": "<MODEL>",
-    "about": "Model the agent should use"
-   },
-   {
-    "long": "--oss",
-    "short": null,
-    "value": "",
-    "about": "Use open-source provider"
-   },
-   {
-    "long": "--local-provider",
-    "short": null,
-    "value": "<OSS_PROVIDER>",
-    "about": "Specify which local provider to use (lmstudio or ollama). If not specified with --oss,"
-   },
-   {
-    "long": "--profile",
-    "short": "-p",
-    "value": "<CONFIG_PROFILE_V2>",
-    "about": "Layer $CODEX_HOME/<name>.config.toml on top of the base user config"
-   },
-   {
-    "long": "--sandbox",
-    "short": "-s",
-    "value": "<SANDBOX_MODE>",
-    "about": "Select the sandbox policy to use when executing model-generated shell commands"
-   },
-   {
-    "long": "--approve-for-me",
-    "short": null,
-    "value": "",
-    "about": "Route approval requests through automatic review using the workspace-write sandbox"
-   },
-   {
-    "long": "--dangerously-bypass-approvals-and-sandbox",
-    "short": null,
-    "value": "",
-    "about": "Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY"
-   },
-   {
-    "long": "--dangerously-bypass-hook-trust",
-    "short": null,
-    "value": "",
-    "about": "Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS."
-   },
-   {
-    "long": "--cd",
-    "short": "-C",
-    "value": "<DIR>",
-    "about": "Tell the agent to use the specified directory as its working root"
-   },
-   {
-    "long": "--worktree",
-    "short": null,
-    "value": "",
-    "about": "Run the session in a new managed Git worktree"
-   },
-   {
-    "long": "--add-dir",
-    "short": null,
-    "value": "<DIR>",
-    "about": "Additional directories that should be writable alongside the primary workspace"
-   },
-   {
-    "long": "--strict-config",
-    "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
-   },
-   {
-    "long": "--config",
-    "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
-   },
-   {
-    "long": "--help",
-    "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
-   }
-  ],
   "args": [
    "<SESSION>"
   ],
-  "usage": [
-   "Usage: codex unarchive [OPTIONS] <SESSION>"
-  ]
- },
- "fork": {
-  "about": "Fork a previous interactive session (picker by default; use --last to fork the most recent)",
-  "subs": [],
-  "aliases": {},
   "flags": [
    {
-    "long": "--config",
-    "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
-   },
-   {
-    "long": "--last",
+    "long": "--remote",
     "short": null,
-    "value": "",
-    "about": "Fork the most recent session without showing the picker"
-   },
-   {
-    "long": "--all",
-    "short": null,
-    "value": "",
-    "about": "Show all sessions (disables cwd filtering and shows CWD column)"
+    "value": "<ADDR>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
-   },
-   {
-    "long": "--disable",
-    "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
-   },
-   {
-    "long": "--remote",
-    "short": null,
-    "value": "<ADDR>",
-    "about": "Connect the TUI to a remote app server endpoint."
+    "value": "<FEATURE>"
    },
    {
     "long": "--remote-auth-token-env",
     "short": null,
-    "value": "<ENV_VAR>",
-    "about": "Name of the environment variable containing the bearer token to send to a remote app"
+    "value": "<ENV_VAR>"
    },
    {
-    "long": "--strict-config",
+    "long": "--disable",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": "<FEATURE>"
    },
    {
     "long": "--image",
     "short": "-i",
-    "value": "<FILE>...",
-    "about": "Optional image(s) to attach to the initial prompt"
+    "value": "<FILE>..."
    },
    {
     "long": "--model",
     "short": "-m",
-    "value": "<MODEL>",
-    "about": "Model the agent should use"
+    "value": "<MODEL>"
    },
    {
     "long": "--oss",
     "short": null,
-    "value": "",
-    "about": "Use open-source provider"
+    "value": ""
    },
    {
     "long": "--local-provider",
     "short": null,
-    "value": "<OSS_PROVIDER>",
-    "about": "Specify which local provider to use (lmstudio or ollama). If not specified with --oss,"
+    "value": "<OSS_PROVIDER>"
    },
    {
     "long": "--profile",
     "short": "-p",
-    "value": "<CONFIG_PROFILE_V2>",
-    "about": "Layer $CODEX_HOME/<name>.config.toml on top of the base user config"
+    "value": "<CONFIG_PROFILE_V2>"
    },
    {
     "long": "--sandbox",
     "short": "-s",
-    "value": "<SANDBOX_MODE>",
-    "about": "Select the sandbox policy to use when executing model-generated shell commands"
+    "value": "<SANDBOX_MODE>"
    },
    {
     "long": "--approve-for-me",
     "short": null,
-    "value": "",
-    "about": "Route approval requests through automatic review using the workspace-write sandbox"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-approvals-and-sandbox",
     "short": null,
-    "value": "",
-    "about": "Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY"
+    "value": ""
    },
    {
     "long": "--dangerously-bypass-hook-trust",
     "short": null,
-    "value": "",
-    "about": "Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS."
+    "value": ""
    },
    {
     "long": "--cd",
     "short": "-C",
-    "value": "<DIR>",
-    "about": "Tell the agent to use the specified directory as its working root"
+    "value": "<DIR>"
    },
    {
     "long": "--worktree",
     "short": null,
-    "value": "",
-    "about": "Run the session in a new managed Git worktree"
+    "value": ""
    },
    {
     "long": "--add-dir",
     "short": null,
-    "value": "<DIR>",
-    "about": "Additional directories that should be writable alongside the primary workspace"
+    "value": "<DIR>"
    },
    {
-    "long": "--ask-for-approval",
-    "short": "-a",
-    "value": "<APPROVAL_POLICY>",
-    "about": "Configure when the model requires human approval before executing a command"
-   },
-   {
-    "long": "--search",
+    "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Enable live web search. When enabled, the native Responses `web_search` tool is available"
+    "value": ""
    },
    {
-    "long": "--no-alt-screen",
-    "short": null,
-    "value": "",
-    "about": "Disable alternate screen mode"
-   },
-   {
-    "long": "--no-daemon",
-    "short": null,
-    "value": "",
-    "about": "Run without the shared background server, even if it is already running"
+    "long": "--config",
+    "short": "-c",
+    "value": "<key=value>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
-   },
-   {
-    "long": "--version",
-    "short": "-V",
-    "value": "",
-    "about": "Print version"
+    "value": ""
    }
-  ],
+  ]
+ },
+ "fork": {
+  "subs": [],
+  "aliases": {},
   "args": [
    "[SESSION_ID]",
    "[PROMPT]"
   ],
-  "usage": [
-   "Usage: codex fork [OPTIONS] [SESSION_ID] [PROMPT]"
+  "flags": [
+   {
+    "long": "--config",
+    "short": "-c",
+    "value": "<key=value>"
+   },
+   {
+    "long": "--last",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--all",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--enable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--disable",
+    "short": null,
+    "value": "<FEATURE>"
+   },
+   {
+    "long": "--remote",
+    "short": null,
+    "value": "<ADDR>"
+   },
+   {
+    "long": "--remote-auth-token-env",
+    "short": null,
+    "value": "<ENV_VAR>"
+   },
+   {
+    "long": "--strict-config",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--image",
+    "short": "-i",
+    "value": "<FILE>..."
+   },
+   {
+    "long": "--model",
+    "short": "-m",
+    "value": "<MODEL>"
+   },
+   {
+    "long": "--oss",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--local-provider",
+    "short": null,
+    "value": "<OSS_PROVIDER>"
+   },
+   {
+    "long": "--profile",
+    "short": "-p",
+    "value": "<CONFIG_PROFILE_V2>"
+   },
+   {
+    "long": "--sandbox",
+    "short": "-s",
+    "value": "<SANDBOX_MODE>"
+   },
+   {
+    "long": "--approve-for-me",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--dangerously-bypass-approvals-and-sandbox",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--dangerously-bypass-hook-trust",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--cd",
+    "short": "-C",
+    "value": "<DIR>"
+   },
+   {
+    "long": "--worktree",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--add-dir",
+    "short": null,
+    "value": "<DIR>"
+   },
+   {
+    "long": "--ask-for-approval",
+    "short": "-a",
+    "value": "<APPROVAL_POLICY>"
+   },
+   {
+    "long": "--search",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--no-alt-screen",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--no-daemon",
+    "short": null,
+    "value": ""
+   },
+   {
+    "long": "--help",
+    "short": "-h",
+    "value": ""
+   },
+   {
+    "long": "--version",
+    "short": "-V",
+    "value": ""
+   }
   ]
  },
  "cloud": {
-  "about": "[EXPERIMENTAL] Browse tasks from Codex Cloud and apply changes locally",
   "subs": [
    "exec",
    "status",
@@ -4086,774 +3294,623 @@
    "diff"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    },
    {
     "long": "--version",
     "short": "-V",
-    "value": "",
-    "about": "Print version"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex cloud [OPTIONS] [COMMAND]"
   ]
  },
  "cloud exec": {
-  "about": "Submit a new Codex Cloud task without launching the TUI",
   "subs": [],
   "aliases": {},
+  "args": [
+   "[QUERY]"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--env",
     "short": null,
-    "value": "<ENV_ID>",
-    "about": "Target environment identifier (see `codex cloud` to browse)"
+    "value": "<ENV_ID>"
    },
    {
     "long": "--attempts",
     "short": null,
-    "value": "<ATTEMPTS>",
-    "about": "Number of assistant attempts (best-of-N)"
+    "value": "<ATTEMPTS>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--branch",
     "short": null,
-    "value": "<BRANCH>",
-    "about": "Git branch to run in Codex Cloud (defaults to current branch)"
+    "value": "<BRANCH>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "[QUERY]"
-  ],
-  "usage": [
-   "Usage: codex cloud exec [OPTIONS] --env <ENV_ID> [QUERY]"
   ]
  },
  "cloud status": {
-  "about": "Show the status of a Codex Cloud task",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<TASK_ID>"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<TASK_ID>"
-  ],
-  "usage": [
-   "Usage: codex cloud status [OPTIONS] <TASK_ID>"
   ]
  },
  "cloud list": {
-  "about": "List Codex Cloud tasks",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--env",
     "short": null,
-    "value": "<ENV_ID>",
-    "about": "Filter tasks by environment identifier"
+    "value": "<ENV_ID>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--limit",
     "short": null,
-    "value": "<N>",
-    "about": "Maximum number of tasks to return (1-20)"
+    "value": "<N>"
    },
    {
     "long": "--cursor",
     "short": null,
-    "value": "<CURSOR>",
-    "about": "Pagination cursor returned by a previous call"
+    "value": "<CURSOR>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--json",
     "short": null,
-    "value": "",
-    "about": "Emit JSON instead of plain text"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex cloud list [OPTIONS]"
   ]
  },
  "cloud apply": {
-  "about": "Apply the diff for a Codex Cloud task locally",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<TASK_ID>"
+  ],
   "flags": [
    {
     "long": "--attempt",
     "short": null,
-    "value": "<N>",
-    "about": "Attempt number to apply (1-based)"
+    "value": "<N>"
    },
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<TASK_ID>"
-  ],
-  "usage": [
-   "Usage: codex cloud apply [OPTIONS] <TASK_ID>"
   ]
  },
  "cloud diff": {
-  "about": "Show the unified diff for a Codex Cloud task",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<TASK_ID>"
+  ],
   "flags": [
    {
     "long": "--attempt",
     "short": null,
-    "value": "<N>",
-    "about": "Attempt number to display (1-based)"
+    "value": "<N>"
    },
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<TASK_ID>"
-  ],
-  "usage": [
-   "Usage: codex cloud diff [OPTIONS] <TASK_ID>"
   ]
  },
  "exec-server": {
-  "about": "[EXPERIMENTAL] Run the standalone exec-server service",
   "subs": [
    "forward"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": ""
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--linux-sandbox-pid-namespace",
     "short": null,
-    "value": "<MODE>",
-    "about": "Linux PID namespace: isolate (default) or inherit. Inherit allows signals to other"
+    "value": "<MODE>"
    },
    {
     "long": "--linux-sandbox-transparent-tcp",
     "short": null,
-    "value": "",
-    "about": "Route managed Linux sandbox TCP through the SOCKS proxy"
+    "value": ""
    },
    {
     "long": "--tcp-upstream-proxy",
     "short": null,
-    "value": "<HOST:PORT>",
-    "about": "Require this HTTP CONNECT proxy for raw TCP from the managed SOCKS listener"
+    "value": "<HOST:PORT>"
    },
    {
     "long": "--proxy-private-ips-via-upstream",
     "short": null,
-    "value": "",
-    "about": "Allow permitted private IP destinations to use the configured upstream proxy. If no valid"
+    "value": ""
    },
    {
     "long": "--concurrent-requests",
     "short": null,
-    "value": "<COUNT>",
-    "about": "Maximum number of requests to process concurrently on each connection"
+    "value": "<COUNT>"
    },
    {
     "long": "--listen",
     "short": null,
-    "value": "<URL>",
-    "about": "Transport endpoint URL. Supported values: `ws://IP:PORT` (default), `stdio`, `stdio://`"
+    "value": "<URL>"
    },
    {
     "long": "--ws-auth",
     "short": null,
-    "value": "<MODE>",
-    "about": "Authentication mode for incoming WebSocket connections"
+    "value": "<MODE>"
    },
    {
     "long": "--ws-token-file",
     "short": null,
-    "value": "<PATH>",
-    "about": "Absolute path to the capability-token file"
+    "value": "<PATH>"
    },
    {
     "long": "--ws-token-sha256",
     "short": null,
-    "value": "<HEX>",
-    "about": "Hex-encoded SHA-256 digest of the capability token"
+    "value": "<HEX>"
    },
    {
     "long": "--ws-shared-secret-file",
     "short": null,
-    "value": "<PATH>",
-    "about": "Absolute path to the shared secret file for signed JWT bearer tokens"
+    "value": "<PATH>"
    },
    {
     "long": "--ws-issuer",
     "short": null,
-    "value": "<ISSUER>",
-    "about": "Expected issuer for signed JWT bearer tokens"
+    "value": "<ISSUER>"
    },
    {
     "long": "--ws-audience",
     "short": null,
-    "value": "<AUDIENCE>",
-    "about": "Expected audience for signed JWT bearer tokens"
+    "value": "<AUDIENCE>"
    },
    {
     "long": "--ws-max-clock-skew-seconds",
     "short": null,
-    "value": "<SECONDS>",
-    "about": "Maximum clock skew when validating signed JWT bearer tokens"
+    "value": "<SECONDS>"
    },
    {
     "long": "--remote",
     "short": null,
-    "value": "<URL>",
-    "about": "Register this exec-server as a remote environment using the given base URL"
+    "value": "<URL>"
    },
    {
     "long": "--remote-transport",
     "short": null,
-    "value": "<REMOTE_TRANSPORT>",
-    "about": "Transport used for the remote executor connection"
+    "value": "<REMOTE_TRANSPORT>"
    },
    {
     "long": "--environment-id",
     "short": null,
-    "value": "<ID>",
-    "about": "Environment id to attach to when registering remotely"
+    "value": "<ID>"
    },
    {
     "long": "--name",
     "short": null,
-    "value": "<NAME>",
-    "about": "Human-readable environment name"
+    "value": "<NAME>"
    },
    {
     "long": "--use-agent-identity-auth",
     "short": null,
-    "value": "",
-    "about": "Use Agent Identity auth from CODEX_ACCESS_TOKEN for remote registration"
+    "value": ""
    },
    {
     "long": "--registration-bearer-stdin",
     "short": null,
-    "value": "",
-    "about": "Read one registration bearer from stdin"
+    "value": ""
    },
    {
     "long": "--executor-credential-stdin",
     "short": null,
-    "value": "",
-    "about": "Read rotating executor credentials from stdin; exit when the pipe closes"
+    "value": ""
    },
    {
     "long": "--chatgpt-token-stdin",
     "short": null,
-    "value": "",
-    "about": "Read a ChatGPT access token from stdin for HTTPS registration"
+    "value": ""
    },
    {
     "long": "--chatgpt-account-id",
     "short": null,
-    "value": "<ID>",
-    "about": "ChatGPT account ID. Must match the token's account claim when present"
+    "value": "<ID>"
    },
    {
     "long": "--aws-sigv4",
     "short": null,
-    "value": "",
-    "about": "Sign Direct registration and WebSocket handshake requests with AWS SigV4"
+    "value": ""
    },
    {
     "long": "--aws-profile",
     "short": null,
-    "value": "<PROFILE>",
-    "about": "AWS profile used for SigV4 authentication"
+    "value": "<PROFILE>"
    },
    {
     "long": "--aws-region",
     "short": null,
-    "value": "<REGION>",
-    "about": "AWS signing region. Uses the SDK region chain when omitted"
+    "value": "<REGION>"
    },
    {
     "long": "--aws-service",
     "short": null,
-    "value": "<SERVICE>",
-    "about": "AWS signing service"
+    "value": "<SERVICE>"
    },
    {
     "long": "--exit-on-stdin-close",
     "short": null,
-    "value": "",
-    "about": "Exit when the parent-owned standard-input pipe closes"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex exec-server [OPTIONS] [COMMAND]"
   ]
  },
  "exec-server forward": {
-  "about": "Register an existing WebSocket exec-server as a remote environment",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--connect",
     "short": null,
-    "value": "<URL>",
-    "about": "Destination exec-server WebSocket URL"
+    "value": "<URL>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--strict-config",
     "short": null,
-    "value": "",
-    "about": "Error out when config.toml contains fields that are not recognized by this version of"
+    "value": ""
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--linux-sandbox-pid-namespace",
     "short": null,
-    "value": "<MODE>",
-    "about": "Linux PID namespace: isolate (default) or inherit. Inherit allows signals to other"
+    "value": "<MODE>"
    },
    {
     "long": "--linux-sandbox-transparent-tcp",
     "short": null,
-    "value": "",
-    "about": "Route managed Linux sandbox TCP through the SOCKS proxy"
+    "value": ""
    },
    {
     "long": "--tcp-upstream-proxy",
     "short": null,
-    "value": "<HOST:PORT>",
-    "about": "Require this HTTP CONNECT proxy for raw TCP from the managed SOCKS listener"
+    "value": "<HOST:PORT>"
    },
    {
     "long": "--proxy-private-ips-via-upstream",
     "short": null,
-    "value": "",
-    "about": "Allow permitted private IP destinations to use the configured upstream proxy. If no valid"
+    "value": ""
    },
    {
     "long": "--remote",
     "short": null,
-    "value": "<URL>",
-    "about": "Register this exec-server as a remote environment using the given base URL"
+    "value": "<URL>"
    },
    {
     "long": "--remote-transport",
     "short": null,
-    "value": "<REMOTE_TRANSPORT>",
-    "about": "Transport used for the remote executor connection"
+    "value": "<REMOTE_TRANSPORT>"
    },
    {
     "long": "--environment-id",
     "short": null,
-    "value": "<ID>",
-    "about": "Environment id to attach to when registering remotely"
+    "value": "<ID>"
    },
    {
     "long": "--name",
     "short": null,
-    "value": "<NAME>",
-    "about": "Human-readable environment name"
+    "value": "<NAME>"
    },
    {
     "long": "--use-agent-identity-auth",
     "short": null,
-    "value": "",
-    "about": "Use Agent Identity auth from CODEX_ACCESS_TOKEN for remote registration"
+    "value": ""
    },
    {
     "long": "--registration-bearer-stdin",
     "short": null,
-    "value": "",
-    "about": "Read one registration bearer from stdin"
+    "value": ""
    },
    {
     "long": "--executor-credential-stdin",
     "short": null,
-    "value": "",
-    "about": "Read rotating executor credentials from stdin; exit when the pipe closes"
+    "value": ""
    },
    {
     "long": "--aws-sigv4",
     "short": null,
-    "value": "",
-    "about": "Sign Direct registration and WebSocket handshake requests with AWS SigV4"
+    "value": ""
    },
    {
     "long": "--aws-profile",
     "short": null,
-    "value": "<PROFILE>",
-    "about": "AWS profile used for SigV4 authentication"
+    "value": "<PROFILE>"
    },
    {
     "long": "--aws-region",
     "short": null,
-    "value": "<REGION>",
-    "about": "AWS signing region. Uses the SDK region chain when omitted"
+    "value": "<REGION>"
    },
    {
     "long": "--aws-service",
     "short": null,
-    "value": "<SERVICE>",
-    "about": "AWS signing service"
+    "value": "<SERVICE>"
    },
    {
     "long": "--exit-on-stdin-close",
     "short": null,
-    "value": "",
-    "about": "Exit when the parent-owned standard-input pipe closes"
+    "value": ""
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex exec-server forward [OPTIONS] --remote <URL> --environment-id <ID> --connect <URL>"
   ]
  },
  "features": {
-  "about": "Inspect feature flags",
   "subs": [
    "list",
    "enable",
    "disable"
   ],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex features [OPTIONS] <COMMAND>"
   ]
  },
  "features list": {
-  "about": "List known features with their stage and effective state",
   "subs": [],
   "aliases": {},
+  "args": [],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [],
-  "usage": [
-   "Usage: codex features list [OPTIONS]"
   ]
  },
  "features enable": {
-  "about": "Enable a feature in config.toml",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<FEATURE>"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<FEATURE>"
-  ],
-  "usage": [
-   "Usage: codex features enable [OPTIONS] <FEATURE>"
   ]
  },
  "features disable": {
-  "about": "Disable a feature in config.toml",
   "subs": [],
   "aliases": {},
+  "args": [
+   "<FEATURE>"
+  ],
   "flags": [
    {
     "long": "--config",
     "short": "-c",
-    "value": "<key=value>",
-    "about": "Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`."
+    "value": "<key=value>"
    },
    {
     "long": "--enable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Enable a feature (repeatable). Equivalent to `-c features.<name>=true`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--disable",
     "short": null,
-    "value": "<FEATURE>",
-    "about": "Disable a feature (repeatable). Equivalent to `-c features.<name>=false`"
+    "value": "<FEATURE>"
    },
    {
     "long": "--help",
     "short": "-h",
-    "value": "",
-    "about": "Print help (see a summary with '-h')"
+    "value": ""
    }
-  ],
-  "args": [
-   "<FEATURE>"
-  ],
-  "usage": [
-   "Usage: codex features disable [OPTIONS] <FEATURE>"
   ]
  }
 }
