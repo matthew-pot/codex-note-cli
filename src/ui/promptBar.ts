@@ -2,13 +2,24 @@
 import { App, Modal } from "obsidian";
 import { t } from "../i18n";
 import { barKeyAction } from "../core/launch";
+import { isImeKey } from "../core/ime";
+export interface PromptBarOptions {
+  initial: string;
+  hint: string;
+  /** The key hint after the hint (default: t("barKeys")). */
+  keys?: string;
+  selectAll?: boolean;
+  onSubmit(text: string): void;
+  /** While Codex is working: Tab keeps the text for the next turn. */
+  onTab?(text: string): void;
+}
 export class PromptBar extends Modal {
-  constructor(app, o3) {
+  constructor(app: App, o3: PromptBarOptions) {
     super(app);
     this.o = o3;
   }
-  o;
-  onOpen() {
+  o: PromptBarOptions;
+  onOpen(): void {
     this.modalEl.addClass("cxcli-bar");
     this.titleEl.empty();
     const input = this.contentEl.createEl("textarea", { cls: "cxcli-bar-input" });
@@ -22,7 +33,7 @@ export class PromptBar extends Modal {
     });
     input.addEventListener("keydown", (e2) => {
       // while Codex is working: Tab keeps the text for the next turn (Enter adds it to this one)
-      if (this.o.onTab && e2.key === "Tab" && !e2.shiftKey && !e2.ctrlKey && !e2.metaKey && !e2.altKey && !e2.isComposing && e2.keyCode !== 229) {
+      if (this.o.onTab && e2.key === "Tab" && !e2.shiftKey && !e2.ctrlKey && !e2.metaKey && !e2.altKey && !isImeKey(e2)) {
         e2.preventDefault();
         e2.stopPropagation();
         const queued = input.value.trim();
@@ -45,7 +56,7 @@ export class PromptBar extends Modal {
       else input.setSelectionRange(input.value.length, input.value.length);
     }, 0);
   }
-  onClose() {
+  onClose(): void {
     this.contentEl.empty();
   }
 };

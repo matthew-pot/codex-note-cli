@@ -2,7 +2,8 @@
  * The interactive screen as an Obsidian tab (spec 13.3): xterm.js draws what the program in the
  * pseudo-terminal prints, and passes the keys back. One tab per key ("note:<path>" or "plain:…").
  */
-import { App, ItemView, Scope, WorkspaceLeaf } from "obsidian";
+import { App, ItemView, Scope, ViewStateResult, WorkspaceLeaf } from "obsidian";
+import { updateLeafHeader } from "./internals";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { t } from "../i18n";
@@ -52,7 +53,8 @@ export class TerminalView extends ItemView {
     return { key: this.key, title: this.title, notePath: this.notePath };
   }
 
-  async setState(state: any, result: any): Promise<void> {
+  async setState(raw: unknown, result: ViewStateResult): Promise<void> {
+    const state = raw as { key?: unknown; title?: unknown; notePath?: unknown } | null;
     if (state && typeof state === "object" && !this.session) {
       this.key = typeof state.key === "string" ? state.key : this.key;
       this.title = typeof state.title === "string" ? state.title : this.title;
@@ -70,7 +72,7 @@ export class TerminalView extends ItemView {
     this.bar = root.createDiv({ cls: "cxcli-term-bar" });
     this.bar.hide();
     const host = root.createDiv({ cls: "cxcli-term-host" });
-    const css = getComputedStyle(document.body);
+    const css = getComputedStyle(root.ownerDocument.body);
     const v = (name: string, fb: string) => css.getPropertyValue(name).trim() || fb;
     const term = new Terminal({
       fontFamily: v("--font-monospace", "monospace"),
@@ -118,7 +120,7 @@ export class TerminalView extends ItemView {
     this.key = spec.key;
     this.title = spec.title;
     this.notePath = spec.notePath;
-    (this.leaf as any).updateHeader?.();
+    updateLeafHeader(this.leaf);
     if (!this.term) return; // onOpen starts it
     this.bar?.hide();
     this.refit();
@@ -170,7 +172,7 @@ export class TerminalView extends ItemView {
 
   private holdKeys(on: boolean): void {
     if (process.platform === "darwin") return; // Obsidian's hotkeys are Cmd ones; Ctrl ones belong to the terminal anyway
-    const keymap = (this.app as any).keymap;
+    const keymap = this.app.keymap as Partial<App["keymap"]> | undefined;
     if (on && !this.holding && keymap?.pushScope) {
       keymap.pushScope(this.hold);
       this.holding = true;
@@ -222,7 +224,7 @@ export class TerminalTabs implements TermHost {
   reveal(key: string): void {
     const v = this.find(key);
     if (v) {
-      this.app.workspace.revealLeaf(v.leaf);
+      void this.app.workspace.revealLeaf(v.leaf);
       v.term?.focus();
     }
   }
@@ -237,7 +239,7 @@ export class TerminalTabs implements TermHost {
     v.key = newKey;
     v.notePath = newKey.startsWith("note:") ? newKey.slice(5) : v.notePath;
     v.title = title ? t("termTitle", { note: title }) : v.title;
-    (v.leaf as any).updateHeader?.();
+    updateLeafHeader(v.leaf);
   }
 
   async open(o: OpenSpec): Promise<boolean> {
@@ -249,12 +251,12 @@ export class TerminalTabs implements TermHost {
       view = leaf.view instanceof TerminalView ? leaf.view : null;
     }
     if (!view) return false;
-    this.app.workspace.revealLeaf(view.leaf);
+    void this.app.workspace.revealLeaf(view.leaf);
     view.begin(o);
     return true;
   }
 
   async closeAll(): Promise<void> {
-    await Promise.all(this.views().map((v) => (v.session?.running ? v.session.close() : null)));
+    await Promise.all(this.views().flatMap((v) => (v.session?.running ? [v.session.close()] : [])));
   }
 }

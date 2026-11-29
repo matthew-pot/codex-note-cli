@@ -70,8 +70,9 @@ export function hashBytes(b: Buffer | null): string {
 async function readOrNull(p: string): Promise<Buffer | null> {
   try {
     return await fsp.readFile(p);
-  } catch (e: any) {
-    if (e?.code === "ENOENT" || e?.code === "ENOTDIR") return null;
+  } catch (e) {
+    const code = (e as NodeJS.ErrnoException | null)?.code;
+    if (code === "ENOENT" || code === "ENOTDIR") return null;
     throw e;
   }
 }
@@ -233,7 +234,7 @@ function combine(e: UndoEntry, kind: ChangeKind, diff: string): void {
 const safeId = (s: string) => s.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 100);
 
 export class UndoStore {
-  constructor(private readonly root: string = join(cacheDir(), "undo")) {}
+  constructor(readonly root: string = join(cacheDir(), "undo")) {}
 
   private file(threadId: string, turnId: string): string {
     return join(this.root, safeId(threadId), `${safeId(turnId)}.json`);
@@ -248,8 +249,8 @@ export class UndoStore {
 
   async load(threadId: string, turnId: string): Promise<UndoManifest | null> {
     try {
-      const m = JSON.parse(await fsp.readFile(this.file(threadId, turnId), "utf8"));
-      return m && m.version === 1 && Array.isArray(m.entries) ? (m as UndoManifest) : null;
+      const m = JSON.parse(await fsp.readFile(this.file(threadId, turnId), "utf8")) as { version?: unknown; entries?: unknown } | null;
+      return m && m.version === 1 && Array.isArray(m.entries) ? (m as unknown as UndoManifest) : null;
     } catch {
       return null;
     }

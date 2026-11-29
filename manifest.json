@@ -1,7 +1,7 @@
 {
 	"id": "codex-note-cli",
 	"name": "Codex Note CLI",
-	"version": "0.4.1",
+	"version": "0.4.2",
 	"minAppVersion": "1.11.4",
 	"description": "Turn a note into a Codex session. Write instructions in the note and get the answers, approvals and results back in it.",
 	"author": "Matthew",

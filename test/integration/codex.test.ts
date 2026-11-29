@@ -15,6 +15,8 @@ import { buildRunProtection } from "../../src/run/protection";
 import { threadConfig } from "../../src/core/protect";
 import { defaultPathEnv } from "../../src/core/paths";
 import { TurnRecorder, planUndo } from "../../src/run/undo";
+// the plugin uses the window's own timers (Obsidian's renderer); under Node they are the global ones
+(globalThis as any).window ??= { setTimeout, clearTimeout, setInterval, clearInterval };
 
 const CODEX = process.env.CODEX_BIN ?? (process.env.PATH ?? "").split(delimiter).map((d) => join(d, "codex")).find((p) => existsSync(p)) ?? "codex";
 const FIXTURES = join(process.cwd(), "test", "integration", "fixtures");
@@ -165,7 +167,7 @@ test("the profile is in effect and denies every protected path (read-only)", { s
     assert.equal(fs[join(vault, "lone.md")], "deny");
     assert.ok(fs[vault]["Notes [[]old[]]/x.md"] === "deny", JSON.stringify(fs));
     const files = ["note.md", "Private/s.md", "sub/a.env", "'Notes [old]/x.md'", ".obsidian/app.json", "tagged/t1.md", "lone.md", "session.md", `${home}/.ssh/id`, `${codexHome}/auth.json`];
-    const turn = await s.turn(text(`RUN:for f in ${files.join(" ")}; do cat "$f" 2>&1 || true; done`), M);
+    const turn: any = await s.turn(text(`RUN:for f in ${files.join(" ")}; do cat "$f" 2>&1 || true; done`), M);
     assert.equal(turn?.status, "completed");
     const out = outputs(log);
     assert.match(out, /PUBLIC-CONTENT/);
@@ -229,7 +231,7 @@ test("file changes: approval, snapshot before accept, undo plan; a declined patc
   const recorders = new Map<string, TurnRecorder>();
   const { s } = await openSession(":read-only", log, { file: "accept" }, recorders);
   try {
-    const t1 = await s.turn(text("PATCHUPD:upd.md"), M);
+    const t1: any = await s.turn(text("PATCHUPD:upd.md"), M);
     await s.close();
     assert.equal(log.fileApprovals, 1);
     assert.equal(readFileSync(join(vault, "upd.md"), "utf8"), "line1\nLINE2 changed\nline3\n");
@@ -258,7 +260,7 @@ test("workspace mode: unapproved patches are recorded as diffs and can be undone
   const { s } = await openSession(":workspace", log, {}, recorders);
   let manifest;
   try {
-    const t = await s.turn(text("PATCHUPD:upd.md"), M);
+    const t: any = await s.turn(text("PATCHUPD:upd.md"), M);
     await s.close();
     assert.equal(log.fileApprovals, 0);
     manifest = recorders.get(t.id)!.manifest()!;
@@ -275,17 +277,17 @@ test("a failed turn is reverted before the retry; shellCommand and fork work on 
   const log = newLog();
   const { s, config } = await openSession(":read-only", log);
   try {
-    const ok = await s.turn(text("hello"), M);
+    const ok: any = await s.turn(text("hello"), M);
     assert.equal(ok.status, "completed");
     writeFileSync(failFlag, "1");
-    const bad = await s.turn(text("FAILNOW please"), M);
+    const bad: any = await s.turn(text("FAILNOW please"), M);
     rmSync(failFlag, { force: true });
     assert.equal(bad?.status, "failed");
     assert.ok(s.outcome(bad).errorKind); // state is "aborted" here only because this session already received the first turn
-    const before = await s.request("thread/read", { threadId: s.threadId, includeTurns: true });
+    const before: any = await s.request("thread/read", { threadId: s.threadId, includeTurns: true });
     assert.equal(before.thread.turns.length, 2);
     assert.equal(await s.revert(bad.id), null);
-    const afterRevert = await s.request("thread/read", { threadId: s.threadId, includeTurns: true });
+    const afterRevert: any = await s.request("thread/read", { threadId: s.threadId, includeTurns: true });
     assert.deepEqual(afterRevert.thread.turns.map((t: any) => t.id), [ok.id]);
     const sh = await s.shell("echo shell-$((1+2))", 10000);
     assert.equal(sh.exitCode, 0);
@@ -294,7 +296,7 @@ test("a failed turn is reverted before the retry; shellCommand and fork work on 
     assert.ok(!(await s.threadExists("00000000-0000-0000-0000-000000000000")));
     const forked = await s.fork(s.threadId!, ok.id, { cwd: vault, config, base: ":read-only", approvalPolicy: "on-request", developerInstructions: null });
     assert.notEqual(forked, s.threadId);
-    const f = await s.request("thread/read", { threadId: forked, includeTurns: true });
+    const f: any = await s.request("thread/read", { threadId: forked, includeTurns: true });
     assert.deepEqual(f.thread.turns.map((t: any) => t.id), [ok.id]);
   } finally {
     await s.close();
@@ -308,7 +310,7 @@ test("interrupt stops a streaming turn", { skip }, async () => {
     const p = s.turn(text("SLOW"), M);
     await new Promise((r) => setTimeout(r, 1500));
     assert.equal(await s.interrupt(), true);
-    const turn = await p;
+    const turn: any = await p;
     assert.equal(turn.status, "interrupted");
     assert.ok(s.interrupted);
   } finally {
@@ -358,7 +360,7 @@ test("several agent messages in a turn are all kept, in the live view and in the
   const log = newLog();
   const { s } = await openSession(":read-only", log);
   try {
-    const turn = await s.turn(text("PREAMBLE RUN:echo hi"), M);
+    const turn: any = await s.turn(text("PREAMBLE RUN:echo hi"), M);
     assert.equal(turn.status, "completed");
     const o = s.outcome(turn);
     assert.match(o.text, /^First I will look around\.\n\nDone\. Output was:/);
@@ -395,7 +397,7 @@ test("! lines: a time limit is reported as such, with what the command printed; 
     assert.match(bad.output, /out/);
     // after ! lines ran, a model turn that fails with nothing received is "stopped", not a retryable error (spec 4.3)
     writeFileSync(failFlag, "1");
-    const failed = await s.turn(text("FAILNOW"), M);
+    const failed: any = await s.turn(text("FAILNOW"), M);
     rmSync(failFlag, { force: true });
     const o = s.outcome(failed);
     assert.equal(failed.status, "failed");
@@ -422,7 +424,7 @@ test("a turn that fails with nothing received and no ! line is a retryable error
   const { s } = await openSession(":read-only", log);
   try {
     writeFileSync(failFlag, "1");
-    const failed = await s.turn(text("FAILNOW"), M);
+    const failed: any = await s.turn(text("FAILNOW"), M);
     rmSync(failFlag, { force: true });
     const o = s.outcome(failed);
     assert.deepEqual([o.state, o.tid, o.text], ["error", failed.id, ""]);
@@ -436,7 +438,7 @@ test("workspace mode: two unapproved patches to one file in a turn are undone to
   const recorders = new Map<string, TurnRecorder>();
   const { s } = await openSession(":workspace", log, {}, recorders);
   try {
-    const t = await s.turn(text("PATCH2:upd.md"), M);
+    const t: any = await s.turn(text("PATCH2:upd.md"), M);
     await s.close();
     assert.equal(readFileSync(join(vault, "upd.md"), "utf8"), "line1\nLINE2 changed\nLINE3 changed\n");
     const m = recorders.get(t.id)!.manifest()!;
@@ -456,7 +458,7 @@ test("workspace mode: undo restores CRLF line endings and a missing final newlin
     const recorders = new Map<string, TurnRecorder>();
     const { s } = await openSession(":workspace", log, {}, recorders);
     try {
-      const t = await s.turn(text(`PATCHUPD:${name}`), M);
+      const t: any = await s.turn(text(`PATCHUPD:${name}`), M);
       await s.close();
       assert.notEqual(readFileSync(join(vault, name), "utf8"), original);
       const plan = await planUndo(recorders.get(t.id)!.manifest()!);

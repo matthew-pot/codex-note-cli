@@ -2,7 +2,7 @@
 
 Turn an Obsidian note into a Codex session. You write an instruction in the note, press a key, and Codex's answer, its approval requests and the files it touched come back into the same note. The note keeps the whole conversation, so you can read it later, link to it, and pick the session up again.
 
-> **Status:** development version (0.4.1). Tested on Linux with Codex CLI 0.172.0. macOS and Windows are not yet tested; see [Limitations](#limitations).
+> **Status:** development version (0.4.2). Tested on Linux with Codex CLI 0.172.0. macOS and Windows are not yet tested; see [Limitations](#limitations).
 
 > **Not affiliated with OpenAI.** This is an independent plugin. "OpenAI" and "Codex" are trademarks of OpenAI. The plugin starts the Codex CLI that you install yourself; it does not include or redistribute any OpenAI software.
 
@@ -87,9 +87,35 @@ Run **Codex Note CLI: New session note**, write an instruction in the input bloc
 
 The plugin itself makes no network requests. Codex talks to OpenAI (or the provider set in your Codex configuration). Web search is off or on as Codex's own setting says, unless you choose otherwise in the plugin settings. The network for commands in the sandbox is off unless you turn it on.
 
-### Files and programs outside the vault
+### Programs the plugin starts (Node.js `child_process`)
 
-The plugin starts the Codex CLI, and for the interactive screen also Python (`python3`, or the path in the settings). Commands Codex runs, `!` lines and MCP servers run as programs on your computer. `!` lines and MCP servers run outside Codex's sandbox.
+The plugin is a front end for the Codex CLI, so it starts programs on your computer. It starts them only as part of something you do in a session note or in the settings:
+
+- the Codex CLI (`codex app-server`) for each run, and `codex --version` when it looks for Codex;
+- your login shell once, to read the `PATH` and other environment variables a terminal would have (macOS and Linux; it prints the environment and exits);
+- Python (`python3`, or the path in the settings) for the interactive screen's pseudo-terminal, and once to check that it works;
+- your shell for `!` lines when "Run ! lines through Codex" is off, and the `codex …` command lines you type;
+- the editor named by `VISUAL` or `EDITOR` when you press Ctrl+G;
+- on Windows, `taskkill` to stop a run's programs when you stop the run.
+
+Commands Codex runs, `!` lines and MCP servers run as programs on your computer. `!` lines and MCP servers run outside Codex's sandbox.
+
+### Files outside the vault (Node.js `fs`)
+
+Besides notes, which it reads and writes through Obsidian's own API, the plugin uses Node.js's file access for:
+
+- the working folder of a session: checking that it exists, its real path, whether it holds `AGENTS.md`, `.codex` or `.mcp.json` (before asking whether you trust it), and listing its files for `@` completion (hidden folders and `node_modules` skipped, at most 5000 files);
+- the copies kept for `:undo` and the saved diffs for `/diff`, in your user cache folder (see below);
+- the temporary file of Ctrl+G (see below);
+- resolving the real paths of the folders and files that the sandbox must deny or keep read-only.
+
+### Vault enumeration
+
+The plugin goes through the vault's file list in three places: to find notes with a blocked tag, so that Codex's sandbox can deny them; to offer file names when you type `[[` inside an input block; and, after a file is renamed, to update links in the unsent input blocks of session notes (Obsidian does not update links inside code blocks).
+
+### Clipboard
+
+The plugin writes to the clipboard when you ask it to: `/copy` and Ctrl+O (the last reply), copying a selection in the interactive screen, and, when Ctrl+G cannot put the edited text back, that text. It reads the clipboard only when you paste into the interactive screen (Cmd+V on macOS, Ctrl+Shift+V elsewhere).
 
 ### Data stored by the plugin
 
@@ -114,6 +140,7 @@ Settings are stored in the plugin's `data.json`. "Always allow" rules, trusted w
 ```sh
 npm install
 npm run build              # writes main.js
+npm run lint               # the checks of the community plugin review (eslint-plugin-obsidianmd)
 npm test                   # unit tests
 npm run test:integration   # the real Codex CLI (on PATH, or CODEX_BIN) against a mock API; needs Python 3
 ```

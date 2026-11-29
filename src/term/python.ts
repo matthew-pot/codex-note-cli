@@ -30,18 +30,18 @@ export function checkPython(path: string, env: NodeJS.ProcessEnv): Promise<Pytho
     };
     try {
       const p = spawn(exe, ["-c", PROBE], { env, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
-      const timer = setTimeout(() => {
+      const timer = window.setTimeout(() => {
         p.kill();
         finish({ ok: false, path: exe, reason: "missing", detail: "timed out" });
       }, 10000);
       p.stdout.on("data", (d) => (out += d));
       p.stderr.on("data", (d) => (err += d));
       p.on("error", (e) => {
-        clearTimeout(timer);
+        window.clearTimeout(timer);
         finish({ ok: false, path: exe, reason: "missing", detail: e.message });
       });
       p.on("exit", () => {
-        clearTimeout(timer);
+        window.clearTimeout(timer);
         const m = /^(\d+\.\d+\.\d+) (ok|old) (found|missing)/m.exec(out);
         if (!m) return finish({ ok: false, path: exe, reason: "missing", detail: (err || out).trim().slice(0, 200) || "no answer" });
         if (m[2] === "old") return finish({ ok: false, path: exe, reason: "old", detail: m[1] });

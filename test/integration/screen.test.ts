@@ -20,7 +20,8 @@ const skip = !existsSync(CODEX) ? "codex missing" : spawnSync("python3", ["-c", 
 
 const pad = (n: number) => String(n).padStart(2, "0");
 (globalThis as any).document = { createElement: () => ({}), body: {}, activeElement: null, querySelector: () => null };
-(globalThis as any).window = { moment: () => { const d = new Date(); const m: any = { locale: () => m, format: (f: string) => f.replace("YYYY", String(d.getFullYear())).replace("MM", pad(d.getMonth() + 1)).replace("DD", pad(d.getDate())).replace("HH", pad(d.getHours())).replace("mm", pad(d.getMinutes())).replace("ss", pad(d.getSeconds())) }; return m; } };
+(globalThis as any).createEl = () => ({});
+(globalThis as any).window = { setTimeout, clearTimeout, setInterval, clearInterval, moment: () => { const d = new Date(); const m: any = { locale: () => m, format: (f: string) => f.replace("YYYY", String(d.getFullYear())).replace("MM", pad(d.getMonth() + 1)).replace("DD", pad(d.getDate())).replace("HH", pad(d.getHours())).replace("mm", pad(d.getMinutes())).replace("ss", pad(d.getSeconds())) }; return m; } };
 
 /** TermHost without a DOM: sessions drawn into headless terminals. */
 class Headless {

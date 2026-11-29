@@ -171,7 +171,7 @@ export function patternToGlobs(pattern: string): string[] {
 export class BlockedTags {
   private readonly set: Set<string>;
   constructor(tags: readonly string[]) {
-    this.set = new Set(tags.map(BlockedTags.norm).filter((x) => x.length > 0));
+    this.set = new Set(tags.map((x) => BlockedTags.norm(x)).filter((x) => x.length > 0));
   }
   static norm(tag: string): string {
     return tag.trim().replace(/^#/, "").toLowerCase();

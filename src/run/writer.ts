@@ -1,27 +1,28 @@
 /** Reading and writing session notes (carried over from Claude Note CLI 0.5.1; spec 4.3). */
 import { MarkdownView, TFile, App } from "obsidian";
 import { Transaction } from "@codemirror/state";
-import { EditorView } from "@codemirror/view";
+import type { EditorView } from "@codemirror/view";
+import { cmOf } from "../ui/internals";
 import { splitLines } from "../core/fence";
 import { ownWrite } from "../ui/panel";
-export function viewsFor(app, file) {
-  const out: any[] = [];
+export function viewsFor(app: App, file: TFile): MarkdownView[] {
+  const out: MarkdownView[] = [];
   app.workspace.iterateAllLeaves((leaf) => {
     const v4 = leaf.view;
     if (v4 instanceof MarkdownView && v4.file?.path === file.path) out.push(v4);
   });
   return out;
 }
-export function editorsFor(app, file) {
-  const out: any[] = [];
+export function editorsFor(app: App, file: TFile): EditorView[] {
+  const out: EditorView[] = [];
   for (const v4 of viewsFor(app, file)) {
     if (v4.getMode() === "preview") continue;
-    const cm = v4.editor.cm;
+    const cm = cmOf(v4.editor);
     if (cm) out.push(cm);
   }
   return out;
 }
-export async function flushViews(app, file) {
+export async function flushViews(app: App, file: TFile): Promise<void> {
   for (const v4 of viewsFor(app, file)) {
     try {
       await v4.save();
@@ -30,19 +31,19 @@ export async function flushViews(app, file) {
     }
   }
 }
-export async function readLines(app, file) {
+export async function readLines(app: App, file: TFile): Promise<string[]> {
   const cm = editorsFor(app, file)[0];
   if (cm) return splitLines(cm.state.doc.toString());
   await flushViews(app, file);
   return splitLines(await app.vault.read(file));
 }
-export function isHighSurrogate(code) {
+export function isHighSurrogate(code: number): boolean {
   return code >= 55296 && code <= 56319;
 }
-export function isLowSurrogate(code) {
+export function isLowSurrogate(code: number): boolean {
   return code >= 56320 && code <= 57343;
 }
-export async function updateNote(app, file, fn3) {
+export async function updateNote(app: App, file: TFile, fn3: (lines: string[]) => string[] | null): Promise<boolean> {
   const cm = editorsFor(app, file)[0];
   if (cm) {
     const before = cm.state.doc.toString();
@@ -71,7 +72,7 @@ export async function updateNote(app, file, fn3) {
   }
   await flushViews(app, file);
   let changed = false;
-  await app.vault.process(file, (text) => {
+  await app.vault.process(file, (text: string) => {
     const next = fn3(splitLines(text));
     if (!next) return text;
     changed = true;

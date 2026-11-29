@@ -14,7 +14,7 @@ import {
   nextTurnNumber, parseFrontmatter, quoteLines, recoverStaleRunning, replaceRunningBlock, setFrontmatterKey,
   stripFrontmatterLines, yamlScalar, findExecutableInput, outputBlockAfter, deleteFrontmatterKey, replyLines, FM_TIER, emptyInputBlock, OutputBlock,
 } from "../core/session";
-import { ParsedInput, SlashName, parseInput } from "../core/input";
+import { SlashName, parseInput } from "../core/input";
 import { SLASH, planCli, splitArgs, splitSlashFlags, toToml } from "../core/commands";
 import { InteractivePlan, MAX_CONFIG_CHARS, choosesSandbox, interactiveArgs, linkedCliArgs, plainArgs } from "../term/launch";
 import { TermEnd, TermStart, endedThread } from "../term/session";
@@ -30,9 +30,12 @@ import { ProtectReason, threadConfig } from "../core/protect";
 import { commandAllowed, commandRules, editRules, editsAllowed } from "../core/allowRules";
 import { CodexSession, CommandApprovalRequest, FileApprovalRequest, Outcome, RateWindow, SetupError, ToolRecord } from "./backend";
 import { Launch, MAX_TESTED_CODEX_VERSION, MIN_CODEX_VERSION, compareVersions, killTree, redactEnv } from "./proc";
-import { DEFAULT_SECRETS, RunProtection, buildRunProtection, expandHome, realIfExists, realOrParent } from "./protection";
+import { DEFAULT_SECRETS, RunProtection, buildRunProtection, realIfExists, realOrParent } from "./protection";
 import { collectNotes, resolveContext } from "./context";
 import { readLines, updateNote, editorsFor } from "./writer";
+import type { AppListResult, ConfigReadResult, ConfigRequirementsResult, ExperimentalFeatureListResult, ExternalAgentConfigResult, GoalResult, HooksListResult, McpStatusResult, ModelListResult, PermissionProfileListResult, PluginInstalledResult, RateLimitsResult, SkillsListResult, ThreadListResult, ThreadReadResult, WireRateWindow, WireTurn } from "./wire";
+import { enabledPluginIds } from "../ui/internals";
+import type { ChildProcess } from "node:child_process";
 import { runProgram, runShellLine } from "./shell";
 import { FileChange, TurnRecorder, UndoStore, planUndo, CannotReason } from "./undo";
 import { RunPanel, PanelRegistry, Card, CardAnswer } from "../ui/panel";
@@ -73,7 +76,8 @@ const PLAN_PROMPT = "Plan only. Do not change any file and do not run commands t
 
 function stripAnsi(s: string): string {
   // colour and cursor sequences of terminal programs
-  return s.replace(/\u001b\[[0-9;?]*[ -\/]*[@-~]|\u001b\][^\u0007\u001b]*(?:\u0007|\u001b\\)|\u001b[@-Z\\-_]/g, "").replace(/\r(?!\n)/g, "\n");
+  // eslint-disable-next-line no-control-regex -- terminal escape sequences start with ESC (0x1b) and may end with BEL (0x07)
+  return s.replace(/\u001b\[[0-9;?]*[ -/]*[@-~]|\u001b\][^\u0007\u001b]*(?:\u0007|\u001b\\)|\u001b[@-Z\\-_]/g, "").replace(/\r(?!\n)/g, "\n");
 }
 
 export interface Settings {
@@ -163,7 +167,7 @@ interface Active {
   session: CodexSession | null;
   abortCtl: AbortController;
   aborted: boolean;
-  shellChild: { child: any } | null;
+  shellChild: { child: ChildProcess } | null;
   /** Instructions added to the running turn (turn/steer), shown in the output block. */
   steers: string[];
   /** The turn is written; the automatic summary is being made (its session is not one to steer). */
@@ -318,7 +322,7 @@ export class Controller {
     const s = a.session;
     if (s) {
       const ok = await s.interrupt();
-      setTimeout(() => {
+      window.setTimeout(() => {
         if (!s.server.exited) s.server.kill(1000);
       }, ok ? 5000 : 1000);
     }
@@ -514,8 +518,8 @@ export class Controller {
   }
 
   pendingSyncs(): Record<string, { thread: string | null; cwd: string; since: number }> {
-    const v = this.app.loadLocalStorage(PENDING_SYNC_KEY);
-    return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+    const v: unknown = this.app.loadLocalStorage(PENDING_SYNC_KEY);
+    return v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, { thread: string | null; cwd: string; since: number }>) : {};
   }
 
   /**
@@ -546,8 +550,8 @@ export class Controller {
       if (!thread && ended && (await session.threadExists(ended))) thread = ended;
       if (!thread && pend) {
         // the screen did not say: a session of Codex's screen made in that folder since it opened
-        const r = await req<any>("thread/list", { limit: 20, cwd: pend.cwd });
-        const made = (Array.isArray(r?.data) ? r.data : []).filter((x: any) => x?.originator === "codex-tui" && typeof x.createdAt === "number" && x.createdAt >= pend.since - 2);
+        const r = await req<ThreadListResult | null>("thread/list", { limit: 20, cwd: pend.cwd });
+        const made = (Array.isArray(r?.data) ? r.data : []).filter((x) => x?.originator === "codex-tui" && typeof x.createdAt === "number" && x.createdAt >= pend.since - 2);
         if (made.length === 1) thread = String(made[0].id);
       }
       if (!thread) {
@@ -555,8 +559,8 @@ export class Controller {
         clear();
         return;
       }
-      const rd = await req<any>("thread/read", { threadId: thread, includeTurns: true });
-      const turns: any[] = Array.isArray(rd?.thread?.turns) ? rd.thread.turns : [];
+      const rd = await req<ThreadReadResult | null>("thread/read", { threadId: thread, includeTurns: true });
+      const turns: WireTurn[] = Array.isArray(rd?.thread?.turns) ? rd.thread.turns : [];
       let count = 0;
       let mismatch = false;
       await updateNote(this.app, file, (ls) => {
@@ -653,7 +657,7 @@ export class Controller {
   /** The working folder a note's runs use (frontmatter, then the default, then the vault). */
   cwdOf(file: TFile): string | null {
     const fm = (this.app.metadataCache.getFileCache(file)?.frontmatter ?? {}) as Record<string, unknown>;
-    return (typeof fm[FM_CWD] === "string" && (fm[FM_CWD] as string).trim()) || this.settings().defaultCwd.trim() || this.vaultRoot();
+    return (typeof fm[FM_CWD] === "string" && fm[FM_CWD].trim()) || this.settings().defaultCwd.trim() || this.vaultRoot();
   }
 
   /**
@@ -793,7 +797,7 @@ export class Controller {
       if (name === "compact" || name === "review") slashTurn = { name, arg: parsed.arg };
       else {
         slashLabel = `/${name}`;
-        let text = "";
+        let text: string;
         if (name === "init") text = INIT_PROMPT;
         else if (name === "plan") {
           if (!parsed.arg.trim()) return void (await this.writeImmediate(file, turn, startedAt, t("slashNeedsArg", { name, hint: SLASH[name].hint ?? "" })));
@@ -1003,13 +1007,13 @@ export class Controller {
    * note's properties: a note that arrives from elsewhere must not be able to widen its own permissions.
    */
   private notePermsAll(): Record<string, { scope?: "all" | "workspace"; approval?: "on-request" | "never" }> {
-    const v = this.app.loadLocalStorage(NOTE_PERM_KEY);
-    return v && typeof v === "object" ? { ...(v as Record<string, any>) } : {};
+    const v: unknown = this.app.loadLocalStorage(NOTE_PERM_KEY);
+    return v && typeof v === "object" ? { ...(v as Record<string, { scope?: "all" | "workspace"; approval?: "on-request" | "never" }>) } : {};
   }
 
   private async mcpNames(session: CodexSession, cwd: string): Promise<string[]> {
     try {
-      const r = await session.request<any>("config/read", { cwd, includeLayers: false }, 15000);
+      const r = await session.request<ConfigReadResult | null>("config/read", { cwd, includeLayers: false }, 15000);
       const servers = r?.config?.mcp_servers;
       return servers && typeof servers === "object" ? Object.keys(servers) : [];
     } catch {
@@ -1055,7 +1059,7 @@ export class Controller {
       for (const command of o.shellLines) {
         if (a.aborted) break;
         a.panel.setPhase(t("phaseShell", { cmd: clipText(command, 60) }));
-        const r = await runShellLine(command, { shell: s.shell, cwd: a.cwd, env: o.d.env, timeoutMs: s.shellTimeoutSec * 1000, maxChars: s.shellMaxChars, onSpawn: (c: any) => (a.shellChild = { child: c }) }, a.abortCtl.signal);
+        const r = await runShellLine(command, { shell: s.shell, cwd: a.cwd, env: o.d.env, timeoutMs: s.shellTimeoutSec * 1000, maxChars: s.shellMaxChars, onSpawn: (c) => (a.shellChild = { child: c }) }, a.abortCtl.signal);
         shell.push({ ...r, executed: true });
         a.panel.upsertTool({ id: `shell-${shell.length}`, name: "!", summary: command, sub: false, decision: null, result: { isError: r.exitCode !== 0, text: r.output } });
       }
@@ -1125,7 +1129,7 @@ export class Controller {
           shell.push({ executed: r.accepted, command, exitCode: r.exitCode, killed: r.status === "interrupted", timedOut: r.timedOut, output: trimmed.text, omitted: trimmed.omitted });
         }
         if (!o.input && !o.slash) {
-          const outcome = session.outcome({ status: a.aborted ? "interrupted" : "completed", id: lastTid }, { tidOverride: lastTid });
+          const outcome = session.outcome({ status: a.aborted ? "interrupted" : "completed", id: lastTid ?? undefined }, { tidOverride: lastTid });
           outcome.tools = outcome.tools.filter((x) => x.name !== "!"); // the shell records are written from `shell`
           return { outcome, shell, notes, footerTail: shell.length > 0 ? t("shellOnlyCx") : null };
         }
@@ -1137,7 +1141,7 @@ export class Controller {
       }
 
       a.panel.setPhase(t("phaseWaiting"));
-      let turn: any;
+      let turn: WireTurn | null;
       let footerTail: string | null = null;
       const model = o.fm[FM_MODEL]?.trim() || s.model.trim() || null;
       const effort = o.fm[FM_EFFORT]?.trim() || s.effort.trim() || null;
@@ -1240,7 +1244,7 @@ export class Controller {
         const grant = ans.kind === "allow" || ans.kind === "allowAlways";
         return { grant, label: grant ? t("decAllow") : t("decDeny") };
       },
-      ask: async (r: { questions: any[] }) => {
+      ask: async (r: { questions: Extract<Card, { kind: "question" }>["questions"] }) => {
         const card: Card = { kind: "question", questions: r.questions };
         const ans = await this.present(a, card);
         return ans.kind === "answers" ? ans.answers : null;
@@ -1357,11 +1361,11 @@ export class Controller {
   /** In the note's panel; also a dialog when the note is not on screen. The first answer wins. */
   present(a: Active, card: Card): Promise<CardAnswer> {
     a.panel.setPhase(card.kind === "approval" ? t("phaseApproval") : t("phaseAnswer"));
-    const p = a.panel.ask(card, a.abortCtl.signal, Math.max(0, this.settings().approvalTimeoutSec) * 1000) as Promise<CardAnswer>;
+    const p = a.panel.ask(card, a.abortCtl.signal, Math.max(0, this.settings().approvalTimeoutSec) * 1000);
     let modal: { close: () => void } | null = null;
     if (!a.abortCtl.signal.aborted && !this.panels.hasVisibleView(a.file.path)) {
       new Notice(card.kind === "approval" ? t("waitingApproval", { note: a.file.basename }) : t("waitingAnswer", { note: a.file.basename }));
-      const pending = a.panel.pending.find((e: any) => e.card === card);
+      const pending = a.panel.pending.find((e) => e.card === card);
       if (pending) modal = cardModal(this.app, card, (ans: CardAnswer) => a.panel.answer(pending.id, ans), a.file.basename);
     }
     return p.finally(() => {
@@ -1412,7 +1416,7 @@ export class Controller {
       for (const command of commands) {
         if (a.aborted) break;
         a.panel.setPhase(t("phaseShell", { cmd: clipText(command, 60) }));
-        const r = await runShellLine(command, { shell: s.shell, cwd, env, timeoutMs: s.shellTimeoutSec * 1000, maxChars: s.shellMaxChars, onSpawn: (c: any) => (a.shellChild = { child: c }) }, a.abortCtl.signal);
+        const r = await runShellLine(command, { shell: s.shell, cwd, env, timeoutMs: s.shellTimeoutSec * 1000, maxChars: s.shellMaxChars, onSpawn: (c) => (a.shellChild = { child: c }) }, a.abortCtl.signal);
         results.push({ ...r, executed: true });
         a.panel.upsertTool({ id: `shell-${results.length}`, name: "!", summary: command, sub: false, decision: null, result: { isError: r.exitCode !== 0, text: r.output } });
       }
@@ -1729,7 +1733,7 @@ export class Controller {
           return false;
         }
       };
-      const req = <T = any>(method: string, params: unknown, ms = 30000) => session.request<T>(method, params, ms);
+      const req = <T = unknown>(method: string, params: unknown, ms = 30000) => session.request<T>(method, params, ms);
       switch (name) {
         case "model": {
           const { flags, rest } = splitSlashFlags(arg);
@@ -1837,21 +1841,21 @@ export class Controller {
             else perms[file.path] = own;
             this.app.saveLocalStorage(NOTE_PERM_KEY, perms);
           }
-          const profiles = await req<any>("permissionProfile/list", { cwd }, 15000).catch(() => null);
+          const profiles = await req<PermissionProfileListResult | null>("permissionProfile/list", { cwd }, 15000).catch(() => null);
           body = [
             `- ${t("setScope")}${sep}${inlineLiteral(this.profileBase(file) === ":workspace" ? "workspace" : "read-only")}`,
             `- approval-policy${sep}${inlineLiteral(this.approvalFor(file))}`,
             `- reviewer${sep}${inlineLiteral("user")}`,
-            ...(Array.isArray(profiles?.data) ? [`- Codex${sep}${profiles.data.map((p: any) => inlineLiteral(String(p.id))).join(" ")}`] : []),
+            ...(Array.isArray(profiles?.data) ? [`- Codex${sep}${profiles.data.map((p) => inlineLiteral(String(p.id))).join(" ")}`] : []),
           ].join("\n");
           break;
         }
         case "status": {
           const acct = session.account;
           const auth = acct.type === "chatgpt" ? t("authChatgpt", { plan: acct.planType ?? "?" }) : acct.type === "apiKey" ? t("authApiKey") : acct.type === "none" ? t("authNone") : t("authCustom");
-          const rl = await req<any>("account/rateLimits/read", {}, 15000).catch(() => null);
+          const rl = await req<RateLimitsResult | null>("account/rateLimits/read", {}, 15000).catch(() => null);
           if (rl?.rateLimits) {
-            const w = (x: any): RateWindow | null => (x && typeof x.usedPercent === "number" ? { usedPercent: x.usedPercent, windowMins: x.windowDurationMins ?? null, resetsAt: x.resetsAt ?? null } : null);
+            const w = (x: WireRateWindow | null | undefined): RateWindow | null => (x && typeof x.usedPercent === "number" ? { usedPercent: x.usedPercent, windowMins: x.windowDurationMins ?? null, resetsAt: x.resetsAt ?? null } : null);
             this.rate = { primary: w(rl.rateLimits.primary), secondary: w(rl.rateLimits.secondary) };
           }
           const usage = threadId ? this.loadUsage(threadId) : null;
@@ -1871,7 +1875,7 @@ export class Controller {
           break;
         }
         case "usage": {
-          const r = await req<any>("account/usage/read", {}, 30000);
+          const r = await req<Record<string, unknown> | null>("account/usage/read", {}, 30000);
           const part = arg.toLowerCase();
           if (part && !["daily", "weekly", "cumulative"].includes(part)) {
             error = t("badArg", { arg, list: ["daily", "weekly", "cumulative"].join(t("listSep")) });
@@ -1882,31 +1886,33 @@ export class Controller {
         }
         case "debug-config": {
           // names and sources only: values can hold tokens (MCP headers, provider keys)
-          const r = await req<any>("config/read", { cwd, includeLayers: true }, 30000);
-          const reqs = await req<any>("configRequirements/read", {}, 15000).catch(() => null);
-          const layers: any[] = Array.isArray(r?.layers) ? r.layers : [];
+          const r = await req<ConfigReadResult | null>("config/read", { cwd, includeLayers: true }, 30000);
+          const reqs = await req<ConfigRequirementsResult | null>("configRequirements/read", {}, 15000).catch(() => null);
+          const layers = Array.isArray(r?.layers) ? r.layers : [];
+          const config = r?.config ?? {};
+          const requirements = reqs?.requirements;
           body = [
             ...layers.map((l) => `- ${inlineLiteral(clipText(JSON.stringify(l.name ?? l.source ?? "?"), 200))}${sep}${Object.keys(l.config ?? {}).map((k) => inlineLiteral(k)).join(" ") || "-"}`),
-            `- config${sep}${Object.keys(r?.config ?? {}).filter((k) => r.config[k] !== null).map((k) => inlineLiteral(k)).join(" ") || "-"}`,
-            `- requirements${sep}${reqs?.requirements ? Object.keys(reqs.requirements).filter((k) => reqs.requirements[k] !== null).map((k) => inlineLiteral(k)).join(" ") || "-" : "-"}`,
+            `- config${sep}${Object.keys(config).filter((k) => config[k] !== null).map((k) => inlineLiteral(k)).join(" ") || "-"}`,
+            `- requirements${sep}${requirements ? Object.keys(requirements).filter((k) => requirements[k] !== null).map((k) => inlineLiteral(k)).join(" ") || "-" : "-"}`,
           ].join("\n");
           break;
         }
         case "warnings": {
-          await new Promise((r) => setTimeout(r, 300)); // warnings arrive as notifications right after the handshake
+          await new Promise((r) => window.setTimeout(r, 300)); // warnings arrive as notifications right after the handshake
           body = bullet(session.warnings.map((w) => sanitizeText(w.replace(/\n/g, " "))));
           break;
         }
         case "goal": {
           if (!(await load())) break;
           const a0 = arg.trim();
-          const show = (g: any) => (g ? `- ${sanitizeText(String(g.objective))}\n- ${inlineLiteral(String(g.status))}` : sanitizeText(t("listEmpty")));
-          if (a0 === "" || a0 === "edit") body = show((await req<any>("thread/goal/get", { threadId })).goal);
+          const show = (g: GoalResult["goal"]) => (g ? `- ${sanitizeText(String(g.objective))}\n- ${inlineLiteral(String(g.status))}` : sanitizeText(t("listEmpty")));
+          if (a0 === "" || a0 === "edit") body = show((await req<GoalResult>("thread/goal/get", { threadId })).goal);
           else if (a0 === "clear") {
             await req("thread/goal/clear", { threadId, origin: "user" });
             body = sanitizeText(t("settingSet", { name: "/goal", value: "-" }));
-          } else if (a0 === "pause" || a0 === "resume") body = show((await req<any>("thread/goal/set", { threadId, status: a0 === "pause" ? "paused" : "active", origin: "user" })).goal);
-          else body = show((await req<any>("thread/goal/set", { threadId, objective: a0, status: "active", origin: "user" })).goal);
+          } else if (a0 === "pause" || a0 === "resume") body = show((await req<GoalResult>("thread/goal/set", { threadId, status: a0 === "pause" ? "paused" : "active", origin: "user" })).goal);
+          else body = show((await req<GoalResult>("thread/goal/set", { threadId, objective: a0, status: "active", origin: "user" })).goal);
           break;
         }
         case "rename": {
@@ -1929,8 +1935,8 @@ export class Controller {
         case "resume": {
           const id = arg.trim();
           if (!id) {
-            const r = await req<any>("thread/list", { limit: 20, cwd }, 30000);
-            const rows: any[] = Array.isArray(r?.data) ? r.data : [];
+            const r = await req<ThreadListResult | null>("thread/list", { limit: 20, cwd }, 30000);
+            const rows = Array.isArray(r?.data) ? r.data : [];
             body = bullet(rows.map((x) => `${inlineLiteral(String(x.id))} ${sanitizeText(clipText(String(x.name ?? x.preview ?? "").replace(/\s+/g, " "), 80))}${x.id === threadId ? " ←" : ""}`));
             break;
           }
@@ -1960,8 +1966,8 @@ export class Controller {
             error = t("badArg", { arg, list: ["verbose", "login <name>"].join(t("listSep")) });
             break;
           }
-          const r = await req<any>("mcpServerStatus/list", { detail: "toolsAndAuthOnly" }).catch(() => req<any>("mcpServerStatus/list", {})).catch(() => null);
-          const list: any[] = Array.isArray(r?.data) ? r.data : [];
+          const r = await req<McpStatusResult | null>("mcpServerStatus/list", { detail: "toolsAndAuthOnly" }).catch(() => req<McpStatusResult | null>("mcpServerStatus/list", {})).catch(() => null);
+          const list = Array.isArray(r?.data) ? r.data : [];
           body =
             list.length === 0
               ? sanitizeText(t("mcpNone"))
@@ -1975,19 +1981,19 @@ export class Controller {
           break;
         }
         case "plugins": {
-          const r = await req<any>("plugin/installed", { cwds: [cwd] });
+          const r = await req<PluginInstalledResult | null>("plugin/installed", { cwds: [cwd] });
           const rows: string[] = [];
           for (const m of Array.isArray(r?.marketplaces) ? r.marketplaces : []) for (const p of Array.isArray(m?.plugins) ? m.plugins : []) rows.push(`${inlineLiteral(String(p.id ?? p.name))} ${inlineLiteral(onOff(p.enabled))}`);
           body = bullet(rows);
           break;
         }
         case "apps": {
-          const r = await req<any>("app/list", { limit: 100 });
-          body = bullet((Array.isArray(r?.data) ? r.data : []).map((x: any) => `${inlineLiteral("$" + String(x.id ?? x.name))} ${sanitizeText(String(x.name ?? ""))} ${inlineLiteral(onOff(x.isEnabled))}`));
+          const r = await req<AppListResult | null>("app/list", { limit: 100 });
+          body = bullet((Array.isArray(r?.data) ? r.data : []).map((x) => `${inlineLiteral("$" + String(x.id ?? x.name))} ${sanitizeText(String(x.name ?? ""))} ${inlineLiteral(onOff(x.isEnabled))}`));
           break;
         }
         case "hooks": {
-          const r = await req<any>("hooks/list", { cwds: [cwd] });
+          const r = await req<HooksListResult | null>("hooks/list", { cwds: [cwd] });
           const rows: string[] = [];
           for (const e of Array.isArray(r?.data) ? r.data : []) for (const h of Array.isArray(e?.hooks) ? e.hooks : []) rows.push(`${inlineLiteral(String(h.eventName ?? "?"))} ${inlineLiteral(clipText(String(h.command ?? h.sourcePath ?? h.handlerType ?? ""), 120))} ${inlineLiteral(onOff(h.enabled))}`);
           body = bullet(rows);
@@ -1997,7 +2003,7 @@ export class Controller {
           const rows: string[] = [];
           let cursor: string | null = null;
           for (let page = 0; page < 10; page++) {
-            const r: any = await req("experimentalFeature/list", { cursor, limit: 100 });
+            const r: ExperimentalFeatureListResult | null = await req<ExperimentalFeatureListResult | null>("experimentalFeature/list", { cursor, limit: 100 });
             for (const f of Array.isArray(r?.data) ? r.data : []) if (f.stage === "beta" || f.stage === "experimental" || f.enabled !== f.defaultEnabled) rows.push(`${inlineLiteral(String(f.name))} ${inlineLiteral(onOff(f.enabled))}${f.displayName ? ` ${sanitizeText(String(f.displayName))}` : ""}`);
             cursor = r?.nextCursor ?? null;
             if (!cursor) break;
@@ -2006,13 +2012,13 @@ export class Controller {
           break;
         }
         case "memories": {
-          const r = await req<any>("config/read", { cwd, includeLayers: false });
+          const r = await req<ConfigReadResult | null>("config/read", { cwd, includeLayers: false });
           body = json(r?.config?.memories ?? {});
           break;
         }
         case "import": {
-          const r = await req<any>("externalAgentConfig/detect", { includeHome: true, cwds: [cwd] });
-          body = bullet((Array.isArray(r?.items) ? r.items : []).map((x: any) => `${inlineLiteral(String(x.itemType ?? "?"))} ${sanitizeText(String(x.description ?? ""))}`));
+          const r = await req<ExternalAgentConfigResult | null>("externalAgentConfig/detect", { includeHome: true, cwds: [cwd] });
+          body = bullet((Array.isArray(r?.items) ? r.items : []).map((x) => `${inlineLiteral(String(x.itemType ?? "?"))} ${sanitizeText(String(x.description ?? ""))}`));
           break;
         }
         default:
@@ -2123,7 +2129,7 @@ export class Controller {
 
   async skillsFor(session: CodexSession, cwd: string): Promise<Array<{ name: string; description: string; path: string }>> {
     try {
-      const r = await session.request<any>("skills/list", { cwds: [cwd] }, 30000);
+      const r = await session.request<SkillsListResult | null>("skills/list", { cwds: [cwd] }, 30000);
       const list: Array<{ name: string; description: string; path: string }> = [];
       for (const e of Array.isArray(r?.data) ? r.data : []) for (const sk of Array.isArray(e?.skills) ? e.skills : []) if (sk?.enabled !== false && typeof sk?.name === "string") list.push({ name: sk.name, description: String(sk.shortDescription ?? sk.description ?? ""), path: String(sk.path ?? "") });
       this.skillCache.set(cwd, { at: Date.now(), list });
@@ -2137,7 +2143,7 @@ export class Controller {
   async skillsForFile(file: TFile): Promise<Array<{ name: string; description: string }>> {
     const vaultRoot = this.vaultRoot();
     const fm = (this.app.metadataCache.getFileCache(file)?.frontmatter ?? {}) as Record<string, unknown>;
-    const cwd = (typeof fm[FM_CWD] === "string" && (fm[FM_CWD] as string).trim()) || this.settings().defaultCwd.trim() || vaultRoot;
+    const cwd = (typeof fm[FM_CWD] === "string" && fm[FM_CWD].trim()) || this.settings().defaultCwd.trim() || vaultRoot;
     if (!cwd) return [];
     const info = await inspectCwd(cwd);
     const hit = this.skillCache.get(info.real);
@@ -2423,7 +2429,7 @@ export class Controller {
     const name = this.settings().apiKeySecret.trim();
     if (!name) return null;
     try {
-      return (this.app as any).secretStorage?.getSecret?.(name) || null;
+      return this.app.secretStorage.getSecret(name) || null;
     } catch {
       return null;
     }
@@ -2449,9 +2455,9 @@ export class Controller {
 
   blockedExecLangs(): Set<string> {
     if (this.settings().keepExecutableLangs) return new Set();
-    const enabled: Set<string> = (this.app as any).plugins?.enabledPlugins ?? new Set();
+    const enabled = enabledPluginIds(this.app);
     const out = new Set<string>();
-    for (const [id, langs] of Object.entries(EXEC_CODE_PLUGINS as Record<string, string[]>)) if (enabled.has(id)) for (const l of langs) out.add(l);
+    for (const [id, langs] of Object.entries(EXEC_CODE_PLUGINS)) if (enabled.has(id)) for (const l of langs) out.add(l);
     return out;
   }
 
@@ -2465,7 +2471,7 @@ export class Controller {
   }
 
   trusted(): string[] {
-    const v = this.app.loadLocalStorage(TRUST_KEY);
+    const v: unknown = this.app.loadLocalStorage(TRUST_KEY);
     return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
   }
   trustedFolders(): string[] {
@@ -2485,11 +2491,11 @@ export class Controller {
       defaultCancel: found.length > 0,
     });
     if (ok) this.app.saveLocalStorage(TRUST_KEY, [...this.trusted(), info.real]);
-    return ok as boolean;
+    return ok;
   }
 
   alwaysAllowAll(): Record<string, string[]> {
-    const v = this.app.loadLocalStorage(ALWAYS_KEY);
+    const v: unknown = this.app.loadLocalStorage(ALWAYS_KEY);
     if (!v || typeof v !== "object") return {};
     const out: Record<string, string[]> = {};
     for (const [k, rs] of Object.entries(v as Record<string, unknown>)) if (Array.isArray(rs)) out[k] = rs.filter((x) => typeof x === "string");
@@ -2524,7 +2530,7 @@ export class Controller {
     this.app.saveLocalStorage(USAGE_KEY, v);
   }
   private loadUsage(threadId: string): { pct: number | null; model: string | null } | null {
-    const v = (this.app.loadLocalStorage(USAGE_KEY) as Record<string, any>) ?? {};
+    const v = (this.app.loadLocalStorage(USAGE_KEY) as Record<string, { pct: number | null; model: string | null } | undefined> | null) ?? {};
     return v[threadId] ?? null;
   }
 
@@ -2532,7 +2538,7 @@ export class Controller {
     return join(this.undoStoreRoot(), "diff", `${threadId.replace(/[^A-Za-z0-9_-]/g, "_")}.json`);
   }
   private undoStoreRoot(): string {
-    return resolve((this.undoStore as any).root ?? "", "..");
+    return resolve(this.undoStore.root ?? "", "..");
   }
   private async saveDiff(threadId: string, turnId: string, diff: string): Promise<void> {
     const f = this.diffPath(threadId);
@@ -2541,7 +2547,7 @@ export class Controller {
   }
   private async loadDiff(threadId: string, turnId: string): Promise<string | null> {
     try {
-      const v = JSON.parse(await fsp.readFile(this.diffPath(threadId), "utf8"));
+      const v = JSON.parse(await fsp.readFile(this.diffPath(threadId), "utf8")) as { turnId?: unknown; diff?: unknown } | null;
       return v?.turnId === turnId && typeof v.diff === "string" && v.diff.trim() ? v.diff : null;
     } catch {
       return null;
@@ -2549,7 +2555,7 @@ export class Controller {
   }
 
   moveCursorToInput(file: TFile): void {
-    const cm: any = editorsFor(this.app, file)[0];
+    const cm = editorsFor(this.app, file)[0];
     if (!cm || !cm.hasFocus) return;
     const lines = splitLines(cm.state.doc.toString());
     const exec = findExecutableInput(lines);
@@ -2592,11 +2598,11 @@ async function listModels(session: CodexSession): Promise<ModelInfo[]> {
   const out: ModelInfo[] = [];
   let cursor: string | null = null;
   for (let page = 0; page < 10; page++) {
-    const r: any = await session.request("model/list", { cursor, limit: 100 }, 30000).catch(() => null);
+    const r: ModelListResult | null = await session.request<ModelListResult | null>("model/list", { cursor, limit: 100 }, 30000).catch(() => null);
     if (!r) break;
     for (const m of Array.isArray(r.data) ? r.data : []) {
       if (m?.hidden) continue;
-      out.push({ id: String(m.id), model: String(m.model ?? m.id), displayName: String(m.displayName ?? ""), isDefault: m.isDefault === true, efforts: Array.isArray(m.supportedReasoningEfforts) ? m.supportedReasoningEfforts.map((e: any) => String(e.reasoningEffort)) : [], tiers: Array.isArray(m.serviceTiers) ? m.serviceTiers.filter((x: any) => x && typeof x.id === "string").map((x: any) => ({ id: String(x.id), name: String(x.name ?? x.id) })) : [] });
+      out.push({ id: String(m.id), model: String(m.model ?? m.id), displayName: String(m.displayName ?? ""), isDefault: m.isDefault === true, efforts: Array.isArray(m.supportedReasoningEfforts) ? m.supportedReasoningEfforts.map((e) => String(e.reasoningEffort)) : [], tiers: Array.isArray(m.serviceTiers) ? m.serviceTiers.filter((x) => x && typeof x.id === "string").map((x) => ({ id: String(x.id), name: String(x.name ?? x.id) })) : [] });
     }
     cursor = r.nextCursor ?? null;
     if (!cursor) break;

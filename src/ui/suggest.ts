@@ -8,6 +8,7 @@
  */
 import { App, Editor, EditorPosition, EditorSuggest, EditorSuggestContext, EditorSuggestTriggerInfo, TFile } from "obsidian";
 import { t } from "../i18n";
+import { suggestionList } from "./internals";
 import { findExecutableInput } from "../core/session";
 import { CLI_PATHS, cliCompletion, cliKey, cliPathCompletion, dashCompletion, slashFlagCompletion, slashNames } from "../core/commands";
 import { detectTriggerInLine } from "../core/launch";
@@ -135,10 +136,10 @@ export class CommandSuggest extends EditorSuggest<Suggestion> {
   ) {
     super(app);
     // Tab takes the highlighted entry, as in Codex's own list (Enter does so already)
-    (this as any).scope?.register?.([], "Tab", (e: KeyboardEvent) => {
-      const list = (this as any).suggestions;
+    this.scope.register([], "Tab", (e: KeyboardEvent) => {
+      const list = suggestionList(this);
       // an internal of Obsidian: where it is missing, Tab keeps its usual meaning
-      if (typeof list?.useSelectedItem !== "function") return;
+      if (!list) return;
       list.useSelectedItem(e);
       return false;
     });

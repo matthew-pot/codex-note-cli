@@ -175,7 +175,7 @@ export function inputLinkRanges(content: string): Array<LinkRef & { from: number
   const source = lines.map((l, i) => (fence[i] || SHELL_LINE(l) ? " ".repeat(l.length) : l)).join("\n");
   const out: Array<LinkRef & { from: number; to: number }> = [];
   for (const m of maskInlineCode(source).matchAll(LINK_RE)) {
-    out.push({ from: m.index!, to: m.index! + m[0].length, ...parseLinkInner(m[2], m[1] === "!") });
+    out.push({ from: m.index, to: m.index + m[0].length, ...parseLinkInner(m[2], m[1] === "!") });
   }
   return out;
 }

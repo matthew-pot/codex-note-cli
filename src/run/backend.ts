@@ -4,10 +4,14 @@
  * The wire protocol stays in codex.ts; this module knows threads, turns and items.
  */
 import { AppServer, ClosedError, MethodNotHandled, RpcError, SpawnSpec, initialize, versionFromUserAgent } from "./codex";
+
+/** How the child is started (tests pass a fake). */
+type SpawnSpecFn = ConstructorParameters<typeof AppServer>[1];
 import { Launch, MIN_CODEX_VERSION, compareVersions } from "./proc";
 import { FileChange, TurnRecorder } from "./undo";
 import { isOurProfile } from "../core/protect";
 import type { TurnState } from "../core/marker";
+import type { AccountReadResult, ThreadLoadResult, TurnStartResult, WireFileChange, WireItem, WireNotification, WireRateWindow, WireServerRequest, WireTurn } from "./wire";
 
 export type ErrorKind = "auth" | "limit" | "context" | "spawn" | "version" | "thread-missing" | "provider-mismatch" | "profile" | "interrupted" | "other";
 
@@ -153,7 +157,7 @@ export function unwrapShell(command: string): string {
 function toChanges(raw: unknown): FileChange[] {
   if (!Array.isArray(raw)) return [];
   const out: FileChange[] = [];
-  for (const c of raw) {
+  for (const c of raw as Array<WireFileChange | null>) {
     if (!c || typeof c.path !== "string") continue;
     const kind = c.kind?.type === "add" || c.kind?.type === "delete" ? c.kind.type : "update";
     out.push({ path: c.path, kind, movePath: typeof c.kind?.move_path === "string" ? c.kind.move_path : null, diff: typeof c.diff === "string" ? c.diff : "" });
@@ -167,7 +171,7 @@ function errorKindOf(info: unknown, message: string): ErrorKind {
     if (info === "contextWindowExceeded") return "context";
     if (/Exceeded$|LimitExceeded$|usageLimit|rateLimit|Budget/i.test(info)) return "limit";
   } else if (info && typeof info === "object") {
-    const v = Object.values(info as Record<string, any>)[0];
+    const v = Object.values(info as Record<string, unknown>)[0] as { httpStatusCode?: unknown } | null | undefined;
     if (v && typeof v === "object" && v.httpStatusCode === 401) return "auth";
     if (v && typeof v === "object" && v.httpStatusCode === 429) return "limit";
   }
@@ -175,15 +179,15 @@ function errorKindOf(info: unknown, message: string): ErrorKind {
   return "other";
 }
 
-export function summarizeItem(item: any, cwd: string): { name: string; summary: string; sub: boolean } | null {
+export function summarizeItem(item: WireItem, cwd: string): { name: string; summary: string; sub: boolean } | null {
   const rel = (p: string) => (p.startsWith(cwd + "/") ? p.slice(cwd.length + 1) : p);
   switch (item.type) {
     case "commandExecution":
       return { name: item.source === "userShell" ? "!" : "exec", summary: unwrapShell(String(item.command ?? "")), sub: false };
     case "fileChange":
-      return { name: "patch", summary: (Array.isArray(item.changes) ? item.changes : []).map((c: any) => `${c.kind?.type ?? "update"} ${rel(String(c.path))}`).join(", "), sub: false };
+      return { name: "patch", summary: (Array.isArray(item.changes) ? item.changes : []).map((c) => `${c.kind?.type ?? "update"} ${rel(String(c.path))}`).join(", "), sub: false };
     case "mcpToolCall":
-      return { name: `mcp:${item.server}`, summary: `${item.tool} ${clip(JSON.stringify(item.arguments ?? {}), 160)}`, sub: false };
+      return { name: `mcp:${String(item.server)}`, summary: `${String(item.tool)} ${clip(JSON.stringify(item.arguments ?? {}), 160)}`, sub: false };
     case "dynamicToolCall":
       return { name: String(item.tool ?? "tool"), summary: clip(JSON.stringify(item.arguments ?? {}), 160), sub: false };
     case "webSearch":
@@ -191,7 +195,7 @@ export function summarizeItem(item: any, cwd: string): { name: string; summary: 
     case "imageView":
       return { name: "view_image", summary: rel(String(item.path ?? "")), sub: false };
     case "collabAgentToolCall":
-      return { name: `agent:${item.tool}`, summary: clip(String(item.prompt ?? ""), 160), sub: true };
+      return { name: `agent:${String(item.tool)}`, summary: clip(String(item.prompt ?? ""), 160), sub: true };
     case "contextCompaction":
       return { name: "compact", summary: "", sub: false };
     case "imageGeneration":
@@ -201,7 +205,7 @@ export function summarizeItem(item: any, cwd: string): { name: string; summary: 
   }
 }
 
-export function itemResult(item: any): { isError: boolean; text: string } | null {
+export function itemResult(item: WireItem): { isError: boolean; text: string } | null {
   switch (item.type) {
     case "commandExecution": {
       const st = String(item.status);
@@ -212,11 +216,11 @@ export function itemResult(item: any): { isError: boolean; text: string } | null
       return { isError: item.status !== "completed", text: "" };
     case "mcpToolCall": {
       if (item.error) return { isError: true, text: String(item.error.message ?? "") };
-      const parts = Array.isArray(item.result?.content) ? item.result.content.map((c: any) => (c?.type === "text" ? String(c.text) : `[${c?.type}]`)) : [];
+      const parts = Array.isArray(item.result?.content) ? item.result.content.map((c) => (c?.type === "text" ? String(c.text) : `[${String(c?.type)}]`)) : [];
       return { isError: item.status === "failed", text: parts.join("\n") };
     }
     case "dynamicToolCall":
-      return { isError: item.success === false, text: Array.isArray(item.contentItems) ? item.contentItems.map((c: any) => (typeof c?.text === "string" ? c.text : "")).join("\n") : "" };
+      return { isError: item.success === false, text: Array.isArray(item.contentItems) ? item.contentItems.map((c) => (typeof c?.text === "string" ? c.text : "")).join("\n") : "" };
     case "webSearch":
     case "imageView":
     case "contextCompaction":
@@ -243,7 +247,7 @@ export function parseShellTimeout(status: string, output: string): { output: str
     const json = m[1].replace(/\\(?:u\{([0-9a-fA-F]{1,6})\}|([\s\S]))/g, (all, hex: string | undefined, ch: string | undefined) =>
       hex !== undefined ? JSON.stringify(String.fromCodePoint(parseInt(hex, 16))).slice(1, -1) : ch === "'" ? "'" : all,
     );
-    return { output: JSON.parse(json) };
+    return { output: JSON.parse(json) as string };
   } catch {
     return { output };
   }
@@ -256,8 +260,8 @@ function clip(s: string, n: number): string {
 interface TurnCollector {
   turnId: string | null;
   acceptStarted: boolean;
-  done: Promise<any>;
-  resolve: (turn: any) => void;
+  done: Promise<WireTurn | null>;
+  resolve: (turn: WireTurn | null) => void;
 }
 
 /**
@@ -295,7 +299,7 @@ export class CodexSession {
   private cwd = "";
   private pendingWork: Promise<unknown>[] = [];
 
-  constructor(private readonly launch: Launch, private readonly cwdForSpawn: string, env: NodeJS.ProcessEnv, private readonly pluginVersion: string, spawnFn?: any) {
+  constructor(private readonly launch: Launch, private readonly cwdForSpawn: string, env: NodeJS.ProcessEnv, private readonly pluginVersion: string, spawnFn?: SpawnSpecFn) {
     const spec: SpawnSpec = { command: launch.command, args: [...launch.prefix, "app-server"], cwd: cwdForSpawn, env: { ...env, ...launch.env } };
     this.server = new AppServer(spec, spawnFn);
   }
@@ -307,8 +311,8 @@ export class CodexSession {
   /** Start the child, handshake, check the version and the sign-in (spec 3.3 step 4, 7.7). */
   async open(opts: { allowNoAccount?: boolean } = {}): Promise<void> {
     this.server.start();
-    this.server.onNotification((m, p) => this.onNotification(m, p));
-    this.server.onServerRequest((m, p) => this.onServerRequest(m, p));
+    this.server.onNotification((m, p) => this.onNotification(m, p as WireNotification | null));
+    this.server.onServerRequest((m, p) => this.onServerRequest(m, p as WireServerRequest | null));
     let init;
     try {
       init = await initialize(this.server, this.pluginVersion);
@@ -319,10 +323,10 @@ export class CodexSession {
     this.codexHome = init.codexHome;
     if (!this.version) throw new SetupError("version", `Could not read the Codex version from "${init.userAgent}".`);
     if (compareVersions(this.version, MIN_CODEX_VERSION) < 0) throw new SetupError("version", this.version);
-    const acct = await this.server.request<any>("account/read", { refreshToken: false }, 15000).catch(() => null);
+    const acct = await this.server.request<AccountReadResult | null>("account/read", { refreshToken: false }, 15000).catch(() => null);
     if (acct) {
       const a = acct.account;
-      if (a && typeof a.type === "string") this.account = { type: a.type, planType: typeof a.planType === "string" ? a.planType : null };
+      if (a && typeof a.type === "string") this.account = { type: a.type as AccountInfo["type"], planType: typeof a.planType === "string" ? a.planType : null };
       else this.account = { type: acct.requiresOpenaiAuth ? "none" : "custom", planType: null };
       // An API key passed as CODEX_API_KEY is not reported by account/read (Codex 0.172.0), so it is not an error then.
       if (!a && acct.requiresOpenaiAuth && !opts.allowNoAccount) throw new SetupError("auth", "not signed in");
@@ -340,18 +344,18 @@ export class CodexSession {
     this.cwd = l.cwd;
     const common: Record<string, unknown> = { cwd: l.cwd, approvalPolicy: l.approvalPolicy, config: l.config };
     if (l.developerInstructions) common.developerInstructions = l.developerInstructions;
-    let r: any;
+    let r: ThreadLoadResult | null;
     try {
-      if (l.threadId) r = await this.server.request("thread/resume", { threadId: l.threadId, excludeTurns: true, ...common }, 60000);
-      else r = await this.server.request("thread/start", { ...common, ...(l.ephemeral ? { ephemeral: true } : {}) }, 60000);
+      if (l.threadId) r = await this.server.request<ThreadLoadResult | null>("thread/resume", { threadId: l.threadId, excludeTurns: true, ...common }, 60000);
+      else r = await this.server.request<ThreadLoadResult | null>("thread/start", { ...common, ...(l.ephemeral ? { ephemeral: true } : {}) }, 60000);
     } catch (e) {
       throw this.classifyLoadError(e, !!l.threadId);
     }
     if (!isOurProfile(r?.activePermissionProfile, l.base)) {
       throw new SetupError("profile", "mismatch", JSON.stringify(r?.activePermissionProfile ?? null));
     }
-    this.threadId = String(r.thread?.id ?? l.threadId);
-    this.model = typeof r.model === "string" ? r.model : null;
+    this.threadId = String(r?.thread?.id ?? l.threadId);
+    this.model = typeof r?.model === "string" ? r.model : null;
     return { threadId: this.threadId, model: this.model, resumed: !!l.threadId };
   }
 
@@ -361,20 +365,20 @@ export class CodexSession {
     if (l.ephemeral) p.ephemeral = true;
     if (lastTurnId) p.lastTurnId = lastTurnId;
     if (l.developerInstructions) p.developerInstructions = l.developerInstructions;
-    let r: any;
+    let r: ThreadLoadResult | null;
     try {
-      r = await this.server.request("thread/fork", p, 60000);
+      r = await this.server.request<ThreadLoadResult | null>("thread/fork", p, 60000);
     } catch (e) {
       throw this.classifyLoadError(e, true);
     }
     if (!isOurProfile(r?.activePermissionProfile, l.base)) throw new SetupError("profile", "mismatch", JSON.stringify(r?.activePermissionProfile ?? null));
     if (opts.adopt) {
       // turns of this session now run on the fork (a side question on a throw-away copy)
-      this.threadId = String(r.thread.id);
+      this.threadId = String(r!.thread!.id);
       this.cwd = l.cwd;
-      this.model = typeof r.model === "string" ? r.model : null;
+      this.model = typeof r!.model === "string" ? r!.model : null;
     }
-    return String(r.thread.id);
+    return String(r!.thread!.id);
   }
 
   private classifyLoadError(e: unknown, resuming: boolean): SetupError {
@@ -431,12 +435,14 @@ export class CodexSession {
     let status = "failed";
     let seen = false;
     let accepted = false;
-    const off = this.server.onNotification((m, p) => {
-      if (m === "item/completed" && p?.item?.type === "commandExecution" && p.item.source === "userShell" && (!col.turnId || p.turnId === col.turnId)) {
+    const off = this.server.onNotification((m, raw) => {
+      const p = raw as WireNotification | null;
+      const item = p?.item;
+      if (m === "item/completed" && item?.type === "commandExecution" && item.source === "userShell" && (!col.turnId || p?.turnId === col.turnId)) {
         seen = true;
-        itemOut = typeof p.item.aggregatedOutput === "string" ? p.item.aggregatedOutput : "";
-        exit = typeof p.item.exitCode === "number" ? p.item.exitCode : null;
-        status = String(p.item.status);
+        itemOut = typeof item.aggregatedOutput === "string" ? item.aggregatedOutput : "";
+        exit = typeof item.exitCode === "number" ? item.exitCode : null;
+        status = String(item.status);
       }
     });
     try {
@@ -459,7 +465,7 @@ export class CodexSession {
   }
 
   /** A model turn (spec 3.3 step 6). Resolves when turn/completed arrives (or the server exits). */
-  async turn(input: unknown[], opts: { model?: string | null; effort?: string | null; serviceTier?: string | null }): Promise<any> {
+  async turn(input: unknown[], opts: { model?: string | null; effort?: string | null; serviceTier?: string | null }): Promise<WireTurn | null> {
     this.resetTurnState();
     const col = this.beginTurn(null, false);
     const params: Record<string, unknown> = { threadId: this.threadId, input };
@@ -468,7 +474,7 @@ export class CodexSession {
     // the ID of one of the model's service tiers; applies to this turn only (other values are ignored by Codex)
     if (opts.serviceTier) params.serviceTierForTurn = opts.serviceTier;
     try {
-      const r = await this.server.request<any>("turn/start", params, 60000);
+      const r = await this.server.request<TurnStartResult | null>("turn/start", params, 60000);
       if (!col.turnId && r?.turn?.id) this.setTurnId(col, r.turn.id);
       return await col.done;
     } catch (e) {
@@ -480,11 +486,11 @@ export class CodexSession {
   }
 
   /** /compact (thread/compact/start) and /review (review/start) run as turns too. */
-  async special(method: "thread/compact/start" | "review/start", params: Record<string, unknown>): Promise<any> {
+  async special(method: "thread/compact/start" | "review/start", params: Record<string, unknown>): Promise<WireTurn | null> {
     this.resetTurnState();
     const col = this.beginTurn(null, true);
     try {
-      const r = await this.server.request<any>(method, { threadId: this.threadId, ...params }, 60000);
+      const r = await this.server.request<TurnStartResult | null>(method, { threadId: this.threadId, ...params }, 60000);
       if (!col.turnId && r?.turn?.id) this.setTurnId(col, r.turn.id);
       return await col.done;
     } catch (e) {
@@ -511,8 +517,8 @@ export class CodexSession {
   }
 
   private beginTurn(turnId: string | null, acceptStarted: boolean): TurnCollector {
-    let resolve!: (v: any) => void;
-    const done = new Promise<any>((r) => (resolve = r));
+    let resolve!: (v: WireTurn | null) => void;
+    const done = new Promise<WireTurn | null>((r) => (resolve = r));
     const col: TurnCollector = { turnId, acceptStarted, done, resolve };
     this.collector = col;
     // the server may exit before turn/completed
@@ -545,17 +551,17 @@ export class CodexSession {
   /** Read the remaining notifications briefly, then close stdin and wait for the exit (spec 3.3 steps 7, 9). */
   async close(drainMs = 500): Promise<void> {
     await Promise.allSettled(this.pendingWork);
-    if (!this.server.exited) await new Promise((r) => setTimeout(r, drainMs));
+    if (!this.server.exited) await new Promise((r) => window.setTimeout(r, drainMs));
     await this.server.shutdown(2000);
     // notifications read while draining may have started more work (undo records)
     await Promise.allSettled(this.pendingWork);
   }
 
-  outcome(turn: any, extra: { tidOverride?: string | null } = {}): Outcome {
+  outcome(turn: WireTurn | null, extra: { tidOverride?: string | null } = {}): Outcome {
     // finished messages, then whatever was still streaming when the turn stopped
     const messages = [...this.texts, ...[...this.partials.values()].filter((x) => x.length > 0)];
     const text = messages.length > 0 ? messages.join("\n\n") : this.reviewText ?? "";
-    const status = turn?.status as string | undefined;
+    const status = turn?.status;
     let state: TurnState;
     let errorKind: ErrorKind | null = null;
     let errorMessage: string | null = null;
@@ -604,7 +610,7 @@ export class CodexSession {
 
   // -------------------------------------------------------------------------
 
-  private onNotification(method: string, p: any): void {
+  private onNotification(method: string, p: WireNotification | null): void {
     const col = this.collector;
     switch (method) {
       case "turn/started":
@@ -612,7 +618,7 @@ export class CodexSession {
         return;
       case "turn/completed":
         if (col && p?.turn && (!col.turnId || p.turn.id === col.turnId)) {
-          if (!col.turnId) this.setTurnId(col, p.turn.id);
+          if (!col.turnId) this.setTurnId(col, p.turn.id as string);
           col.resolve(p.turn);
         }
         return;
@@ -659,7 +665,7 @@ export class CodexSession {
       }
       case "account/rateLimits/updated": {
         const rl = p?.rateLimits;
-        const w = (x: any): RateWindow | null => (x && typeof x.usedPercent === "number" ? { usedPercent: x.usedPercent, windowMins: x.windowDurationMins ?? null, resetsAt: x.resetsAt ?? null } : null);
+        const w = (x: WireRateWindow | null | undefined): RateWindow | null => (x && typeof x.usedPercent === "number" ? { usedPercent: x.usedPercent, windowMins: x.windowDurationMins ?? null, resetsAt: x.resetsAt ?? null } : null);
         this.hooks?.onRateLimits?.(w(rl?.primary), w(rl?.secondary), typeof rl?.planType === "string" ? rl.planType : null);
         return;
       }
@@ -674,7 +680,7 @@ export class CodexSession {
     }
   }
 
-  private onItem(completed: boolean, item: any, turnId: string | undefined): void {
+  private onItem(completed: boolean, item: WireItem | undefined, turnId: string | undefined): void {
     if (!item || typeof item.type !== "string" || item.type === "userMessage" || item.type === "hookPrompt") return;
     // A ! line counts as "executed" once Codex accepted it (shell() sets the flag), not through its items.
     if (!(item.type === "commandExecution" && item.source === "userShell")) this.received = true;
@@ -694,20 +700,22 @@ export class CodexSession {
       this.reviewText = item.review;
       return;
     }
+    // every item Codex sends carries an id
+    const itemId = item.id as string;
     if (item.type === "fileChange") {
       const changes = toChanges(item.changes);
-      this.fileItems.set(item.id, changes);
+      this.fileItems.set(itemId, changes);
       if (completed && turnId) {
         const rec = this.recorderFor(turnId);
-        if (rec) this.pendingWork.push(rec.onCompleted(item.id, String(item.status), changes).catch(() => void 0));
+        if (rec) this.pendingWork.push(rec.onCompleted(itemId, String(item.status), changes).catch(() => void 0));
       }
     }
     const s = summarizeItem(item, this.cwd);
     if (!s) return;
-    const prev = this.tools.get(item.id);
-    const rec: ToolRecord = { id: item.id, name: s.name, summary: s.summary || prev?.summary || "", sub: s.sub, decision: prev?.decision ?? null, result: completed ? itemResult(item) : prev?.result ?? null };
+    const prev = this.tools.get(itemId);
+    const rec: ToolRecord = { id: itemId, name: s.name, summary: s.summary || prev?.summary || "", sub: s.sub, decision: prev?.decision ?? null, result: completed ? itemResult(item) : prev?.result ?? null };
     if (completed && item.type === "commandExecution" && item.status === "declined" && !rec.decision) rec.decision = "declined";
-    this.tools.set(item.id, rec);
+    this.tools.set(itemId, rec);
     this.hooks?.onTool(rec);
   }
 
@@ -730,20 +738,20 @@ export class CodexSession {
     if (hit) return hit;
     const end = Date.now() + ms;
     while (Date.now() < end) {
-      await new Promise((r) => setTimeout(r, 25));
+      await new Promise((r) => window.setTimeout(r, 25));
       const h = this.fileItems.get(itemId);
       if (h) return h;
     }
     return null;
   }
 
-  private async onServerRequest(method: string, p: any): Promise<unknown> {
+  private async onServerRequest(method: string, p: WireServerRequest | null): Promise<unknown> {
     const h = this.hooks;
     if (!h) throw new MethodNotHandled(method);
     switch (method) {
       case "item/commandExecution/requestApproval": {
         const command = String(p?.command ?? "");
-        const actions = Array.isArray(p?.commandActions) ? p.commandActions.map((a: any) => a?.command).filter((x: any) => typeof x === "string") : [];
+        const actions = Array.isArray(p?.commandActions) ? p.commandActions.map((a) => a?.command).filter((x): x is string => typeof x === "string") : [];
         const inner = unwrapShell(command) || actions.join(" && ");
         const net = p?.networkApprovalContext;
         const rec = this.toolFor(String(p?.itemId), "exec", inner);
@@ -790,7 +798,7 @@ export class CodexSession {
       case "item/tool/requestUserInput": {
         const qs = Array.isArray(p?.questions) ? p.questions : [];
         const answers = await h.ask({
-          questions: qs.map((q: any) => ({ id: String(q.id), header: String(q.header ?? ""), question: String(q.question ?? ""), isOther: q.isOther === true, isSecret: q.isSecret === true, options: Array.isArray(q.options) ? q.options.map((o: any) => ({ label: String(o.label ?? ""), description: String(o.description ?? "") })) : null })),
+          questions: qs.map((q) => ({ id: String(q.id), header: String(q.header ?? ""), question: String(q.question ?? ""), isOther: q.isOther === true, isSecret: q.isSecret === true, options: Array.isArray(q.options) ? q.options.map((o) => ({ label: String(o.label ?? ""), description: String(o.description ?? "") })) : null })),
         });
         const out: Record<string, { answers: string[] }> = {};
         for (const q of qs) out[String(q.id)] = { answers: answers?.[String(q.id)] ?? [] };
@@ -808,7 +816,8 @@ export class CodexSession {
   // -------------------------------------------------------------------------
   // Plain requests used by the "/" commands
 
-  request<T = any>(method: string, params: unknown, timeoutMs = 30000): Promise<T> {
+  /** T is the expected shape of the result (wire.ts); it is not checked. */
+  request<T = unknown>(method: string, params: unknown, timeoutMs = 30000): Promise<T> {
     return this.server.request<T>(method, params, timeoutMs);
   }
 }

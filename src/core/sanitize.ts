@@ -2,10 +2,10 @@
  * Output sanitising (spec 7.5). Carried over from Claude Note CLI 0.5.1. The callout escape also
  * covers Claude Note CLI's own identifiers (ncli), so a reply cannot fake that plugin's records either.
  */
-import { scanTopLevelFences, splitLines } from "./fence";
-import { codeSpans, codeSpansIn, toSafeCodeSpan, EVALUATED_INLINE_RE } from "./inline";
+import { FenceBlock, scanTopLevelFences, splitLines } from "./fence";
+import { CodeSpan, codeSpans, codeSpansIn, toSafeCodeSpan, EVALUATED_INLINE_RE } from "./inline";
 import { t } from "../i18n";
-export const EXEC_CODE_PLUGINS = {
+export const EXEC_CODE_PLUGINS: Record<string, string[]> = {
   "execute-code": [
     "js",
     "javascript",
@@ -176,35 +176,40 @@ export const KNOWN_LANGS = new Set([
 ]);
 export const ALLOWED_SCHEMES = new Set(["http", "https", "mailto"]);
 export const BARE_DANGEROUS_RE = /^(?:(?:obsidian|file):|(?:javascript|vbscript|data|app):(?=\S))/i;
-export function escapePunct(s2) {
-  return s2.replace(/[\\`*_{}\[\]()#+\-.!<>|~=$%&]/g, "\\$&");
+export interface SanitizeOptions {
+  blockedLangs?: ReadonlySet<string>;
+  allowMermaid?: boolean;
 }
-export function decodeEntities(s2) {
-  return s2.replace(/&#[xX]([0-9a-fA-F]+);?/g, (m3, h4) => fromCp(Number.parseInt(h4, 16), m3)).replace(/&#([0-9]+);?/g, (m3, d3) => fromCp(Number.parseInt(d3, 10), m3)).replace(/&colon;/gi, ":").replace(/&tab;/gi, "	").replace(/&newline;/gi, "\n");
+export function escapePunct(s2: string): string {
+  return s2.replace(/[\\`*_{}[\]()#+\-.!<>|~=$%&]/g, "\\$&");
 }
-export function fromCp(cp2, fallback) {
+export function decodeEntities(s2: string): string {
+  return s2.replace(/&#[xX]([0-9a-fA-F]+);?/g, (m3: string, h4: string) => fromCp(Number.parseInt(h4, 16), m3)).replace(/&#([0-9]+);?/g, (m3: string, d3: string) => fromCp(Number.parseInt(d3, 10), m3)).replace(/&colon;/gi, ":").replace(/&tab;/gi, "	").replace(/&newline;/gi, "\n");
+}
+export function fromCp(cp2: number, fallback: string): string {
   return Number.isFinite(cp2) && cp2 >= 0 && cp2 <= 1114111 ? String.fromCodePoint(cp2) : fallback;
 }
-export function schemeOf(dest) {
+export function schemeOf(dest: string): string | null {
+  // eslint-disable-next-line no-control-regex -- control characters are removed on purpose before the scheme is read
   const d3 = decodeEntities(dest).replace(/[\u0000-\u0020\u007f]+/g, "");
-  const m3 = /^([A-Za-z][A-Za-z0-9+.\-]*):/.exec(d3);
+  const m3 = /^([A-Za-z][A-Za-z0-9+.-]*):/.exec(d3);
   return m3 ? m3[1].toLowerCase() : null;
 }
-export function isAllowedDestination(dest) {
+export function isAllowedDestination(dest: string): boolean {
   if (dest.includes("`")) return false;
   if (/&[A-Za-z][A-Za-z0-9]*;/.test(dest.replace(/&(?:colon|tab|newline|amp);/gi, ""))) return false;
   const s2 = schemeOf(dest);
   if (s2 === null) return true;
   return ALLOWED_SCHEMES.has(s2);
 }
-export function sanitizeResponse(markdown, opts = {}) {
+export function sanitizeResponse(markdown: string, opts: SanitizeOptions = {}): { text: string; closedFence: boolean; changedLangs: string[] } {
   const lines = splitLines(markdown);
   const fences = scanTopLevelFences(lines, { lenientClose: true });
-  const out: any[] = [];
-  const changedLangs: any[] = [];
+  const out: string[] = [];
+  const changedLangs: string[] = [];
   let closedFence = false;
   let cursor = 0;
-  const flushText = (from, to4) => {
+  const flushText = (from: number, to4: number) => {
     if (to4 <= from) return;
     out.push(...sanitizeText(lines.slice(from, to4).join("\n")).split("\n"));
   };
@@ -219,11 +224,11 @@ export function sanitizeResponse(markdown, opts = {}) {
   flushText(cursor, lines.length);
   return { text: out.join("\n"), closedFence, changedLangs };
 }
-export function rewriteFence(lines, f3, opts) {
+export function rewriteFence(lines: readonly string[], f3: FenceBlock, opts: SanitizeOptions): { lines: string[]; changedFrom: string | null; addedClose: boolean } {
   const run = f3.fenceChar.repeat(f3.fenceLen);
   const lang = f3.lang;
   let newLang = lang;
-  let changedFrom: any = null;
+  let changedFrom: string | null = null;
   if (lang !== "") {
     const lower = lang.toLowerCase();
     const blocked = opts.blockedLangs?.has(lower) === true;
@@ -233,7 +238,7 @@ export function rewriteFence(lines, f3, opts) {
       changedFrom = lang;
     }
   }
-  const result: any[] = [];
+  const result: string[] = [];
   if (changedFrom) result.push(t("origLang", { lang: inlineLiteral(changedFrom) }));
   result.push(run + newLang);
   const contentEnd = f3.closed ? f3.endLine - 1 : f3.endLine;
@@ -246,8 +251,8 @@ export function rewriteFence(lines, f3, opts) {
   }
   return { lines: result, changedFrom, addedClose };
 }
-export function perLineSpans(text) {
-  const spans: any[] = [];
+export function perLineSpans(text: string): CodeSpan[] {
+  const spans: CodeSpan[] = [];
   let start = 0;
   for (; ; ) {
     const nl3 = text.indexOf("\n", start);
@@ -258,7 +263,7 @@ export function perLineSpans(text) {
   }
   return spans;
 }
-export function trustedSpans(text) {
+export function trustedSpans(text: string): CodeSpan[] {
   const para = codeSpans(text);
   const line = new Set(perLineSpans(text).map((s2) => `${s2.start}:${s2.end}`));
   return para.filter((s2) => {
@@ -274,7 +279,7 @@ export function trustedSpans(text) {
     return true;
   });
 }
-export function sanitizeText(raw) {
+export function sanitizeText(raw: string): string {
   const text = raw.replace(/\r\n?/g, "\n");
   const spans = trustedSpans(text);
   let out = "";
@@ -287,7 +292,7 @@ export function sanitizeText(raw) {
   return joinPieces(out, transformRegion(text, pos, text.length));
 }
 export const ZWSP = "\u200B";
-export function joinPieces(a2, b3) {
+export function joinPieces(a2: string, b3: string): string {
   if (b3.startsWith("`")) {
     if (a2.endsWith("`")) return a2 + ZWSP + b3;
     const lastToken = /\S*$/.exec(a2)![0];
@@ -295,18 +300,18 @@ export function joinPieces(a2, b3) {
   }
   return a2 + b3;
 }
-export function atLineStart(text, i2) {
+export function atLineStart(text: string, i2: number): boolean {
   const lineStart = text.lastIndexOf("\n", i2 - 1) + 1;
   return /^(?: {0,3}>[ \t]?)* {0,3}$/.test(text.slice(lineStart, i2));
 }
-export const ENTITY = { "`": "&#96;", "<": "&lt;", "!": "&#33;" };
-export const AUTOLINK_RE = /^<([A-Za-z][A-Za-z0-9+.\-]{1,31}):([^\s<>`]*)>/;
+export const ENTITY: Record<string, string> = { "`": "&#96;", "<": "&lt;", "!": "&#33;" };
+export const AUTOLINK_RE = /^<([A-Za-z][A-Za-z0-9+.-]{1,31}):([^\s<>`]*)>/;
 export const EMAIL_AUTOLINK_RE = /^<[a-zA-Z0-9.!#$%&'*+/=?^_{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*>/;
-export const SAFE_DEST_RE = /^[^\s<>`\[\]!\\]+$/;
+export const SAFE_DEST_RE = /^[^\s<>`[\]!\\]+$/;
 export const REF_DEF_RE = /^\[([^\]\n]+)\]:[ \t]*(?:\n(?: {0,3}>[ \t]?)*[ \t]*)?(<[^>\n]*>|\S+)/;
-export function transformRegion(text, from, to4) {
+export function transformRegion(text: string, from: number, to4: number): string {
   let out = "";
-  const code = (content) => {
+  const code = (content: string) => {
     out = joinPieces(out, toSafeCodeSpan(content));
   };
   let i2 = from;
@@ -398,6 +403,7 @@ export function transformRegion(text, from, to4) {
             e2 += 2;
             continue;
           }
+          // eslint-disable-next-line no-control-regex -- a link destination ends at a control character, as in CommonMark
           if (/[\s\u0000-\u001f]/.test(ch)) break;
           if (ch === "(") depth++;
           else if (ch === ")") {
@@ -447,6 +453,6 @@ export function transformRegion(text, from, to4) {
   }
   return out;
 }
-export function inlineLiteral(s2) {
+export function inlineLiteral(s2: string): string {
   return toSafeCodeSpan(s2);
 }

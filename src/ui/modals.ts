@@ -29,10 +29,10 @@ export function confirmModal(app: App, o3: { title: string; paragraphs: string[]
     m3.open();
   });
 }
-export function cardModal(app, card, answer, noteName) {
+export function cardModal(app: App, card: Card, answer: (a: CardAnswer) => void, noteName: string): { close: () => void } {
   // one answer per card: a button answers and then closes the dialog, and closing would answer again
   let settled = false;
-  const finish = (a2) => {
+  const finish = (a2: CardAnswer) => {
     if (settled) return;
     settled = true;
     answer(a2);

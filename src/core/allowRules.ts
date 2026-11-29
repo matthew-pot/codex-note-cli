@@ -5,10 +5,10 @@
  */
 import { PathEnv, cmpKey, normalizePath } from "./paths";
 const TWO_WORD = new Set(["git", "npm", "npx", "pnpm", "yarn", "bun", "docker", "kubectl", "cargo", "go", "gh", "brew", "pip", "pip3", "uv", "poetry", "make", "dotnet", "swift", "xcodebuild"]);
-function splitShellRaw(command) {
-  const out: any[] = [];
+function splitShellRaw(command: string): string[] {
+  const out: string[] = [];
   let cur = "";
-  let q4: any = null;
+  let q4: string | null = null;
   for (let i2 = 0; i2 < command.length; i2++) {
     const c2 = command[i2];
     if (q4) {
@@ -48,7 +48,7 @@ function splitShellRaw(command) {
   out.push(cur);
   return out.map((s2) => s2.trim()).filter((s2) => s2.length > 0);
 }
-function splitShell(command) {
+function splitShell(command: string): string[] {
   return splitShellRaw(command).map((s2) => s2.replace(/^(?:[A-Za-z_][A-Za-z0-9_]*=(?:"[^"]*"|'[^']*'|\S*)\s+)+/, "").trim()).filter((s2) => s2.length > 0);
 }
 const ENV_ASSIGN_RE = /^[A-Za-z_][A-Za-z0-9_]*\+?=/;
@@ -56,8 +56,8 @@ const ENV_ASSIGN_RE = /^[A-Za-z_][A-Za-z0-9_]*\+?=/;
  * 覚えた規則で承認を省いてよい形のコマンドか。コマンド置換・プロセス置換・ヒアドキュメント・コメント・
  * /dev/null と fd の複製以外へのリダイレクト・閉じていない引用符があれば true（＝承認カードに回す）
  */
-function hasUnsafeShellSyntax(command) {
-  let q4: any = null;
+function hasUnsafeShellSyntax(command: string): boolean {
+  let q4: string | null = null;
   for (let i2 = 0; i2 < command.length; i2++) {
     const c2 = command[i2];
     if (q4 === "'") {
@@ -100,7 +100,7 @@ function hasUnsafeShellSyntax(command) {
   }
   return q4 !== null;
 }
-function commandKind(sub) {
+function commandKind(sub: string): string {
   const words = sub.split(/\s+/);
   const first = words[0] ?? "";
   if (TWO_WORD.has(first) && words[1] && !words[1].startsWith("-")) return `${first} ${words[1]}`;

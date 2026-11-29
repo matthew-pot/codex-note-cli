@@ -4,7 +4,7 @@ import { StringDecoder } from "node:string_decoder";
 import { t } from "../i18n";
 import { killTree, platform } from "./proc";
 import { isHighSurrogate, isLowSurrogate } from "./writer";
-export function shellCommand(command, shell, env, plat = platform) {
+export function shellCommand(command: string, shell: string, env: NodeJS.ProcessEnv, plat: NodeJS.Platform = platform): { file: string; args: string[] } {
   const s2 = shell.trim();
   if (plat === "win32") {
     const file2 = s2 || "powershell.exe";
@@ -15,15 +15,15 @@ export function shellCommand(command, shell, env, plat = platform) {
   return { file, args: ["-c", command] };
 }
 export class HeadTail {
-  constructor(max) {
+  constructor(max: number) {
     this.max = max;
   }
-  max;
+  max: number;
   head = "";
   tail = "";
   dropped = 0;
   headDone = false;
-  push(s2) {
+  push(s2: string): void {
     const half = Math.ceil(this.max / 2);
     if (!this.headDone) {
       let take = half - this.head.length;
@@ -46,22 +46,30 @@ export class HeadTail {
       this.tail = this.tail.slice(cut);
     }
   }
-  result() {
+  result(): { text: string; omitted: number } {
     if (this.dropped === 0) return { text: this.head + this.tail, omitted: 0 };
     return { text: `${this.head}
 ${t("omittedMiddle", { n: this.dropped })}
 ${this.tail}`, omitted: this.dropped };
   }
 };
-export function runShellLine(command: string, o3: any, signal?: AbortSignal): Promise<{ command: string; exitCode: number | null; killed: boolean; timedOut: boolean; output: string; omitted: number }> {
+export interface ShellLineOptions {
+  shell: string;
+  cwd: string;
+  env: NodeJS.ProcessEnv;
+  timeoutMs: number;
+  maxChars: number;
+  onSpawn?: (c: ChildProcess) => void;
+}
+export function runShellLine(command: string, o3: ShellLineOptions, signal?: AbortSignal): Promise<{ command: string; exitCode: number | null; killed: boolean; timedOut: boolean; output: string; omitted: number }> {
   return new Promise((resolve5) => {
     const { file, args } = shellCommand(command, o3.shell, o3.env);
     const buf = new HeadTail(Math.max(0, o3.maxChars));
     let killed = false;
     let timedOut = false;
     let settled = false;
-    let child: any = null;
-    let timer;
+    let child: ChildProcess | null = null;
+    let timer: number | null = null;
     const stop = () => {
       killed = true;
       if (child) killTree(child);
@@ -70,7 +78,7 @@ export function runShellLine(command: string, o3: any, signal?: AbortSignal): Pr
     const finish = (exitCode: number | null, extra?: string) => {
       if (settled) return;
       settled = true;
-      if (timer) clearTimeout(timer);
+      if (timer) window.clearTimeout(timer);
       signal?.removeEventListener("abort", onAbort);
       if (extra) buf.push(extra);
       const r2 = buf.result();
@@ -93,17 +101,17 @@ export function runShellLine(command: string, o3: any, signal?: AbortSignal): Pr
       finish(null, t("shellSpawnFailed", { msg: e2 instanceof Error ? e2.message : String(e2) }));
       return;
     }
-    const c2 = child as ChildProcess;
+    const c2 = child;
     o3.onSpawn?.(c2);
     const dec = { out: new StringDecoder("utf8"), err: new StringDecoder("utf8") };
-    c2.stdout?.on("data", (d3) => buf.push(dec.out.write(d3)));
-    c2.stderr?.on("data", (d3) => buf.push(dec.err.write(d3)));
+    c2.stdout?.on("data", (d3: Buffer) => buf.push(dec.out.write(d3)));
+    c2.stderr?.on("data", (d3: Buffer) => buf.push(dec.err.write(d3)));
     c2.on("error", (e2) => finish(null, "\n" + t("shellSpawnFailed", { msg: e2.message })));
     c2.on("close", (code) => {
       buf.push(dec.out.end() + dec.err.end());
       finish(code);
     });
-    timer = setTimeout(() => {
+    timer = window.setTimeout(() => {
       timedOut = true;
       stop();
     }, Math.max(1e3, o3.timeoutMs));
@@ -157,8 +165,8 @@ export function runProgram(
       buf.push(text);
       o.onData?.(text);
     };
-    child.stdout?.on("data", (d) => take(dec.out.write(d)));
-    child.stderr?.on("data", (d) => take(dec.err.write(d)));
+    child.stdout?.on("data", (d: Buffer) => take(dec.out.write(d)));
+    child.stderr?.on("data", (d: Buffer) => take(dec.err.write(d)));
     child.on("error", (e) => finish(null, "\n" + t("shellSpawnFailed", { msg: e.message })));
     child.on("close", (code) => {
       take(dec.out.end() + dec.err.end());

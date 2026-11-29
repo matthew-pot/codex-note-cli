@@ -352,7 +352,7 @@ export function parseFrontmatter(lines: readonly string[]): Record<string, strin
     let raw = m[2].trim();
     if (raw.length >= 2 && ((raw.startsWith('"') && raw.endsWith('"')) || (raw.startsWith("'") && raw.endsWith("'")))) {
       try {
-        raw = raw.startsWith('"') ? JSON.parse(raw) : raw.slice(1, -1).replace(/''/g, "'");
+        raw = raw.startsWith('"') ? (JSON.parse(raw) as string) : raw.slice(1, -1).replace(/''/g, "'");
       } catch {
         raw = raw.slice(1, -1);
       }

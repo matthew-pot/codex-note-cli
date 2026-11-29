@@ -206,14 +206,16 @@ export function killTree(child: ChildProcess, graceMs = 3000): void {
       /* gone */
     }
   }
-  setTimeout(() => {
+  const timer: unknown = window.setTimeout(() => {
     try {
       process.kill(-pid, 0);
       process.kill(-pid, "SIGKILL");
     } catch {
       /* gone */
     }
-  }, graceMs).unref?.();
+  }, graceMs);
+  // under Node (the tests) the timer is an object that must not keep the process alive; in Obsidian it is a number
+  (timer as { unref?: () => void }).unref?.();
 }
 
 const SENSITIVE_KEY_RE = /KEY|TOKEN|SECRET|PASSWORD|PASSWD|AUTH|CREDENTIAL|COOKIE|SESSION/i;

@@ -60,7 +60,7 @@
 .cxcli-card-always {
   display: grid;
   grid-template-columns: auto 1fr;
-  column-gap: var(--size-4-2);
+  gap: 0 var(--size-4-2);
   align-items: center;
 }
 .cxcli-card-always-box { grid-column: 1; grid-row: 1; margin: 0; }
@@ -126,7 +126,6 @@
 .cxcli-input-link {
   color: var(--link-color);
   text-decoration: underline;
-  text-decoration-color: var(--link-color);
 }
 .cxcli-input-link.is-unresolved {
   color: var(--link-unresolved-color);
@@ -146,7 +145,9 @@ a.cxcli-input-link { cursor: var(--cursor-link); }
 .cxcli-card-questions input[type="password"] { width: 100%; }
 
 /* ---- the interactive screen (spec 13.3) ---- */
-.cxcli-term { display: flex; flex-direction: column; height: 100%; padding: 0 !important; overflow: hidden; }
+/* the tab's content element: the leaf's type in the selector outweighs Obsidian's padding of .view-content */
+.workspace-leaf-content[data-type="codex-note-cli-terminal"] > .view-content.cxcli-term { padding: 0; }
+.cxcli-term { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
 .cxcli-term-bar { display: flex; align-items: center; gap: var(--size-4-2); padding: var(--size-4-1) var(--size-4-2); border-bottom: 1px solid var(--background-modifier-border); font-size: var(--font-ui-small); color: var(--text-muted); }
 .cxcli-term-host { flex: 1 1 auto; min-height: 0; padding: var(--size-4-1); background: var(--background-primary); }
 .cxcli-term-host .xterm { height: 100%; }
@@ -325,10 +326,12 @@ a.cxcli-input-link { cursor: var(--cursor-link); }
     overflow: hidden;
 }
 
-.xterm-dim {
+/* Codex Note CLI: "!important" removed, the selector made more specific instead (xterm.js 6 dims with a
+ * colour, not with opacity, so this only guards against an opacity from elsewhere) */
+.xterm .xterm-dim {
     /* Dim should not apply to background, so the opacity of the foreground color is applied
      * explicitly in the generated class and reset to 1 here */
-    opacity: 1 !important;
+    opacity: 1;
 }
 
 .xterm-underline-1 { text-decoration: underline; }
@@ -383,9 +386,10 @@ a.cxcli-input-link { cursor: var(--cursor-link); }
 }
 
 /* Arrows */
+/* Codex Note CLI: "!important" removed (xterm.js 6 does not create these arrow elements) */
 .xterm .xterm-scrollable-element > .scrollbar > .scra {
 	cursor: pointer;
-	font-size: 11px !important;
+	font-size: 11px;
 }
 
 .xterm .xterm-scrollable-element > .visible {

@@ -29,7 +29,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
 let clipboard = "";
 Object.defineProperty(globalThis, "navigator", { value: { clipboard: { writeText: async (x: string) => void (clipboard = x) } }, configurable: true });
 (globalThis as any).document = { createElement: () => stub(), body: stub(), activeElement: null, querySelector: () => null };
+// Obsidian's global createEl, and the window's own timers (the plugin uses window.setTimeout)
+(globalThis as any).createEl = () => stub();
 (globalThis as any).window = {
+  setTimeout,
+  clearTimeout,
+  setInterval,
+  clearInterval,
   moment: () => {
     const d = new Date();
     const m: any = {

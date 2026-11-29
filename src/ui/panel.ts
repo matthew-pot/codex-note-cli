@@ -10,36 +10,40 @@ import { editorInfoField } from "obsidian";
 import { t, useWidePunct, clipText } from "../i18n";
 import { splitLines } from "../core/fence";
 import { indexDoc, isOutputTampered } from "../core/session";
-export const ownWrite = Annotation.define();
+import type { InputBlock } from "../core/session";
+import type { ToolRecord } from "../run/backend";
+import type { Range } from "@codemirror/state";
+import type { DecorationSet } from "@codemirror/view";
+export const ownWrite = Annotation.define<boolean>();
 export class RunPanel {
-  constructor(onAbort) {
+  constructor(onAbort: () => void) {
     this.onAbort = onAbort;
   }
-  onAbort;
+  onAbort: () => void;
   static seq = 0;
   id = ++RunPanel.seq;
   phase = t("phaseStarting");
   text = "";
-  tools: any[] = [];
+  tools: ToolRecord[] = [];
   pending: Array<{ id: number; card: Card; resolve: (a: CardAnswer) => void }> = [];
   listeners = new Set<() => void>();
   nextCard = 1;
-  subscribe(fn3) {
+  subscribe(fn3: () => void): () => boolean {
     this.listeners.add(fn3);
     return () => this.listeners.delete(fn3);
   }
   emit() {
     for (const f3 of this.listeners) f3();
   }
-  setPhase(p3) {
+  setPhase(p3: string): void {
     this.phase = p3;
     this.emit();
   }
-  appendText(t3) {
+  appendText(t3: string): void {
     this.text += t3;
     this.emit();
   }
-  upsertTool(r2) {
+  upsertTool(r2: ToolRecord): void {
     const i2 = this.tools.findIndex((x2) => x2.id === r2.id);
     if (i2 >= 0) this.tools[i2] = { ...r2 };
     else this.tools.push({ ...r2 });
@@ -53,13 +57,13 @@ export class RunPanel {
     return new Promise<CardAnswer>((resolve5) => {
       const id4 = this.nextCard++;
       let done = false;
-      let timer: any = null;
+      let timer: number | null = null;
       const onAbort = () => finish(card.kind === "approval" ? { kind: "deny", message: "" } : { kind: "cancel" });
       const finish = (a2: CardAnswer) => {
         signal?.removeEventListener("abort", onAbort);
         if (done) return;
         done = true;
-        if (timer) clearTimeout(timer);
+        if (timer) window.clearTimeout(timer);
         this.pending = this.pending.filter((p3) => p3.id !== id4);
         this.emit();
         resolve5(a2);
@@ -71,7 +75,7 @@ export class RunPanel {
       }
       signal?.addEventListener("abort", onAbort, { once: true });
       if (timeoutMs > 0) {
-        timer = setTimeout(
+        timer = window.setTimeout(
           () => finish(card.kind === "approval" ? { kind: "deny", message: "" } : { kind: "cancel" }),
           timeoutMs
         );
@@ -90,18 +94,18 @@ export class RunPanel {
 export class PanelRegistry {
   map = new Map<string, RunPanel>();
   views = new Set<EditorView>();
-  get(path) {
+  get(path: string): RunPanel | undefined {
     return this.map.get(path);
   }
-  set(path, p3) {
+  set(path: string, p3: RunPanel): void {
     this.map.set(path, p3);
     this.refresh();
   }
-  delete(path) {
+  delete(path: string): void {
     this.map.delete(path);
     this.refresh();
   }
-  rekey(from, to4) {
+  rekey(from: string, to4: string): void {
     const p3 = this.map.get(from);
     if (!p3) return;
     this.map.delete(from);
@@ -111,10 +115,10 @@ export class PanelRegistry {
   get size() {
     return this.map.size;
   }
-  attach(v4) {
+  attach(v4: EditorView): void {
     this.views.add(v4);
   }
-  detach(v4) {
+  detach(v4: EditorView): void {
     this.views.delete(v4);
   }
   /** 位置の計算をやり直させる */
@@ -122,7 +126,7 @@ export class PanelRegistry {
     for (const v4 of this.views) v4.dispatch({ effects: refreshEffect.of(null) });
   }
   /** このファイルを表示しているエディターがあるか（承認カードをダイアログで代替するかの判断） */
-  hasVisibleView(path) {
+  hasVisibleView(path: string): boolean {
     for (const v4 of this.views) {
       const f3 = v4.state.field(editorInfoField, false)?.file;
       if (f3 && f3.path === path && v4.dom.isConnected && v4.dom.offsetParent !== null) return true;
@@ -131,13 +135,13 @@ export class PanelRegistry {
   }
 };
 export const refreshEffect = StateEffect.define<null>();
-export function el(tag: string, cls?: string, text?: string): HTMLElement {
-  const e2 = document.createElement(tag);
+export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
+  const e2 = createEl(tag);
   if (cls) e2.className = cls;
   if (text !== void 0) e2.textContent = text;
   return e2;
 }
-export function noFocusSteal(b3) {
+export function noFocusSteal(b3: HTMLElement): void {
   b3.addEventListener("mousedown", (e2) => e2.preventDefault());
 }
 let alwaysSeq = 0;
@@ -197,10 +201,10 @@ export function renderCard(card: Card, answer: (a: CardAnswer) => void): HTMLEle
     const left = el("div", "cxcli-card-always");
     let always: HTMLInputElement | null = null;
     if (card.alwaysRules && card.alwaysRules.length > 0) {
-      always = el("input", "cxcli-card-always-box") as HTMLInputElement;
+      always = el("input", "cxcli-card-always-box");
       always.type = "checkbox";
       always.id = `cxcli-always-${++alwaysSeq}`;
-      const label = el("label", "cxcli-card-always-label", t("alwaysLabel")) as HTMLLabelElement;
+      const label = el("label", "cxcli-card-always-label", t("alwaysLabel"));
       label.htmlFor = always.id;
       label.title = card.alwaysRules.join("\n");
       left.append(always, label, el("div", "cxcli-card-always-note", card.alwaysNote ?? t("alwaysNote")));
@@ -227,7 +231,7 @@ export function renderCard(card: Card, answer: (a: CardAnswer) => void): HTMLEle
       const box = el("div", "cxcli-card-q");
       box.append(el("div", "cxcli-card-title", q.header ? `${q.header}${useWidePunct() ? "\uFF1A" : ": "}${q.question}` : q.question));
       const chosen = new Set<string>();
-      const free = el("input", "cxcli-card-msg") as HTMLInputElement;
+      const free = el("input", "cxcli-card-msg");
       free.type = q.isSecret ? "password" : "text";
       free.dir = "auto";
       free.placeholder = t("freePlaceholder");
@@ -237,7 +241,7 @@ export function renderCard(card: Card, answer: (a: CardAnswer) => void): HTMLEle
       };
       for (const o of q.options ?? []) {
         const label = el("label", "cxcli-card-opt");
-        const input = el("input") as HTMLInputElement;
+        const input = el("input");
         input.type = "radio";
         input.name = `cxcli-q-${instId}-${qi}`;
         input.addEventListener("change", () => {
@@ -245,7 +249,7 @@ export function renderCard(card: Card, answer: (a: CardAnswer) => void): HTMLEle
           if (input.checked) chosen.add(o.label);
           sync();
         });
-        label.append(input, document.createTextNode(` ${o.label}`));
+        label.append(input, ` ${o.label}`);
         if (o.description) label.append(el("span", "cxcli-card-desc", `${useWidePunct() ? "\u3000" : " \u2014 "}${o.description}`));
         box.append(label);
       }
@@ -266,7 +270,7 @@ export function renderCard(card: Card, answer: (a: CardAnswer) => void): HTMLEle
   }
   return root;
 }
-export function mountRunPanelDOM(p3) {
+export function mountRunPanelDOM(p3: RunPanel): { root: HTMLElement; cleanup: () => void } {
   const root = el("div", "cxcli-run");
   const head = el("div", "cxcli-run-head");
   const phase = el("span", "cxcli-run-phase");
@@ -294,24 +298,26 @@ export function mountRunPanelDOM(p3) {
   };
   render();
   const off = p3.subscribe(render);
-  return { root, cleanup: off };
+  return { root, cleanup: () => void off() };
 }
+/** The widget's element with the function that stops its updates. */
+type PanelRoot = HTMLElement & { cxcliOff?: () => void };
 export class RunWidget extends WidgetType {
-  constructor(panel) {
+  constructor(panel: RunPanel) {
     super();
     this.panel = panel;
   }
-  panel;
-  eq(o3) {
+  panel: RunPanel;
+  eq(o3: RunWidget): boolean {
     return o3.panel === this.panel;
   }
-  toDOM() {
+  toDOM(): HTMLElement {
     const { root, cleanup } = mountRunPanelDOM(this.panel);
-    (root as any).cxcliOff = cleanup;
+    (root as PanelRoot).cxcliOff = cleanup;
     return root;
   }
-  destroy(dom) {
-    dom.cxcliOff?.();
+  destroy(dom: HTMLElement): void {
+    (dom as PanelRoot).cxcliOff?.();
   }
   ignoreEvent() {
     return true;
@@ -341,7 +347,7 @@ export function runningRange(state: EditorState): { widgetAt: number; lockFrom: 
   const idx = indexDoc(lines);
   const running = idx.running;
   if (!running) return null;
-  let input: any = null;
+  let input: InputBlock | null = null;
   for (const b of idx.inputs) if (b.endLine < running.headerLine) input = b;
   const lineAt = (n: number) => state.doc.line(Math.min(n + 1, state.doc.lines));
   return {
@@ -350,12 +356,12 @@ export function runningRange(state: EditorState): { widgetAt: number; lockFrom: 
     lockTo: lineAt(running.endLine).to,
   };
 }
-export function panelExtension(reg) {
-  const pathOf = (s2) => s2.field(editorInfoField, false)?.file?.path ?? null;
-  const build = (s2) => {
+export function panelExtension(reg: PanelRegistry) {
+  const pathOf = (s2: EditorState) => s2.field(editorInfoField, false)?.file?.path ?? null;
+  const build = (s2: EditorState): DecorationSet => {
     const path = pathOf(s2);
     const lines = docLines(s2.doc);
-    const items: any[] = [];
+    const items: Range<Decoration>[] = [];
     for (const out of indexDoc(lines).outputs) {
       if (isOutputTampered(lines, out, true)) {
         const lineObj = s2.doc.line(Math.min(out.headerLine + 1, s2.doc.lines));
@@ -369,7 +375,7 @@ export function panelExtension(reg) {
     }
     return items.length > 0 ? Decoration.set(items, true) : Decoration.none;
   };
-  const field = StateField.define({
+  const field = StateField.define<DecorationSet>({
     create: (s2) => build(s2),
     update(deco, tr4) {
       if (tr4.docChanged || tr4.effects.some((e2) => e2.is(refreshEffect))) return build(tr4.state);

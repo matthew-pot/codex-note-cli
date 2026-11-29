@@ -1,6 +1,11 @@
 /** Inline code spans (carried over from Claude Note CLI 0.5.1). */
-export function paragraphRanges(text) {
-  const ranges: any[] = [];
+export interface CodeSpan {
+  start: number;
+  end: number;
+  ticks: number;
+}
+export function paragraphRanges(text: string): Array<[number, number]> {
+  const ranges: Array<[number, number]> = [];
   const re5 = /\n(?:[ \t]*\n)+/g;
   let start = 0;
   for (let m3 = re5.exec(text); m3; m3 = re5.exec(text)) {
@@ -10,8 +15,8 @@ export function paragraphRanges(text) {
   ranges.push([start, text.length]);
   return ranges.filter(([s2, e2]) => e2 > s2);
 }
-export function codeSpansIn(text, from, to4) {
-  const spans: any[] = [];
+export function codeSpansIn(text: string, from: number, to4: number): CodeSpan[] {
+  const spans: CodeSpan[] = [];
   let i2 = from;
   while (i2 < to4) {
     const c2 = text[i2];
@@ -47,10 +52,10 @@ export function codeSpansIn(text, from, to4) {
   }
   return spans;
 }
-export function codeSpans(text) {
+export function codeSpans(text: string): CodeSpan[] {
   return paragraphRanges(text).flatMap(([s2, e2]) => codeSpansIn(text, s2, e2));
 }
-export function maskInlineCode(text) {
+export function maskInlineCode(text: string): string {
   const spans = codeSpans(text);
   if (spans.length === 0) return text;
   let out = "";
@@ -61,7 +66,7 @@ export function maskInlineCode(text) {
   }
   return out + text.slice(pos);
 }
-export function toCodeSpan(content) {
+export function toCodeSpan(content: string): string {
   const single = content.replace(/\r\n?|\n|\u2028|\u2029/g, " ");
   let longest = 0;
   for (const m3 of single.matchAll(/`+/g)) longest = Math.max(longest, m3[0].length);
@@ -70,7 +75,7 @@ export function toCodeSpan(content) {
   return fence + pad + single + pad + fence;
 }
 export const EVALUATED_INLINE_RE = /^\s*(?:\$?=|(?:INPUT|BUTTON|VIEW|META_BIND)\[|<%)/i;
-export function toSafeCodeSpan(content) {
+export function toSafeCodeSpan(content: string): string {
   const c2 = EVALUATED_INLINE_RE.test(content) ? "\u200B" + content : content;
   return toCodeSpan(c2);
 }

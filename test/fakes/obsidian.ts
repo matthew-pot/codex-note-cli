@@ -73,6 +73,10 @@ export class TFolder extends TAbstractFile {}
 export function getAllTags(cache: any): string[] {
   return cache?.tags ?? [];
 }
+/** Obsidian's moment; the tests set window.moment. */
+export function moment(...args: unknown[]): unknown {
+  return (globalThis as any).window.moment(...args);
+}
 export function getLanguage() {
   return "en";
 }

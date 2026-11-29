@@ -2,7 +2,7 @@
  * Resolving [[links]] and ![[embeds]] (spec 6.1). Links are passed as absolute paths; Codex can read
  * them unless the profile denies them, so no per-file read grant is needed (unlike Claude Note CLI).
  */
-import { App, TFile, getAllTags } from "obsidian";
+import { App, CachedMetadata, TFile, getAllTags } from "obsidian";
 import { join } from "node:path";
 import { t } from "../i18n";
 import { BlockConfig, blockedByPath, extractBlock, extractHeadingSection, stripFrontmatter } from "../core/context";
@@ -68,7 +68,7 @@ async function exclusion(i: ContextInput, f: TFile): Promise<{ reason: string | 
 
 const linkLabel = (l: LinkRef) => (l.embed ? t("embedLabel", { link: `[[${l.raw}]]` }) : `[[${l.raw}]]`);
 
-export function isSessionCache(cache: any): boolean {
+export function isSessionCache(cache: CachedMetadata | null | undefined): boolean {
   return cache?.frontmatter?.[FM_KIND] === "session";
 }
 
@@ -110,7 +110,7 @@ export async function resolveContext(i: ContextInput): Promise<ResolvedContext> 
     const cache = i.app.metadataCache.getFileCache(dest);
     const text = await i.app.vault.cachedRead(dest);
     if (isSessionCache(cache) && !full && !link.heading && !link.blockId) {
-      const summary = cache?.frontmatter?.[FM_SUMMARY];
+      const summary: unknown = cache?.frontmatter?.[FM_SUMMARY];
       if (typeof summary !== "string" || summary.trim() === "") {
         out.warnings.push(t("wSummaryEmpty", { label, link: `[[${link.raw}]]` }));
         continue;
@@ -122,7 +122,7 @@ export async function resolveContext(i: ContextInput): Promise<ResolvedContext> 
       continue;
     }
     if (link.heading) {
-      const sec = extractHeadingSection(text, cache?.headings as any, link.heading);
+      const sec = extractHeadingSection(text, cache?.headings, link.heading);
       if (sec === null) {
         out.warnings.push(t("wHeading", { label }));
         continue;
@@ -131,7 +131,7 @@ export async function resolveContext(i: ContextInput): Promise<ResolvedContext> 
       continue;
     }
     if (link.blockId) {
-      const b = extractBlock(text, cache?.blocks as any, link.blockId);
+      const b = extractBlock(text, cache?.blocks, link.blockId);
       if (b === null) {
         out.warnings.push(t("wBlock", { label }));
         continue;
@@ -139,7 +139,7 @@ export async function resolveContext(i: ContextInput): Promise<ResolvedContext> 
       out.embeds.push({ path: dest.path, section: `^${link.blockId}`, content: b });
       continue;
     }
-    out.embeds.push({ path: dest.path, section: null, content: stripFrontmatter(text, cache as any) });
+    out.embeds.push({ path: dest.path, section: null, content: stripFrontmatter(text, cache) });
   }
   return out;
 }

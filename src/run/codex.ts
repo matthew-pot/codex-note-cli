@@ -8,6 +8,7 @@
 import { ChildProcess, spawn } from "node:child_process";
 import { StringDecoder } from "node:string_decoder";
 import { killTree, platform } from "./proc";
+import type { InitializeResult } from "./wire";
 
 export const CLIENT_NAME = "codex_note_cli";
 export const CLIENT_TITLE = "Codex Note CLI";
@@ -37,8 +38,18 @@ export class ClosedError extends Error {
   }
 }
 
-export type ServerRequestHandler = (method: string, params: any, id: number | string) => Promise<unknown>;
-export type NotificationHandler = (method: string, params: any) => void;
+/** `params` is whatever Codex sent; each handler reads the fields it knows (see wire.ts). */
+export type ServerRequestHandler = (method: string, params: unknown, id: number | string) => Promise<unknown>;
+export type NotificationHandler = (method: string, params: unknown) => void;
+
+/** One line from the app-server: a response, a request or a notification. */
+interface WireMessage {
+  id?: number | string | null;
+  method?: unknown;
+  params?: unknown;
+  result?: unknown;
+  error?: { code?: unknown; message?: string; data?: unknown } | null;
+}
 
 /** JSON-RPC "method not found": the answer to requests this plugin does not handle (spec 3.4). */
 export class MethodNotHandled extends Error {
@@ -59,7 +70,7 @@ const MAX_LINE = 64 * 1024 * 1024;
 export class AppServer {
   private child: ChildProcess | null = null;
   private nextId = 1;
-  private readonly pending = new Map<number, { method: string; resolve: (v: any) => void; reject: (e: Error) => void; timer: NodeJS.Timeout | null }>();
+  private readonly pending = new Map<number | string, { method: string; resolve: (v: unknown) => void; reject: (e: Error) => void; timer: number | null }>();
   private buf = "";
   private readonly decoder = new StringDecoder("utf8");
   private notifyHandlers: NotificationHandler[] = [];
@@ -114,15 +125,16 @@ export class AppServer {
     this.requestHandler = h;
   }
 
-  request<T = any>(method: string, params: unknown, timeoutMs = 0): Promise<T> {
+  /** T is the expected shape of the result (wire.ts); it is not checked. */
+  request<T = unknown>(method: string, params: unknown, timeoutMs = 0): Promise<T> {
     if (this.exited || !this.child?.stdin?.writable) return Promise.reject(this.spawnError ?? new ClosedError(method));
     const id = this.nextId++;
     return new Promise<T>((resolve, reject) => {
-      const timer = timeoutMs > 0 ? setTimeout(() => {
+      const timer = timeoutMs > 0 ? window.setTimeout(() => {
         this.pending.delete(id);
         reject(new Error(`${method} timed out after ${timeoutMs} ms`));
       }, timeoutMs) : null;
-      this.pending.set(id, { method, resolve, reject, timer });
+      this.pending.set(id, { method, resolve: resolve as (v: unknown) => void, reject, timer });
       this.write({ id, method, params });
     });
   }
@@ -156,10 +168,10 @@ export class AppServer {
     if (this.exited) return Promise.resolve(true);
     return new Promise((resolve) => {
       const done = () => {
-        clearTimeout(timer);
+        window.clearTimeout(timer);
         resolve(true);
       };
-      const timer = setTimeout(() => {
+      const timer = window.setTimeout(() => {
         this.exitWaiters = this.exitWaiters.filter((w) => w !== done);
         resolve(false);
       }, ms);
@@ -194,23 +206,24 @@ export class AppServer {
   }
 
   private onLine(line: string): void {
-    let msg: any;
+    let msg: WireMessage | null;
     try {
-      msg = JSON.parse(line);
+      msg = JSON.parse(line) as WireMessage | null;
     } catch {
       return; // not JSON (should not happen on stdout); ignore
     }
     if (!msg || typeof msg !== "object") return;
-    const hasId = msg.id !== undefined && msg.id !== null;
+    const id = msg.id;
+    const hasId = id !== undefined && id !== null;
     if (hasId && typeof msg.method === "string") {
-      void this.answer(msg.id, msg.method, msg.params);
+      void this.answer(id, msg.method, msg.params);
       return;
     }
     if (hasId) {
-      const p = this.pending.get(msg.id);
+      const p = this.pending.get(id);
       if (!p) return;
-      this.pending.delete(msg.id);
-      if (p.timer) clearTimeout(p.timer);
+      this.pending.delete(id);
+      if (p.timer) window.clearTimeout(p.timer);
       if (msg.error) p.reject(new RpcError(p.method, Number(msg.error.code), String(msg.error.message ?? "error"), msg.error.data));
       else p.resolve(msg.result);
       return;
@@ -246,7 +259,7 @@ export class AppServer {
     const tail = this.decoder.end();
     if (tail) this.onData(tail + "\n");
     for (const [id, p] of this.pending) {
-      if (p.timer) clearTimeout(p.timer);
+      if (p.timer) window.clearTimeout(p.timer);
       p.reject(this.spawnError ?? new ClosedError(p.method));
       this.pending.delete(id);
     }
@@ -263,7 +276,7 @@ export function versionFromUserAgent(ua: string | null | undefined): string | nu
 
 /** Standard handshake (spec 3.3 step 4). `experimentalApi` stays off. */
 export async function initialize(server: AppServer, version: string, timeoutMs = 20000): Promise<{ userAgent: string; codexHome: string | null; platformOs: string | null }> {
-  const r = await server.request<any>(
+  const r = await server.request<InitializeResult | null>(
     "initialize",
     { clientInfo: { name: CLIENT_NAME, title: CLIENT_TITLE, version }, capabilities: { experimentalApi: false, requestAttestation: false } },
     timeoutMs,

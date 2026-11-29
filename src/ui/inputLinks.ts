@@ -1,7 +1,8 @@
 /** Clickable [[links]] inside input blocks, and [[ completion there (carried over from Claude Note CLI 0.5.1). */
-import { App, EditorSuggest, Keymap, TFile, editorInfoField, editorLivePreviewField, prepareFuzzySearch } from "obsidian";
-import { Prec, StateEffect } from "@codemirror/state";
-import { Decoration, EditorView, ViewPlugin } from "@codemirror/view";
+import { App, Editor, EditorPosition, EditorSuggest, EditorSuggestContext, EditorSuggestTriggerInfo, Keymap, TAbstractFile, TFile, editorInfoField, editorLivePreviewField, prepareFuzzySearch } from "obsidian";
+import { EditorState, Prec, Range, StateEffect } from "@codemirror/state";
+import { Decoration, DecorationSet, EditorView, ViewPlugin, ViewUpdate } from "@codemirror/view";
+import type { LinkRef } from "../core/input";
 import { t } from "../i18n";
 import { inputLinkRanges } from "../core/input";
 import { findInputBlocks } from "../core/session";
@@ -15,17 +16,17 @@ export class InputLinkViews {
     for (const v4 of this.views) v4.dispatch({ effects: inputLinkRefresh.of(null) });
   }
 };
-export function modName() {
+export function modName(): string {
   return process.platform === "darwin" ? "Cmd" : "Ctrl";
 }
-export function resolveInputLink(app, link, sourcePath) {
+export function resolveInputLink(app: App, link: LinkRef, sourcePath: string): TAbstractFile | null {
   if (link.target === "") return app.vault.getAbstractFileByPath(sourcePath);
   return app.metadataCache.getFirstLinkpathDest(link.target, sourcePath);
 }
-export function inputLinkDecorations(app, state) {
+export function inputLinkDecorations(app: App, state: EditorState): DecorationSet {
   const file = state.field(editorInfoField, false)?.file ?? null;
   const lines = docLines(state.doc);
-  const marks: any[] = [];
+  const marks: Range<Decoration>[] = [];
   for (const b3 of findInputBlocks(lines)) {
     if (b3.contentEnd < b3.contentStart || b3.contentEnd >= state.doc.lines) continue;
     const base = state.doc.line(b3.contentStart + 1).from;
@@ -41,26 +42,26 @@ export function inputLinkDecorations(app, state) {
   }
   return Decoration.set(marks, true);
 }
-export function linkElOf(e2) {
-  const el4 = e2.target;
-  return el4 && typeof el4.closest === "function" ? el4.closest(".cxcli-input-link") : null;
+export function linkElOf(e2: Event): Element | null {
+  const el4 = e2.target as { closest?: unknown } | null;
+  return el4 && typeof el4.closest === "function" ? (el4 as Element).closest(".cxcli-input-link") : null;
 }
 /**
  * 入力ブロックのリンクのクリック。ライブプレビューでは、ふつうのクリックで開く（カーソルがそのリンクの中にあるときは編集のため開かない）。
  * ソース表示では Cmd/Ctrl+クリックだけで開く（Obsidian のリンクと同じ）。Cmd/Ctrl+クリックは新しいタブ。閲覧表示ではクリックで開く。
  * エディターでは mousedown で、閲覧表示では click で開く。開いたら true
  */
-export function handleInputLinkPointer(app, e2) {
+export function handleInputLinkPointer(app: App, e2: MouseEvent): boolean {
   if (e2.button !== 0 || e2.defaultPrevented) return false;
   const el4 = linkElOf(e2);
   if (!el4) return false;
   const href = el4.getAttribute("data-cxcli-href") ?? "";
   const pane = Keymap.isModEvent(e2);
   const editorEl = el4.closest(".cm-editor");
-  let sourcePath;
+  let sourcePath: string;
   if (editorEl) {
     if (e2.type !== "mousedown") return false;
-    const view = EditorView.findFromDOM(editorEl);
+    const view = EditorView.findFromDOM(editorEl as HTMLElement);
     if (!view) return false;
     if (!pane) {
       if (view.state.field(editorLivePreviewField, false) === false) return false;
@@ -80,19 +81,19 @@ export function handleInputLinkPointer(app, e2) {
   return true;
 }
 /** 入力ブロックの中の [[ ]] を、リンクの色で示す。Cmd/Ctrl+クリックで開き、Cmd/Ctrl を押しながら重ねるとページプレビュー */
-export function inputLinkExtension(app, reg) {
+export function inputLinkExtension(app: App, reg: InputLinkViews) {
   const plugin = ViewPlugin.fromClass(
     class {
       view: EditorView;
       hover: { hoverPopover: unknown };
-      decorations: any;
-      constructor(view) {
+      decorations: DecorationSet;
+      constructor(view: EditorView) {
         this.view = view;
         this.hover = { hoverPopover: null };
         this.decorations = inputLinkDecorations(app, view.state);
         reg.views.add(view);
       }
-      update(u2) {
+      update(u2: ViewUpdate) {
         if (u2.docChanged || u2.transactions.some((tr4) => tr4.effects.some((e2) => e2.is(inputLinkRefresh)))) this.decorations = inputLinkDecorations(app, u2.state);
       }
       destroy() {
@@ -102,10 +103,10 @@ export function inputLinkExtension(app, reg) {
     {
       decorations: (p3) => p3.decorations,
       eventHandlers: {
-        mousedown(e2) {
+        mousedown(e2: MouseEvent) {
           return handleInputLinkPointer(app, e2);
         },
-        mouseover(this: any, e2, view) {
+        mouseover(this: { hover: { hoverPopover: unknown } }, e2: MouseEvent, view: EditorView) {
           const el4 = linkElOf(e2);
           if (!el4) return false;
           const file = view.state.field(editorInfoField, false)?.file ?? app.workspace.getActiveFile();
@@ -118,9 +119,9 @@ export function inputLinkExtension(app, reg) {
   return Prec.high(plugin);
 }
 /** 閲覧表示：cxcli のコードブロックの中の [[ ]] を、クリックで開けるリンクにする（文字は変えない） */
-export function linkifyInputCode(app, code, sourcePath) {
+export function linkifyInputCode(app: App, code: Element, sourcePath: string): void {
   const nodes = Array.from(code.childNodes);
-  if (nodes.length === 0 || nodes.some((n2: any) => n2.nodeType !== 3)) return;
+  if (nodes.length === 0 || nodes.some((n2) => n2.nodeType !== 3)) return;
   const text = code.textContent ?? "";
   const ranges = inputLinkRanges(text);
   if (ranges.length === 0) return;
@@ -150,36 +151,36 @@ export function linkifyInputCode(app, code, sourcePath) {
 }
 /** 入力ブロックの中で [[ を打ったときのファイル名の補完（Obsidian の補完はコードブロックの中では出ないため） */
 export class InputLinkSuggest extends EditorSuggest<TFile> {
-  constructor(app, noteEdit) {
+  constructor(app: App, noteEdit: (path: string, text: string) => void) {
     super(app);
     this.noteEdit = noteEdit;
     this.limit = 50;
   }
-  noteEdit;
-  onTrigger(cursor, editor, _file2) {
+  noteEdit: (path: string, text: string) => void;
+  onTrigger(cursor: EditorPosition, editor: Editor, _file2: TFile | null): EditorSuggestTriggerInfo | null {
     const lines = editor.getValue().replace(/\r\n?/g, "\n").split("\n");
     const block = findInputBlocks(lines).find((b3) => cursor.line >= b3.contentStart && cursor.line <= b3.contentEnd);
     if (!block) return null;
     if (innerFenceMask(lines.slice(block.contentStart, block.contentEnd + 1))[cursor.line - block.contentStart]) return null;
     const before = (lines[cursor.line] ?? "").slice(0, cursor.ch);
     if (before.startsWith("!") && !/^!\[\[/.test(before)) return null;
-    const m3 = /\[\[([^\[\]|#^\n]*)$/.exec(before);
+    const m3 = /\[\[([^[\]|#^\n]*)$/.exec(before);
     if (!m3 || maskInlineCode(before).slice(m3.index, m3.index + 2) !== "[[") return null;
     return { start: { line: cursor.line, ch: m3.index + 2 }, end: cursor, query: m3[1] };
   }
-  getSuggestions(ctx) {
+  getSuggestions(ctx: EditorSuggestContext): TFile[] {
     const files = this.app.vault.getFiles();
     const q4 = ctx.query.trim();
     if (!q4) return [...files].sort((a2, b3) => (b3.stat?.mtime ?? 0) - (a2.stat?.mtime ?? 0)).slice(0, this.limit);
     const match = prepareFuzzySearch(q4);
     return files.map((f3) => ({ f: f3, m: match(f3.extension === "md" ? f3.path.slice(0, -3) : f3.path) })).filter((x2) => x2.m).sort((a2, b3) => b3.m!.score - a2.m!.score).slice(0, this.limit).map((x2) => x2.f);
   }
-  renderSuggestion(f3, el4) {
+  renderSuggestion(f3: TFile, el4: HTMLElement): void {
     el4.createDiv({ text: f3.extension === "md" ? f3.basename : f3.name });
     const folder = f3.parent?.path;
     if (folder && folder !== "/") el4.createDiv({ text: folder, cls: "cxcli-suggest-desc" });
   }
-  selectSuggestion(f3) {
+  selectSuggestion(f3: TFile): void {
     const ctx = this.context;
     if (!ctx) return;
     const linktext = this.app.metadataCache.fileToLinktext(f3, ctx.file?.path ?? "", true);

@@ -6,14 +6,15 @@ import { buildOutputBlock, indexDoc, pendingInputBlock, setFrontmatterKey, FM_TH
 import { inputBlockLines } from "../core/launch";
 import { formatToolLines } from "../core/record";
 import { itemResult, summarizeItem } from "../run/backend";
+import type { WireItem, WireTurn } from "../run/wire";
 
 /** The turns after the last one the note already holds (all of them when it holds none). */
-export function newTurns(turns: readonly any[], noteTids: ReadonlySet<string>): any[] {
+export function newTurns(turns: readonly (WireTurn | null)[], noteTids: ReadonlySet<string>): WireTurn[] {
   let last = -1;
   turns.forEach((tu, i) => {
     if (tu && noteTids.has(String(tu.id))) last = i;
   });
-  return turns.slice(last + 1).filter((tu) => tu && typeof tu.id === "string");
+  return turns.slice(last + 1).filter((tu): tu is WireTurn => !!tu && typeof tu.id === "string");
 }
 
 /** The tids in the note's output blocks. */
@@ -24,8 +25,8 @@ export function noteTids(lines: readonly string[]): Set<string> {
 }
 
 /** What the person typed in that turn: their message, or "!command" for a shell line. */
-export function turnInput(turn: any): string {
-  const items: any[] = Array.isArray(turn?.items) ? turn.items : [];
+export function turnInput(turn: WireTurn | null): string {
+  const items: Array<WireItem | null> = Array.isArray(turn?.items) ? turn.items : [];
   const parts: string[] = [];
   for (const it of items) {
     if (it?.type === "userMessage") {
@@ -53,15 +54,16 @@ export interface ImportOptions {
 }
 
 /** One imported turn: an input block (already run) and its output block. */
-export function turnBlocks(turn: any, number: number, o: ImportOptions): string[] {
-  const items: any[] = Array.isArray(turn?.items) ? turn.items : [];
+export function turnBlocks(turn: WireTurn, number: number, o: ImportOptions): string[] {
+  const items: Array<WireItem | null> = Array.isArray(turn?.items) ? turn.items : [];
   const state: "done" | "aborted" = turn?.status === "completed" ? "done" : "aborted";
   const text = items
-    .filter((it) => it?.type === "agentMessage" && typeof it.text === "string" && it.text.trim() !== "")
+    .filter((it): it is WireItem & { text: string } => it?.type === "agentMessage" && typeof it.text === "string" && it.text.trim() !== "")
     .map((it) => it.text)
     .join("\n\n");
   const tools = items
     .map((it) => {
+      if (!it) return null;
       const s = summarizeItem(it, o.cwd);
       return s ? { ...s, decision: null, result: itemResult(it) } : null;
     })
@@ -89,7 +91,7 @@ export function turnBlocks(turn: any, number: number, o: ImportOptions): string[
  * The note with the turns written in, before its trailing input block (whose draft stays last).
  * threadId is written into the frontmatter when the note had none. null when there is nothing to do.
  */
-export function insertTurns(lines: readonly string[], turns: readonly any[], o: ImportOptions, threadId: string | null): string[] | null {
+export function insertTurns(lines: readonly string[], turns: readonly WireTurn[], o: ImportOptions, threadId: string | null): string[] | null {
   if (turns.length === 0 && !threadId) return null;
   let next = [...lines];
   if (threadId) next = setFrontmatterKey(setFrontmatterKey(next, FM_KIND, "session"), FM_THREAD, threadId);

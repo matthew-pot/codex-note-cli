@@ -105,7 +105,7 @@ export const SLASH: Record<string, SlashSpec> = {
   project: S("screen", "none", { ideOnly: true }),
 };
 
-export type SlashName = keyof typeof SLASH & string;
+export type SlashName = Extract<keyof typeof SLASH, string>;
 export const SLASH_COMMANDS: readonly string[] = Object.keys(SLASH);
 
 const ALIAS: Map<string, string> = new Map();

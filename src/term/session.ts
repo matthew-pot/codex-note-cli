@@ -4,6 +4,7 @@
  * so the integration tests drive the real Codex screen through it.
  */
 import { spawn, ChildProcess } from "node:child_process";
+import type { Writable } from "node:stream";
 import HELPER from "./pty_helper.py";
 
 export interface TermStart {
@@ -45,17 +46,17 @@ export class TermSession {
       windowsHide: true,
     });
     this.proc = p;
-    p.stdout!.on("data", (d: Buffer) => {
+    p.stdout.on("data", (d: Buffer) => {
       this.lastOutputAt = Date.now();
       this.tail = (this.tail + this.decoder.decode(d, { stream: true })).slice(-65536);
       this.onData(new Uint8Array(d.buffer, d.byteOffset, d.byteLength));
     });
-    p.stderr!.on("data", (d: Buffer) => this.readStatus(d.toString("utf8")));
-    for (const s of [p.stdin, p.stdio[3]] as any[]) s?.on?.("error", () => void 0);
+    p.stderr.on("data", (d: Buffer) => this.readStatus(d.toString("utf8")));
+    for (const s of [p.stdin, p.stdio[3]]) s?.on("error", () => void 0);
     p.on("error", (e) => this.finish({ code: null, error: e.message }));
     p.on("exit", (code) => {
       // the helper reports the program's own exit code on stderr; this is the helper's
-      setTimeout(() => this.finish({ code: this.reportedCode ?? code, error: this.reportedError }), 50);
+      window.setTimeout(() => this.finish({ code: this.reportedCode ?? code, error: this.reportedError }), 50);
     });
   }
 
@@ -70,7 +71,7 @@ export class TermSession {
       this.statusBuf = this.statusBuf.slice(i + 1);
       if (!line) continue;
       try {
-        const m = JSON.parse(line);
+        const m = JSON.parse(line) as { pid?: unknown; exit?: unknown; error?: unknown };
         if (typeof m.pid === "number") this.pid = m.pid;
         if ("exit" in m) this.reportedCode = typeof m.exit === "number" ? m.exit : null;
         if (typeof m.error === "string") this.reportedError = m.error;
@@ -110,25 +111,31 @@ export class TermSession {
   typeLine(text: string): void {
     if (!this.running) return;
     this.write(text);
-    setTimeout(() => this.write("\r"), 250);
+    window.setTimeout(() => this.write("\r"), 250);
   }
 
   resize(rows: number, cols: number): void {
     if (!this.running || rows < 1 || cols < 1) return;
-    (this.proc!.stdio[3] as any)?.write?.(JSON.stringify({ rows, cols }) + "\n");
+    this.control()?.write(JSON.stringify({ rows, cols }) + "\n");
   }
 
   signal(name: "INT" | "TERM" | "HUP" | "KILL"): void {
     if (!this.running) return;
-    (this.proc!.stdio[3] as any)?.write?.(JSON.stringify({ signal: name }) + "\n");
+    this.control()?.write(JSON.stringify({ signal: name }) + "\n");
+  }
+
+  /** The helper's control pipe (fd 3): window size and signals. */
+  private control(): Writable | null {
+    const s = this.proc?.stdio[3];
+    return s && typeof (s as Partial<Writable>).write === "function" ? (s as Writable) : null;
   }
 
   waitEnd(ms: number): Promise<TermEnd | null> {
     if (this.ended) return Promise.resolve(this.ended);
     return new Promise((res) => {
-      const timer = setTimeout(() => res(null), ms);
+      const timer = window.setTimeout(() => res(null), ms);
       this.endWaiters.push((e) => {
-        clearTimeout(timer);
+        window.clearTimeout(timer);
         res(e);
       });
     });
@@ -166,7 +173,7 @@ export class TermSession {
     while (Date.now() < end) {
       if (!this.running) return false;
       if (this.lastOutputAt > 0 && Date.now() - this.lastOutputAt >= quietMs) return true;
-      await new Promise((r) => setTimeout(r, 100));
+      await new Promise((r) => window.setTimeout(r, 100));
     }
     return false;
   }
@@ -175,10 +182,12 @@ export class TermSession {
 /** Screen output as text: escape sequences removed, line endings kept. */
 export function stripTerminal(s: string): string {
   return s
+    /* eslint-disable no-control-regex -- terminal escape sequences start with ESC (0x1b) and may end with BEL (0x07) */
     .replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, "")
-    .replace(/\x1b\[[0-9;?<>=!]*[ -\/]*[@-~]/g, "")
+    .replace(/\x1b\[[0-9;?<>=!]*[ -/]*[@-~]/g, "")
     .replace(/\x1b[()][0-9A-Za-z]/g, "")
     .replace(/\x1b[=>78DEHMc]/g, "")
+    /* eslint-enable no-control-regex -- the escape sequences end here */
     .replace(/\r\n?/g, "\n");
 }
 

@@ -393,7 +393,7 @@ const BEFORE_OK = /[\s/'"`;&|(<>=:$,]/;
 
 /** Aho–Corasick multi-pattern matcher. Build O(Σ|p| · σ_used), search O(|text| + matches). */
 export class AhoCorasick<V> {
-  private readonly next: Array<Map<string, number>> = [new Map()];
+  private readonly next: Array<Map<string, number>> = [new Map<string, number>()];
   private readonly fail: number[] = [0];
   private readonly out: Array<Array<{ len: number; value: V }>> = [[]];
   /** The nearest proper suffix state that ends a needle (dictionary link), or -1. */

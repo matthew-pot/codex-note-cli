@@ -2,7 +2,7 @@
  * Codex Note CLI — an Obsidian note as a Codex CLI thread.
  * Copyright (c) 2026 Matthew. MIT License.
  */
-import { App, MarkdownRenderChild, MarkdownView, Notice, editorInfoField, Plugin, PluginSettingTab, Setting, TFile, getLanguage, normalizePath as obsidianNormalizePath } from "obsidian";
+import { App, Editor, MarkdownRenderChild, MarkdownView, Notice, editorInfoField, Plugin, PluginSettingTab, Setting, TFile, getLanguage, normalizePath as obsidianNormalizePath } from "obsidian";
 import { EditorView } from "@codemirror/view";
 import { existsSync, promises as fsp } from "node:fs";
 import { tmpdir } from "node:os";
@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { spawn } from "node:child_process";
 import { setLang, t, stampNow, shownStamp } from "./i18n";
 import { splitLines } from "./core/fence";
+import { isImeKey } from "./core/ime";
 import { FM_CREATED, FM_KIND, emptyInputBlock, finalOutputs, findExecutableInput, findOutputBlocks, hasRunningTurn, indexDoc, inputText, isOutputTampered, parseFrontmatter, pendingInputBlock, ensureTrailingInput, replyLines } from "./core/session";
 import { HistoryPos, historyEntries, historyStep, inputBlockEdit, isBrowsing, isTerminalEditor, keyAction, queuedFate } from "./core/keys";
 import { splitArgs } from "./core/commands";
@@ -26,6 +27,7 @@ import { CommandSuggest } from "./ui/suggest";
 import { InputLinkSuggest, InputLinkViews, handleInputLinkPointer, inputLinkExtension, linkifyInputCode } from "./ui/inputLinks";
 import { TriggerSuggest, handleTriggerEnter, triggerComposeExtension, triggerEnterExtension } from "./ui/trigger";
 import { handleRunKey, runKeyExtension } from "./ui/runKey";
+import { cmOf, editorSuggestManager, vaultConfig } from "./ui/internals";
 
 export default class CodexNoteCliPlugin extends Plugin {
   conf: Settings = { ...DEFAULTS };
@@ -46,8 +48,8 @@ export default class CodexNoteCliPlugin extends Plugin {
       /* older Obsidian */
     }
     setLang(lang);
-    const saved = await this.loadData();
-    this.conf = { ...DEFAULTS, ...(saved && typeof saved === "object" ? saved : {}), settingsVersion: DEFAULTS.settingsVersion };
+    const saved: unknown = await this.loadData();
+    this.conf = { ...DEFAULTS, ...(saved && typeof saved === "object" ? (saved as Partial<Settings>) : {}), settingsVersion: DEFAULTS.settingsVersion };
     this.addSettingTab(new CodexNoteCliSettingTab(this.app, this));
     this.authItem = this.addStatusBarItem();
     this.runItem = this.addStatusBarItem();
@@ -73,11 +75,11 @@ export default class CodexNoteCliPlugin extends Plugin {
     const linkViews = new InputLinkViews();
     const linkPointer = (e: MouseEvent) => void handleInputLinkPointer(this.app, e);
     const watchLinks = (w: Window) => {
-      this.registerDomEvent(w as any, "mousedown", linkPointer, { capture: true });
-      this.registerDomEvent(w as any, "click", linkPointer, { capture: true });
+      this.registerDomEvent(w, "mousedown", linkPointer, { capture: true });
+      this.registerDomEvent(w, "click", linkPointer, { capture: true });
     };
     watchLinks(window);
-    this.registerEvent(this.app.workspace.on("window-open", (_ww: any, w: Window) => watchLinks(w)));
+    this.registerEvent(this.app.workspace.on("window-open", (_ww, w) => watchLinks(w)));
     this.registerEditorExtension(inputLinkExtension(this.app, linkViews));
     this.registerEvent(this.app.metadataCache.on("resolved", () => linkViews.refresh()));
     this.registerMarkdownPostProcessor((el, ctx) => {
@@ -107,10 +109,10 @@ export default class CodexNoteCliPlugin extends Plugin {
 
     const launchFromView = (view: EditorView, rest: string) => {
       const mv = this.app.workspace.getActiveViewOfType(MarkdownView);
-      const cm = (mv?.editor as any)?.cm;
+      const cm = cmOf(mv?.editor);
       if (mv && cm === view) this.openBar(rest, mv.editor, mv.file);
     };
-    const triggerSuggest = new TriggerSuggest(this.app, () => this.conf.trigger, (rest: string, editor: any, file: TFile | null) => this.openBar(rest, editor, file));
+    const triggerSuggest = new TriggerSuggest(this.app, () => this.conf.trigger, (rest: string, editor: Editor | null, file: TFile | null) => this.openBar(rest, editor, file));
     const keys = {
       onRun: () => void this.runActive(),
       onPast: () => new Notice(t("keyPast")),
@@ -146,11 +148,11 @@ export default class CodexNoteCliPlugin extends Plugin {
         launchFromView,
         (view: EditorView) => {
           const mv = this.app.workspace.getActiveViewOfType(MarkdownView);
-          if (!mv || (mv.editor as any)?.cm !== view) return;
+          if (!mv || cmOf(mv.editor) !== view) return;
           try {
-            const mgr = (this.app.workspace as any).editorSuggest;
+            const mgr = editorSuggestManager(this.app);
             if (typeof mgr?.trigger === "function") mgr.trigger(mv.editor, mv.file, true);
-            else (triggerSuggest as any).trigger?.(mv.editor, mv.file, true);
+            else (triggerSuggest as unknown as { trigger?: (editor: Editor, file: TFile | null, force: boolean) => void }).trigger?.(mv.editor, mv.file, true);
           } catch {
             /* ignore */
           }
@@ -168,7 +170,7 @@ export default class CodexNoteCliPlugin extends Plugin {
         // window) counts too. Editors without the field fall back to the active view.
         const directFile = u.state.field(editorInfoField, false)?.file ?? null;
         const activeView = directFile ? null : this.app.workspace.getActiveViewOfType(MarkdownView);
-        const file = directFile ?? ((activeView?.editor as any)?.cm === u.view ? activeView!.file : null);
+        const file = directFile ?? (activeView && cmOf(activeView.editor) === u.view ? activeView.file : null);
         if (file) this.controller.noteUserEdit(file.path, u.state.doc.toString());
       }),
     );
@@ -262,9 +264,9 @@ export default class CodexNoteCliPlugin extends Plugin {
   }
 
   onEscape(event: KeyboardEvent): void {
-    if (event.isComposing || event.keyCode === 229) return;
-    const activeEl = document.activeElement;
-    if ((activeEl instanceof HTMLInputElement || activeEl instanceof HTMLTextAreaElement) && activeEl.closest(".cxcli-card")) {
+    if (isImeKey(event)) return;
+    const activeEl = activeDocument.activeElement;
+    if (activeEl && (activeEl.instanceOf(HTMLInputElement) || activeEl.instanceOf(HTMLTextAreaElement)) && activeEl.closest(".cxcli-card")) {
       event.preventDefault();
       event.stopImmediatePropagation();
       activeEl.blur();
@@ -278,7 +280,7 @@ export default class CodexNoteCliPlugin extends Plugin {
       if (view) this.handleShortcut(event, view);
       return;
     }
-    if (document.querySelector(".modal-container, .suggestion-container, .menu")) return;
+    if (activeDocument.querySelector(".modal-container, .suggestion-container, .menu")) return;
     if (!this.focusedCmView()) return;
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -294,10 +296,10 @@ export default class CodexNoteCliPlugin extends Plugin {
     // most keys are none of ours: decide that before reading the document
     const candidate = event.key === "ArrowUp" || event.key === "ArrowDown" || event.key === "Escape" || ((event.ctrlKey || event.altKey) && !event.metaKey && event.key.length === 1);
     if (!candidate) return false;
-    if (event.isComposing || event.keyCode === 229 || view.composing) return false;
+    if (isImeKey(event) || view.composing) return false;
     const mv = this.app.workspace.getActiveViewOfType(MarkdownView);
     const file = mv?.file;
-    if (!mv || !file || (mv.editor as any)?.cm !== view) return false;
+    if (!mv || !file || cmOf(mv.editor) !== view) return false;
     if (view.dom.ownerDocument.querySelector(".modal-container, .menu, .suggestion-container")) return false;
     const lines = docLines(view.state.doc);
     const exec = findExecutableInput(lines);
@@ -320,7 +322,7 @@ export default class CodexNoteCliPlugin extends Plugin {
     });
     if (action === null) return false;
     // with Vim key bindings Esc twice is an everyday gesture: the command palette entry does this job there
-    if ((action === "armEscape" || action === "editPrevious") && (this.app.vault as any).getConfig?.("vimMode")) return false;
+    if ((action === "armEscape" || action === "editPrevious") && vaultConfig(this.app, "vimMode")) return false;
     if (action === "armEscape") {
       // the first Esc keeps its usual meaning (closing what is open, dropping a selection)
       this.escArmed = { path: file.path, at: Date.now() };
@@ -393,7 +395,7 @@ export default class CodexNoteCliPlugin extends Plugin {
   }
 
   searchHistory(file: TFile, mv: MarkdownView): void {
-    const cm = (mv.editor as any)?.cm as EditorView | undefined;
+    const cm = cmOf(mv.editor);
     if (!cm) return;
     const entries = this.historyFor(file, docLines(cm.state.doc));
     if (entries.length === 0) {
@@ -433,7 +435,7 @@ export default class CodexNoteCliPlugin extends Plugin {
   toggleSourceMode(mode?: "on" | "off"): void {
     const view = this.app.workspace.getActiveViewOfType(MarkdownView);
     if (!view) return;
-    const state = view.getState() as Record<string, unknown>;
+    const state = view.getState();
     const source = mode === "on" ? true : mode === "off" ? false : !(state.mode === "source" && state.source === true);
     void view.setState({ ...state, mode: "source", source }, { history: false });
   }
@@ -448,7 +450,7 @@ export default class CodexNoteCliPlugin extends Plugin {
    * file in the system's temporary folder, which is removed when the editor has closed it.
    */
   async openExternalEditor(file: TFile, mv: MarkdownView): Promise<void> {
-    const view = (mv.editor as any)?.cm as EditorView | undefined;
+    const view = cmOf(mv.editor);
     if (!view) return;
     const env = (await this.detectCached())?.env ?? process.env;
     const command = (env.VISUAL || env.EDITOR || "").trim();
@@ -564,7 +566,7 @@ export default class CodexNoteCliPlugin extends Plugin {
 
   focusedCmView(): EditorView | null {
     const view = this.app.workspace.getActiveViewOfType(MarkdownView);
-    const cm = (view?.editor as any)?.cm as EditorView | undefined;
+    const cm = cmOf(view?.editor);
     return cm && cm.hasFocus ? cm : null;
   }
 
@@ -664,11 +666,11 @@ export default class CodexNoteCliPlugin extends Plugin {
     await this.app.workspace.getLeaf(true).openFile(created);
   }
 
-  openBar(initial: string, editor: any, file: TFile | null): void {
+  openBar(initial: string, editor: Editor | null, file: TFile | null): void {
     void this.isSessionNote(file).then((session) => this.openBarFor(session, initial, editor, file));
   }
 
-  openBarFor(session: boolean, initial: string, editor: any, file: TFile | null): void {
+  openBarFor(session: boolean, initial: string, editor: Editor | null, file: TFile | null): void {
     if (session && file) {
       if (this.controller.isRunning(file.path)) {
         this.openSteerBar(file, initial);
@@ -776,6 +778,9 @@ export default class CodexNoteCliPlugin extends Plugin {
   }
 }
 
+/** The keys of Settings whose values are exactly of type V. */
+type KeysOf<V> = { [K in keyof Settings]-?: [Settings[K]] extends [V] ? ([V] extends [Settings[K]] ? K : never) : never }[keyof Settings];
+
 class CodexNoteCliSettingTab extends PluginSettingTab {
   constructor(app: App, private readonly plugin: CodexNoteCliPlugin) {
     super(app, plugin);
@@ -870,38 +875,38 @@ class CodexNoteCliSettingTab extends PluginSettingTab {
             await save();
           }),
       );
-    const toggle = (name: string, desc: string | null, key: keyof Settings) => {
+    const toggle = (name: string, desc: string | null, key: KeysOf<boolean>) => {
       const st = new Setting(containerEl).setName(name);
       if (desc) st.setDesc(desc);
       st.addToggle((x) =>
-        x.setValue(c[key] as boolean).onChange(async (v) => {
-          (c as any)[key] = v;
+        x.setValue(c[key]).onChange(async (v) => {
+          c[key] = v;
           await save();
         }),
       );
     };
-    const num = (name: string, desc: string | null, key: keyof Settings, min: number) => {
+    const num = (name: string, desc: string | null, key: KeysOf<number>, min: number) => {
       const st = new Setting(containerEl).setName(name);
       if (desc) st.setDesc(desc);
       st.addText((x) =>
         x.setValue(String(c[key])).onChange(async (v) => {
           const n = Number(v);
           if (v.trim() !== "" && Number.isInteger(n) && n >= min) {
-            (c as any)[key] = n;
+            c[key] = n;
             await save();
           }
         }),
       );
     };
-    const area = (name: string, desc: string, key: keyof Settings, placeholder: string) =>
+    const area = (name: string, desc: string, key: KeysOf<string>, placeholder: string) =>
       new Setting(containerEl)
         .setName(name)
         .setDesc(desc)
         .addTextArea((x) => {
           x.setPlaceholder(placeholder)
-            .setValue(String(c[key]))
+            .setValue(c[key])
             .onChange(async (v) => {
-              (c as any)[key] = v;
+              c[key] = v;
               await save();
             });
           x.inputEl.rows = 4;
