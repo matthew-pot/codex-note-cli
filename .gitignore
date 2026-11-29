@@ -1,0 +1,7 @@
+node_modules/
+.test-out/
+main.js
+*.map
+data.json
+*.zip
+.DS_Store

@@ -1,0 +1,240 @@
+/{name} dành cho màn hình riêng của Codex (terminal hoặc IDE). Trong ghi chú, lệnh này không có gì để làm.
+/{name} cần một đối số: {hint}
+Không dùng được "{arg}" ở đây. Hãy dùng một trong các giá trị sau: {list}
+Ghi chú này chưa có phiên Codex. Hãy chạy một chỉ dẫn trước.
+{name} hiện là {value}.
+Không có gì để hiển thị.
+Đã sao chép câu trả lời cuối vào clipboard.
+Đã xuất phiên sang {link}.
+Đã bắt đầu phiên mới: {link}
+Đã lưu trữ phiên Codex của ghi chú này. Để khôi phục, hãy chạy /codex unarchive {id}
+Đã xóa phiên Codex của ghi chú này. Chỉ dẫn tiếp theo sẽ bắt đầu phiên mới.
+Xóa phiên Codex?
+Lịch sử mà Codex lưu cho phiên này sẽ bị xóa vĩnh viễn. Ghi chú vẫn còn.
+Đăng xuất khỏi Codex?
+Mọi chương trình trên máy tính này dùng chung lần đăng nhập Codex này sẽ bị đăng xuất.
+Đã đăng xuất khỏi Codex.
+Đã mở phiên đó trong ghi chú mới: {link}
+Không tìm thấy phiên Codex nào có ID này.
+"{cmd}" mở giao diện toàn màn hình của Codex, vốn cần terminal. Hãy chạy lệnh này trong terminal.
+Lệnh này đọc từ đầu vào chuẩn, thứ mà ghi chú không cung cấp được. Hãy chạy lệnh này trong terminal.
+Có một dấu nháy chưa đóng.
+Chạy mà không có lớp bảo vệ của ghi chú này?
+Lệnh này tự chọn sandbox, nên các thư mục, thẻ và mẫu bị chặn của plugin này cùng các thẻ phê duyệt không được áp dụng.
+Lệnh chạy hoàn toàn không có sandbox: Codex đọc và thay đổi được mọi thứ mà bạn làm được.
+Chỉ lập kế hoạch: Codex được yêu cầu không thay đổi gì, và tệp ở chế độ chỉ đọc trong lượt này.
+Câu hỏi phụ: không nằm trong lịch sử của phiên này.
+Không tìm thấy: {path}
+Lệnh này không dùng được trên hệ điều hành này.
+Mở trung tâm điều khiển agent.
+Tiếp tục trong ứng dụng Codex trên máy tính.
+Thử lại một hành động mà tính năng tự động xét duyệt đã từ chối.
+Liệt kê các ứng dụng (trình kết nối) mà bạn nhắc đến được bằng $.
+Lưu trữ phiên này.
+Hiển thị hoặc đổi thư mục làm việc.
+Chạy cuộc trò chuyện trên Codex cloud.
+Chọn môi trường đám mây.
+Chạy một lệnh của Codex CLI như exec, mcp hoặc doctor.
+Thay đổi tùy chọn của terminal.
+Sao chép câu trả lời cuối.
+Mở phần điều khiển máy chủ nền.
+Bật hoặc tắt quyền truy cập Daybreak.
+Hiển thị từng thiết lập đến từ đâu và chính sách nào đang áp dụng.
+Xóa vĩnh viễn phiên này.
+Thoát khỏi Codex CLI.
+Liệt kê các tính năng thử nghiệm và trạng thái của chúng.
+Xuất cuộc trò chuyện thành ghi chú Markdown.
+Bật hoặc tắt mức dịch vụ Fast.
+Gửi phản hồi hoặc lưu gói chẩn đoán.
+Rẽ nhánh phiên này sang ghi chú mới.
+Đặt, hiển thị, tạm dừng, tiếp tục hoặc xóa mục tiêu của phiên này.
+Liệt kê các hooks theo vòng đời.
+Đưa ngữ cảnh IDE vào lời nhắc tiếp theo.
+Bật hoặc tắt ngữ cảnh IDE tự động.
+Hiển thị các thiết lập và cuộc trò chuyện của Claude Code hoặc Cursor có thể nhập.
+Để Codex viết AGENTS.md cho thư mục này.
+Gán lại phím tắt của terminal.
+Chạy cuộc trò chuyện trên máy tính này.
+Đăng xuất khỏi Codex.
+Hiển thị thiết lập bộ nhớ.
+Đính kèm tệp hoặc thư mục vào chỉ dẫn.
+Hiển thị hoặc đặt những việc Codex được làm mà không cần hỏi.
+Chọn hoặc ẩn thú cưng của terminal.
+Yêu cầu một kế hoạch mà không thay đổi gì.
+Liệt kê các plugin đã cài.
+Lưu và chạy lời nhắc hoặc lệnh.
+Chọn dự án cho các cuộc trò chuyện mới.
+Hiển thị các terminal nền.
+Hiển thị thư mục làm việc.
+Bật hoặc tắt chế độ cuộn lại dạng thô.
+Đặt mức nỗ lực suy luận.
+Tóm tắt cuộc trò chuyện cho đến lúc này.
+Đổi tên phiên này.
+Liệt kê các phiên đã lưu, hoặc mở một phiên trong ghi chú mới.
+Thiết lập sandbox nâng quyền của Windows.
+Hỏi một câu hỏi phụ nằm ngoài lịch sử của phiên này.
+Chọn nội dung hiển thị ở chân terminal.
+Dừng các terminal nền.
+Chuyển sang luồng của agent con khác.
+Chọn chủ đề tô sáng cú pháp.
+Chọn nội dung hiển thị ở tiêu đề terminal.
+Chọn chế độ cuộn lại hoặc toàn màn hình.
+Hiển thị lượng token mà tài khoản của bạn đã dùng.
+Bật hoặc tắt chế độ Vim trong ô nhập.
+Bắt đầu hoặc quản lý cuộc trò chuyện bằng giọng nói.
+Hiển thị các cảnh báo mà Codex báo khi khởi động.
+Làm việc trong một Git worktree được quản lý.
+Mức nỗ lực suy luận cho ghi chú này.
+Mức tốc độ cho ghi chú này (off là mức thường).
+Khi nào Codex xin phê duyệt.
+Ai xét duyệt các yêu cầu phê duyệt.
+Gỡ mọi mục khỏi chân terminal.
+Gỡ mọi mục khỏi tiêu đề.
+Khởi động Codex CLI tương tác.
+Mở trung tâm điều khiển agent để xem và chuyển phiên.
+Mở ứng dụng Codex trên máy tính.
+Chạy máy chủ ứng dụng (thử nghiệm).
+Áp dụng diff mới nhất từ một tác vụ Codex cloud vào cây làm việc.
+Lưu trữ một phiên đã lưu.
+Duyệt các tác vụ Codex cloud (thử nghiệm).
+Gửi một tác vụ lên Codex cloud.
+Liệt kê các tác vụ Codex cloud gần đây.
+In script tự hoàn thành cho shell.
+Công cụ gỡ lỗi.
+Công cụ gỡ lỗi máy chủ ứng dụng.
+Gửi một tin nhắn qua trình khách thử nghiệm tích hợp sẵn.
+In danh mục mô hình dưới dạng JSON.
+In dưới dạng JSON đầu vào lời nhắc mà mô hình sẽ thấy.
+Xóa vĩnh viễn một phiên đã lưu.
+Kiểm tra cài đặt, thiết lập, đăng nhập và môi trường chạy.
+Chạy Codex không có màn hình tương tác.
+Sao chép một phiên đã lưu sang phiên mới và tiếp tục ở đó.
+Tiếp tục một phiên đã lưu không có màn hình tương tác.
+Công cụ cho quy tắc lệnh.
+Kiểm tra xem quy tắc cho phép, hỏi hay chặn một lệnh.
+Hiển thị hoặc thay đổi cờ tính năng.
+Tắt một tính năng trong config.toml.
+Bật một tính năng trong config.toml.
+Liệt kê các tính năng kèm giai đoạn và trạng thái.
+Rẽ nhánh một phiên trước đó sang cuộc trò chuyện mới.
+Đăng nhập vào Codex.
+Hiển thị bạn đã đăng nhập chưa, và bằng cách nào.
+Gỡ thông tin đăng nhập đã lưu.
+Quản lý máy chủ MCP.
+Đăng ký một máy chủ MCP.
+Hiển thị thiết lập của một máy chủ MCP.
+Liệt kê các máy chủ MCP đã cấu hình.
+Đăng nhập vào máy chủ MCP bằng OAuth.
+Gỡ lần đăng nhập OAuth đã lưu của máy chủ MCP.
+Gỡ một máy chủ MCP.
+Quản lý plugin.
+Cài một plugin.
+Liệt kê plugin.
+Quản lý các chợ plugin.
+Thêm một chợ cục bộ hoặc từ Git.
+Liệt kê các chợ và nơi chúng được lưu.
+Gỡ một chợ.
+Làm mới các chợ từ Git.
+Gỡ cài đặt một plugin.
+Đưa một tin nhắn vào hàng đợi cho phiên đang có.
+Quản lý điều khiển từ xa của máy chủ ứng dụng (thử nghiệm).
+Tiếp tục một phiên trước đó.
+Chạy đánh giá mã không có màn hình tương tác.
+Chạy một lệnh bên trong sandbox của Codex.
+Gỡ sandbox Windows cũ.
+Khôi phục một phiên đã lưu trữ.
+Cập nhật Codex lên phiên bản mới nhất.
+Cho phép ghi cả vào thư mục này.
+Bao gồm tất cả, không chỉ các phiên của thư mục này hay các kiểm tra mặc định.
+Cho phép kết nối tới socket Unix này (macOS).
+Bật phân tích theo mặc định.
+Để tính năng tự động xét duyệt trả lời các yêu cầu phê duyệt, với sandbox workspace-write.
+Chỉ dùng ASCII trong báo cáo.
+Khi nào Codex hỏi trước khi chạy lệnh.
+Số lần thử sẽ chạy.
+Liệt kê cả các plugin chưa cài.
+Đánh giá các thay đổi so với nhánh này.
+Biến môi trường chứa bearer token (máy chủ HTTP).
+Nhánh Git sẽ chạy.
+Chỉ in danh mục đi kèm phiên bản này.
+Dùng thư mục này làm thư mục làm việc.
+Tải kỹ năng đám mây từ một ảnh chụp đã lưu.
+Kết nối tới một máy chủ code-mode từ xa.
+Khi nào dùng màu trong đầu ra.
+Đánh giá các thay đổi của commit này.
+Ghi đè một giá trị thiết lập (key=value).
+Tiếp tục danh sách từ vị trí này.
+Yêu cầu chương trình truy cập Cyber (thử nghiệm).
+Chạy mọi thứ không hỏi và không có sandbox. Nguy hiểm.
+Chạy hooks mà không kiểm tra chúng có đáng tin không. Nguy hiểm.
+Đăng nhập bằng mã nhập trên thiết bị khác.
+Tắt một tính năng cho lần chạy này.
+Bật một tính năng cho lần chạy này.
+Môi trường (đám mây), hoặc biến KEY=VALUE cho máy chủ (mcp add).
+Không lưu phiên.
+Xóa mà không hỏi.
+Không tải các tệp quy tắc lệnh.
+Không tải config.toml của bạn.
+Đính kèm tệp ảnh vào tin nhắn đầu tiên.
+Tính cả các yêu cầu được quản lý khi xác định hồ sơ quyền.
+Bao gồm cả các phiên bắt đầu bằng exec.
+In đầu ra dưới dạng JSON.
+Dùng phiên gần đây nhất.
+Số mục tối đa.
+Địa chỉ để lắng nghe (stdio://, unix://, ws://).
+Nhà cung cấp mô hình cục bộ dùng với --oss (lmstudio hoặc ollama).
+Ghi lại những gì sandbox đã từ chối (macOS).
+Chợ sẽ dùng.
+Nội dung tin nhắn.
+Mô hình sẽ dùng.
+Chỉ chạy các kiểm tra mạng.
+Không dùng màn hình thay thế của terminal.
+In URL đăng nhập thay vì mở trình duyệt.
+Không dùng màu.
+Chạy không cần máy chủ nền dùng chung.
+OAuth client ID cho máy chủ này.
+Cách đăng ký OAuth client.
+OAuth client secret cho máy chủ này.
+Tham số resource của OAuth gửi khi đăng nhập.
+Dùng nhà cung cấp mô hình mã nguồn mở cục bộ.
+Ghi tin nhắn cuối vào tệp này.
+Tệp JSON Schema mà câu trả lời cuối phải tuân theo.
+Hồ sơ quyền sẽ áp dụng.
+In đầu ra JSON có định dạng dễ đọc.
+Kiểm tra thiết lập rồi in ra mà không khởi động.
+Đặt một hồ sơ có tên chồng lên thiết lập.
+Git ref sẽ lấy về.
+Kết nối tới máy chủ ứng dụng từ xa.
+Biến môi trường chứa token cho --remote.
+Thử tiếp tục phiên sau khi đưa vào hàng đợi.
+Tệp quy tắc dùng để kiểm tra.
+Sandbox cho lệnh: read-only, workspace-write hoặc danger-full-access.
+Tắt truy cập mạng trong trạng thái sandbox đã cho.
+Trạng thái sandbox sẽ áp dụng, dạng JSON.
+Thêm một thư mục đọc được vào trạng thái sandbox.
+Các phạm vi OAuth sẽ yêu cầu, cách nhau bằng dấu phẩy.
+Dùng tìm kiếm web trực tiếp.
+Cho phép chạy ngoài kho Git.
+Đường dẫn cho sparse checkout.
+Thông tin trình khách dùng khi khởi động, dạng JSON.
+Đăng xuất trước khi tải các yêu cầu khởi động.
+Dùng đầu vào và đầu ra chuẩn làm kênh truyền.
+Dừng nếu config.toml có trường mà phiên bản này không biết.
+Chỉ hiển thị phần tóm tắt.
+ID phiên hoặc tên chính xác của phiên.
+Nhãn nguồn cho luồng mới hoặc luồng rẽ nhánh.
+Tiêu đề hiển thị trong phần tóm tắt đánh giá.
+Chuyển TCP đi ra qua proxy được quản lý.
+Lưu dự án này là đáng tin cậy.
+Đánh giá các thay đổi staged, unstaged và untracked.
+URL của máy chủ MCP qua HTTP.
+Đọc access token từ đầu vào chuẩn.
+Đọc API key từ đầu vào chuẩn.
+Chạy trong một Git worktree mới được quản lý.
+Audience mong đợi của token đã ký.
+Cách xác thực các kết nối WebSocket đến.
+Issuer mong đợi của token đã ký.
+Độ lệch đồng hồ cho phép khi kiểm tra token đã ký.
+Tệp chứa bí mật dùng chung cho token đã ký.
+Tệp chứa capability token.
+Mã băm SHA-256 của capability token, dạng hex.

@@ -1,0 +1,240 @@
+/{name} pertenece a la pantalla propia de Codex (terminal o IDE). No tiene nada que hacer en una nota.
+/{name} necesita un argumento: {hint}
+"{arg}" no se puede usar aquí. Usa una de estas opciones: {list}
+Esta nota aún no tiene una sesión de Codex. Ejecuta primero una instrucción.
+{name} ahora es {value}.
+No hay nada que mostrar.
+Se copió la última respuesta al portapapeles.
+Se exportó la sesión a {link}.
+Se inició una sesión nueva: {link}
+Se archivó la sesión de Codex de esta nota. Para restaurarla, ejecuta /codex unarchive {id}
+Se eliminó la sesión de Codex de esta nota. La próxima instrucción iniciará una nueva.
+¿Eliminar la sesión de Codex?
+El historial que Codex guarda de esta sesión se elimina definitivamente. La nota se conserva.
+¿Cerrar la sesión de Codex?
+Se cerrará la sesión en todos los programas de este equipo que usan este inicio de sesión de Codex.
+Se cerró la sesión de Codex.
+Se abrió esa sesión en una nota nueva: {link}
+No se encontró ninguna sesión de Codex con ese ID.
+"{cmd}" abre la interfaz a pantalla completa de Codex, que necesita un terminal. Ejecútalo en un terminal.
+Este comando lee de la entrada estándar, que una nota no puede proporcionar. Ejecútalo en un terminal.
+Hay una comilla sin cerrar.
+¿Ejecutar sin las protecciones de esta nota?
+Este comando elige su propio sandbox, así que las carpetas, etiquetas y patrones bloqueados de este plugin y sus tarjetas de aprobación no se le aplican.
+Se ejecuta sin ningún sandbox: Codex puede leer y cambiar todo lo que tú puedes.
+Solo plan: se pidió a Codex que no cambie nada y los archivos son de solo lectura en este turno.
+Pregunta aparte: no forma parte del historial de esta sesión.
+No encontrado: {path}
+Este comando no está disponible en este sistema operativo.
+Abre el centro de mando de agentes.
+Continúa en la aplicación de escritorio de Codex.
+Reintenta una acción que la revisión automática rechazó.
+Lista las aplicaciones (conectores) que puedes mencionar con $.
+Archiva esta sesión.
+Muestra o cambia la carpeta de trabajo.
+Ejecuta el chat en la nube de Codex.
+Elige el entorno de la nube.
+Ejecuta un comando de Codex CLI, como exec, mcp o doctor.
+Cambia las preferencias del terminal.
+Copia la última respuesta.
+Abre los controles del servidor en segundo plano.
+Activa o desactiva el acceso a Daybreak.
+Muestra de dónde viene cada ajuste y qué políticas se aplican.
+Elimina esta sesión definitivamente.
+Sale de Codex CLI.
+Lista las funciones experimentales y su estado.
+Exporta la conversación como una nota Markdown.
+Activa o desactiva el nivel de servicio Fast.
+Envía comentarios o guarda un archivo de diagnóstico.
+Bifurca esta sesión en una nota nueva.
+Define, muestra, pausa, reanuda o borra el objetivo de esta sesión.
+Lista los hooks del ciclo de vida.
+Incluye el contexto del IDE en el próximo prompt.
+Activa o desactiva el contexto automático del IDE.
+Muestra los ajustes y chats de Claude Code o Cursor que se pueden importar.
+Hace que Codex escriba un AGENTS.md para esta carpeta.
+Reasigna los atajos del terminal.
+Ejecuta el chat en este equipo.
+Cierra la sesión de Codex.
+Muestra los ajustes de memoria.
+Adjunta un archivo o una carpeta a una instrucción.
+Muestra o define lo que Codex puede hacer sin preguntar.
+Elige u oculta la mascota del terminal.
+Pide un plan sin cambiar nada.
+Lista los plugins instalados.
+Guarda y ejecuta prompts o comandos.
+Elige un proyecto para los chats nuevos.
+Muestra los terminales en segundo plano.
+Muestra la carpeta de trabajo.
+Activa o desactiva el historial sin formato.
+Define el esfuerzo de razonamiento.
+Resume la conversación hasta ahora.
+Cambia el nombre de esta sesión.
+Lista las sesiones guardadas o abre una en una nota nueva.
+Configura el sandbox elevado de Windows.
+Haz una pregunta aparte que no queda en el historial de esta sesión.
+Elige qué muestra el pie del terminal.
+Detiene los terminales en segundo plano.
+Cambia al hilo de otro subagente.
+Elige un tema de resaltado de sintaxis.
+Elige qué muestra el título del terminal.
+Elige el modo de historial o de pantalla completa.
+Muestra el uso de tokens de tu cuenta.
+Activa o desactiva el modo Vim en el editor.
+Inicia o gestiona una conversación por voz.
+Muestra los avisos que Codex comunicó al iniciar.
+Trabaja en un worktree de Git gestionado.
+Esfuerzo de razonamiento para esta nota.
+Nivel de velocidad para esta nota (off para el estándar).
+Cuándo pide aprobación Codex.
+Quién revisa las solicitudes de aprobación.
+Quita todos los elementos del pie.
+Quita todos los elementos del título.
+Inicia Codex CLI interactivo.
+Abre el centro de mando de agentes para ver y cambiar de sesión.
+Abre la aplicación de escritorio de Codex.
+Ejecuta el servidor de aplicaciones (experimental).
+Aplica al árbol de trabajo el último diff de una tarea de Codex en la nube.
+Archiva una sesión guardada.
+Explora las tareas de Codex en la nube (experimental).
+Envía una tarea a Codex en la nube.
+Lista las tareas recientes de Codex en la nube.
+Imprime un script de autocompletado para el shell.
+Herramientas de depuración.
+Herramientas para depurar el servidor de aplicaciones.
+Envía un mensaje mediante el cliente de prueba integrado.
+Imprime el catálogo de modelos como JSON.
+Imprime como JSON la entrada del prompt que vería el modelo.
+Elimina definitivamente una sesión guardada.
+Comprueba la instalación, la configuración, el inicio de sesión y el entorno.
+Ejecuta Codex sin la pantalla interactiva.
+Copia una sesión guardada en una nueva y continúa allí.
+Continúa una sesión guardada sin la pantalla interactiva.
+Herramientas para las reglas de comandos.
+Comprueba si las reglas permiten, consultan o bloquean un comando.
+Muestra o cambia las funciones opcionales.
+Desactiva una función en config.toml.
+Activa una función en config.toml.
+Lista las funciones con su fase y su estado.
+Bifurca una sesión anterior en un chat nuevo.
+Inicia sesión en Codex.
+Muestra si has iniciado sesión y cómo.
+Quita el inicio de sesión guardado.
+Gestiona los servidores MCP.
+Registra un servidor MCP.
+Muestra la configuración de un servidor MCP.
+Lista los servidores MCP configurados.
+Inicia sesión en un servidor MCP con OAuth.
+Quita el inicio de sesión OAuth guardado de un servidor MCP.
+Quita un servidor MCP.
+Gestiona los plugins.
+Instala un plugin.
+Lista los plugins.
+Gestiona los marketplaces de plugins.
+Añade un marketplace local o de Git.
+Lista los marketplaces y dónde se guardan.
+Quita un marketplace.
+Actualiza los marketplaces de Git.
+Desinstala un plugin.
+Pone en cola un mensaje para una sesión existente.
+Gestiona el control remoto del servidor de aplicaciones (experimental).
+Continúa una sesión anterior.
+Ejecuta una revisión de código sin la pantalla interactiva.
+Ejecuta un comando dentro del sandbox de Codex.
+Quita el sandbox antiguo de Windows.
+Restaura una sesión archivada.
+Actualiza Codex a la última versión.
+Permite escribir también en esta carpeta.
+Incluye todo, no solo las sesiones de esta carpeta o las comprobaciones predeterminadas.
+Permite conexiones a este socket Unix (macOS).
+Activa la analítica de forma predeterminada.
+Deja que la revisión automática responda las solicitudes de aprobación, con el sandbox workspace-write.
+Usa solo ASCII en el informe.
+Cuándo pregunta Codex antes de ejecutar un comando.
+Número de intentos que se ejecutan.
+Lista también los plugins no instalados.
+Revisa los cambios respecto a esta rama.
+Variable de entorno que contiene el token bearer (servidores HTTP).
+Rama de Git en la que ejecutar.
+Imprime solo el catálogo incluido en esta versión.
+Usa esta carpeta como carpeta de trabajo.
+Carga las skills de la nube desde una instantánea guardada.
+Conecta con un host remoto de code-mode.
+Cuándo usar color en la salida.
+Revisa los cambios de este commit.
+Sustituye un valor de configuración (key=value).
+Continúa la lista desde esta posición.
+Solicita un programa de acceso Cyber (experimental).
+Ejecuta todo sin preguntar y sin sandbox. Peligroso.
+Ejecuta los hooks sin comprobar que sean de confianza. Peligroso.
+Inicia sesión con un código introducido en otro dispositivo.
+Desactiva una función para esta ejecución.
+Activa una función para esta ejecución.
+Entorno (nube), o una variable KEY=VALUE para el servidor (mcp add).
+No guarda la sesión.
+Elimina sin preguntar.
+No carga los archivos de reglas de comandos.
+No carga tu config.toml.
+Adjunta archivos de imagen al primer mensaje.
+Incluye los requisitos gestionados al resolver el perfil de permisos.
+Incluye también las sesiones iniciadas con exec.
+Imprime la salida como JSON.
+Usa la sesión más reciente.
+Número máximo de elementos.
+Dirección en la que escuchar (stdio://, unix://, ws://).
+Proveedor local de modelos para usar con --oss (lmstudio u ollama).
+Registra lo que el sandbox denegó (macOS).
+Marketplace que se usará.
+Texto del mensaje.
+Modelo que se usará.
+Ejecuta solo las comprobaciones de red.
+No usa la pantalla alternativa del terminal.
+Imprime la dirección de inicio de sesión en lugar de abrir un navegador.
+No usa color.
+Ejecuta sin el servidor compartido en segundo plano.
+ID de cliente OAuth para este servidor.
+Cómo registrar el cliente OAuth.
+Secreto de cliente OAuth para este servidor.
+Parámetro resource de OAuth que se envía al iniciar sesión.
+Usa un proveedor local de modelos de código abierto.
+Escribe el mensaje final en este archivo.
+Archivo JSON Schema que debe seguir la respuesta final.
+Perfil de permisos que se aplicará.
+Da formato a la salida JSON.
+Comprueba la configuración y la imprime sin iniciar.
+Superpone un perfil con nombre a la configuración.
+Ref de Git que se obtendrá.
+Conecta con un servidor de aplicaciones remoto.
+Variable de entorno que contiene el token para --remote.
+Intenta reanudar la sesión después de poner en cola.
+Archivo de reglas con el que comprobar.
+Sandbox para los comandos: read-only, workspace-write o danger-full-access.
+Desactiva el acceso a la red en el estado de sandbox indicado.
+Estado de sandbox que se aplicará, como JSON.
+Añade una carpeta legible al estado de sandbox.
+Ámbitos OAuth que se solicitan, separados por comas.
+Usa la búsqueda web en vivo.
+Permite ejecutar fuera de un repositorio Git.
+Ruta para un checkout disperso.
+Información del cliente que se usa al iniciar, como JSON.
+Cierra la sesión antes de cargar los requisitos de inicio.
+Usa la entrada y la salida estándar como transporte.
+Se detiene si config.toml tiene campos que esta versión no conoce.
+Muestra solo el resumen.
+ID de sesión o nombre exacto de la sesión.
+Etiqueta de origen para el hilo nuevo o bifurcado.
+Título que se muestra en el resumen de la revisión.
+Envía el TCP saliente por el proxy gestionado.
+Guarda este proyecto como de confianza.
+Revisa los cambios preparados, sin preparar y sin seguimiento.
+Dirección de un servidor MCP HTTP.
+Lee el token de acceso de la entrada estándar.
+Lee la clave de API de la entrada estándar.
+Ejecuta en un nuevo worktree de Git gestionado.
+Audience esperada de los tokens firmados.
+Cómo se autentican las conexiones WebSocket entrantes.
+Issuer esperado de los tokens firmados.
+Diferencia de reloj permitida al comprobar los tokens firmados.
+Archivo que contiene el secreto compartido para los tokens firmados.
+Archivo que contiene el token de capacidad.
+Resumen SHA-256 del token de capacidad, en hexadecimal.

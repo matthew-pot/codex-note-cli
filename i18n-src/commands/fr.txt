@@ -1,0 +1,240 @@
+/{name} appartient à l'écran propre à Codex (terminal ou IDE). Il n'a rien à faire dans une note.
+/{name} a besoin d'un argument : {hint}
+« {arg} » ne peut pas être utilisé ici. Utilisez l'une de ces valeurs : {list}
+Cette note n'a pas encore de session Codex. Exécutez d'abord une instruction.
+{name} vaut maintenant {value}.
+Rien à afficher.
+La dernière réponse a été copiée dans le presse-papiers.
+La session a été exportée vers {link}.
+Nouvelle session démarrée : {link}
+La session Codex de cette note a été archivée. Pour la restaurer, exécutez /codex unarchive {id}
+La session Codex de cette note a été supprimée. La prochaine instruction en démarrera une nouvelle.
+Supprimer la session Codex ?
+L'historique que Codex conserve pour cette session est supprimé définitivement. La note elle-même reste.
+Se déconnecter de Codex ?
+Tous les programmes de cet ordinateur qui utilisent cette connexion Codex sont déconnectés.
+Déconnecté de Codex.
+Cette session a été ouverte dans une nouvelle note : {link}
+Aucune session Codex avec cet identifiant n'a été trouvée.
+« {cmd} » ouvre l'interface plein écran de Codex, qui a besoin d'un terminal. Exécutez-la dans un terminal.
+Cette commande lit l'entrée standard, qu'une note ne peut pas fournir. Exécutez-la dans un terminal.
+Un guillemet n'est pas fermé.
+Exécuter sans les protections de cette note ?
+Cette commande choisit son propre bac à sable : les dossiers, étiquettes et motifs bloqués de ce plugin et ses cartes d'approbation ne s'y appliquent pas.
+Elle s'exécute sans aucun bac à sable : Codex peut lire et modifier tout ce que vous pouvez lire et modifier.
+Plan seulement : il a été demandé à Codex de ne rien modifier, et les fichiers sont en lecture seule pour ce tour.
+Question annexe : elle ne fait pas partie de l'historique de cette session.
+Introuvable : {path}
+Cette commande n'est pas disponible sur ce système d'exploitation.
+Ouvre le centre de commande des agents.
+Continue dans l'application de bureau Codex.
+Réessaie une action que la revue automatique a refusée.
+Liste les applications (connecteurs) que vous pouvez mentionner avec $.
+Archive cette session.
+Affiche ou change le dossier de travail.
+Exécute la discussion dans le cloud Codex.
+Choisit l'environnement cloud.
+Exécute une commande Codex CLI, comme exec, mcp ou doctor.
+Modifie les préférences du terminal.
+Copie la dernière réponse.
+Ouvre les commandes du serveur en arrière-plan.
+Active ou désactive l'accès à Daybreak.
+Affiche l'origine de chaque réglage et les politiques qui s'appliquent.
+Supprime définitivement cette session.
+Quitte Codex CLI.
+Liste les fonctionnalités expérimentales et leur état.
+Exporte la conversation en note Markdown.
+Active ou désactive le niveau de service Fast.
+Envoie un commentaire ou enregistre une archive de diagnostic.
+Crée une branche de cette session dans une nouvelle note.
+Définit, affiche, suspend, reprend ou efface l'objectif de cette session.
+Liste les hooks du cycle de vie.
+Inclut le contexte de l'IDE dans le prochain prompt.
+Active ou désactive le contexte automatique de l'IDE.
+Affiche les réglages et discussions de Claude Code ou Cursor qui peuvent être importés.
+Fait écrire par Codex un AGENTS.md pour ce dossier.
+Réaffecte les raccourcis du terminal.
+Exécute la discussion sur cet ordinateur.
+Déconnecte de Codex.
+Affiche les réglages de la mémoire.
+Joint un fichier ou un dossier à une instruction.
+Affiche ou définit ce que Codex peut faire sans demander.
+Choisit ou masque la mascotte du terminal.
+Demande un plan sans rien modifier.
+Liste les plugins installés.
+Enregistre et exécute des prompts ou des commandes.
+Choisit un projet pour les nouvelles discussions.
+Affiche les terminaux en arrière-plan.
+Affiche le dossier de travail.
+Active ou désactive l'affichage brut du défilement.
+Définit l'effort de raisonnement.
+Résume la conversation jusqu'ici.
+Renomme cette session.
+Liste les sessions enregistrées ou en ouvre une dans une nouvelle note.
+Configure le bac à sable Windows avec élévation.
+Pose une question annexe qui reste hors de l'historique de cette session.
+Choisit ce qu'affiche le pied de page du terminal.
+Arrête les terminaux en arrière-plan.
+Bascule vers le fil d'un autre sous-agent.
+Choisit un thème de coloration syntaxique.
+Choisit ce qu'affiche le titre du terminal.
+Choisit le mode défilement ou plein écran.
+Affiche la consommation de jetons de votre compte.
+Active ou désactive le mode Vim dans la zone de saisie.
+Démarre ou gère une conversation vocale.
+Affiche les avertissements signalés par Codex au démarrage.
+Travaille dans un worktree Git géré.
+Effort de raisonnement pour cette note.
+Niveau de vitesse pour cette note (off pour le niveau standard).
+Quand Codex demande une approbation.
+Qui examine les demandes d'approbation.
+Retire tous les éléments du pied de page.
+Retire tous les éléments du titre.
+Démarre Codex CLI en mode interactif.
+Ouvre le centre de commande des agents pour parcourir les sessions et en changer.
+Ouvre l'application de bureau Codex.
+Exécute le serveur d'application (expérimental).
+Applique à l'arbre de travail le dernier diff d'une tâche Codex cloud.
+Archive une session enregistrée.
+Parcourt les tâches Codex cloud (expérimental).
+Soumet une tâche Codex cloud.
+Liste les tâches Codex cloud récentes.
+Affiche un script de complétion pour le shell.
+Outils de débogage.
+Outils pour déboguer le serveur d'application.
+Envoie un message par le client de test intégré.
+Affiche le catalogue des modèles en JSON.
+Affiche en JSON l'entrée du prompt que verrait le modèle.
+Supprime définitivement une session enregistrée.
+Vérifie l'installation, la configuration, la connexion et l'environnement d'exécution.
+Exécute Codex sans l'écran interactif.
+Copie une session enregistrée dans une nouvelle et y continue.
+Continue une session enregistrée sans l'écran interactif.
+Outils pour les règles de commandes.
+Vérifie si les règles autorisent, soumettent à confirmation ou bloquent une commande.
+Affiche ou modifie les fonctionnalités optionnelles.
+Désactive une fonctionnalité dans config.toml.
+Active une fonctionnalité dans config.toml.
+Liste les fonctionnalités avec leur stade et leur état.
+Crée une branche d'une session précédente dans une nouvelle discussion.
+Connecte à Codex.
+Indique si vous êtes connecté, et comment.
+Supprime la connexion enregistrée.
+Gère les serveurs MCP.
+Enregistre un serveur MCP.
+Affiche la configuration d'un serveur MCP.
+Liste les serveurs MCP configurés.
+Connecte à un serveur MCP avec OAuth.
+Supprime la connexion OAuth enregistrée d'un serveur MCP.
+Supprime un serveur MCP.
+Gère les plugins.
+Installe un plugin.
+Liste les plugins.
+Gère les places de marché de plugins.
+Ajoute une place de marché locale ou Git.
+Liste les places de marché et leur emplacement.
+Supprime une place de marché.
+Actualise les places de marché Git.
+Désinstalle un plugin.
+Met un message en file d'attente pour une session existante.
+Gère le contrôle à distance du serveur d'application (expérimental).
+Continue une session précédente.
+Exécute une revue de code sans l'écran interactif.
+Exécute une commande dans le bac à sable de Codex.
+Supprime l'ancien bac à sable Windows.
+Restaure une session archivée.
+Met Codex à jour vers la dernière version.
+Autorise aussi l'écriture dans ce dossier.
+Inclut tout, pas seulement les sessions de ce dossier ou les vérifications par défaut.
+Autorise les connexions à ce socket Unix (macOS).
+Active les statistiques par défaut.
+Laisse la revue automatique répondre aux demandes d'approbation, avec le bac à sable workspace-write.
+Utilise uniquement l'ASCII dans le rapport.
+Quand Codex demande avant d'exécuter une commande.
+Nombre de tentatives à exécuter.
+Liste aussi les plugins non installés.
+Examine les modifications par rapport à cette branche.
+Variable d'environnement contenant le jeton bearer (serveurs HTTP).
+Branche Git sur laquelle exécuter.
+Affiche seulement le catalogue intégré à cette version.
+Utilise ce dossier comme dossier de travail.
+Charge les skills cloud depuis un instantané enregistré.
+Se connecte à un hôte code-mode distant.
+Quand utiliser la couleur dans la sortie.
+Examine les modifications de ce commit.
+Remplace une valeur de configuration (key=value).
+Reprend la liste à partir de cette position.
+Demande un programme d'accès Cyber (expérimental).
+Exécute tout sans demander et sans bac à sable. Dangereux.
+Exécute les hooks sans vérifier qu'ils sont approuvés. Dangereux.
+Connecte avec un code saisi sur un autre appareil.
+Désactive une fonctionnalité pour cette exécution.
+Active une fonctionnalité pour cette exécution.
+Environnement (cloud), ou variable KEY=VALUE pour le serveur (mcp add).
+N'enregistre pas la session.
+Supprime sans demander.
+Ne charge pas les fichiers de règles de commandes.
+Ne charge pas votre config.toml.
+Joint des fichiers image au premier message.
+Inclut les exigences gérées lors de la résolution du profil de permissions.
+Inclut aussi les sessions démarrées avec exec.
+Affiche la sortie en JSON.
+Utilise la session la plus récente.
+Nombre maximal d'éléments.
+Adresse d'écoute (stdio://, unix://, ws://).
+Fournisseur de modèles local à utiliser avec --oss (lmstudio ou ollama).
+Journalise ce que le bac à sable a refusé (macOS).
+Place de marché à utiliser.
+Texte du message.
+Modèle à utiliser.
+Exécute seulement les vérifications réseau.
+N'utilise pas l'écran alternatif du terminal.
+Affiche l'adresse de connexion au lieu d'ouvrir un navigateur.
+N'utilise pas la couleur.
+S'exécute sans le serveur partagé en arrière-plan.
+Identifiant client OAuth pour ce serveur.
+Mode d'enregistrement du client OAuth.
+Secret client OAuth pour ce serveur.
+Paramètre OAuth resource à envoyer à la connexion.
+Utilise un fournisseur local de modèles open source.
+Écrit le message final dans ce fichier.
+Fichier JSON Schema que la réponse finale doit respecter.
+Profil de permissions à appliquer.
+Met en forme la sortie JSON.
+Vérifie la configuration et l'affiche sans démarrer.
+Superpose un profil nommé à la configuration.
+Ref Git à récupérer.
+Se connecte à un serveur d'application distant.
+Variable d'environnement contenant le jeton pour --remote.
+Tente de reprendre la session après la mise en file d'attente.
+Fichier de règles à utiliser pour la vérification.
+Bac à sable des commandes : read-only, workspace-write ou danger-full-access.
+Coupe l'accès réseau dans l'état de bac à sable fourni.
+État de bac à sable à appliquer, en JSON.
+Ajoute un dossier lisible à l'état de bac à sable.
+Portées OAuth à demander, séparées par des virgules.
+Utilise la recherche web en direct.
+Autorise l'exécution hors d'un dépôt Git.
+Chemin pour un checkout partiel.
+Informations client à utiliser au démarrage, en JSON.
+Déconnecte avant de charger les exigences de démarrage.
+Utilise l'entrée et la sortie standard comme transport.
+S'arrête si config.toml contient des champs que cette version ne connaît pas.
+Affiche seulement le résumé.
+Identifiant de session ou nom exact de la session.
+Étiquette d'origine du fil nouveau ou dérivé.
+Titre à afficher dans le résumé de la revue.
+Fait passer le TCP sortant par le proxy géré.
+Enregistre ce projet comme approuvé.
+Examine les modifications indexées, non indexées et non suivies.
+Adresse d'un serveur MCP HTTP.
+Lit le jeton d'accès depuis l'entrée standard.
+Lit la clé API depuis l'entrée standard.
+S'exécute dans un nouveau worktree Git géré.
+Audience attendue des jetons signés.
+Mode d'authentification des connexions WebSocket entrantes.
+Issuer attendu des jetons signés.
+Écart d'horloge toléré lors de la vérification des jetons signés.
+Fichier contenant le secret partagé pour les jetons signés.
+Fichier contenant le jeton de capacité.
+Empreinte SHA-256 du jeton de capacité, en hexadécimal.

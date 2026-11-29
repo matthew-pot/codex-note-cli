@@ -1,0 +1,240 @@
+/{name}, Codex'in kendi ekranına (terminal veya IDE) aittir. Bir notta yapacağı bir şey yoktur.
+/{name} bir bağımsız değişken ister: {hint}
+"{arg}" burada kullanılamaz. Şunlardan birini kullanın: {list}
+Bu notun henüz bir Codex oturumu yok. Önce bir talimat çalıştırın.
+{name} artık {value}.
+Gösterilecek bir şey yok.
+Son yanıt panoya kopyalandı.
+Oturum {link} konumuna dışa aktarıldı.
+Yeni bir oturum başlatıldı: {link}
+Bu notun Codex oturumu arşivlendi. Geri yüklemek için /codex unarchive {id} komutunu çalıştırın.
+Bu notun Codex oturumu silindi. Sonraki talimat yeni bir oturum başlatır.
+Codex oturumu silinsin mi?
+Codex'in bu oturum için sakladığı geçmiş kalıcı olarak silinir. Notun kendisi kalır.
+Codex oturumu kapatılsın mı?
+Bu bilgisayarda bu Codex girişini kullanan tüm programların oturumu kapatılır.
+Codex oturumu kapatıldı.
+Bu oturum yeni bir notta açıldı: {link}
+Bu kimliğe sahip bir Codex oturumu bulunamadı.
+"{cmd}", Codex'in tam ekran arayüzünü açar ve bir terminal gerektirir. Bir terminalde çalıştırın.
+Bu komut standart girdiden okur ve bir not bunu sağlayamaz. Bir terminalde çalıştırın.
+Bir tırnak işareti kapatılmamış.
+Bu notun korumaları olmadan çalıştırılsın mı?
+Bu komut kendi korumalı alanını seçiyor. Bu eklentinin engellenen klasörleri, etiketleri ve desenleri ile onay kartları ona uygulanmaz.
+Hiçbir korumalı alan olmadan çalışır: Codex sizin okuyup değiştirebildiğiniz her şeyi okuyup değiştirebilir.
+Yalnızca plan: Codex'ten hiçbir şeyi değiştirmemesi istendi ve dosyalar bu turda salt okunurdur.
+Yan soru: bu oturumun geçmişine dahil değildir.
+Bulunamadı: {path}
+Bu komut bu işletim sisteminde kullanılamaz.
+Ajan komuta merkezini açar.
+Codex masaüstü uygulamasında devam eder.
+Otomatik incelemenin reddettiği bir eylemi yeniden dener.
+$ ile anabileceğiniz uygulamaları (bağlayıcıları) listeler.
+Bu oturumu arşivler.
+Çalışma klasörünü gösterir veya değiştirir.
+Sohbeti Codex bulutunda çalıştırır.
+Bulut ortamını seçer.
+exec, mcp veya doctor gibi bir Codex CLI komutunu çalıştırır.
+Terminal tercihlerini değiştirir.
+Son yanıtı kopyalar.
+Arka plan sunucusu denetimlerini açar.
+Daybreak erişimini açar veya kapatır.
+Her ayarın nereden geldiğini ve hangi ilkelerin geçerli olduğunu gösterir.
+Bu oturumu kalıcı olarak siler.
+Codex CLI'dan çıkar.
+Deneysel özellikleri ve durumlarını listeler.
+Konuşmayı bir Markdown notu olarak dışa aktarır.
+Fast hizmet katmanını açar veya kapatır.
+Geri bildirim gönderir veya bir tanılama arşivi kaydeder.
+Bu oturumu yeni bir nota dallandırır.
+Bu oturumun hedefini belirler, gösterir, duraklatır, sürdürür veya temizler.
+Yaşam döngüsü kancalarını listeler.
+Sonraki isteme IDE bağlamını ekler.
+Otomatik IDE bağlamını açar veya kapatır.
+İçe aktarılabilecek Claude Code veya Cursor ayarlarını ve sohbetlerini gösterir.
+Codex'e bu klasör için bir AGENTS.md yazdırır.
+Terminal kısayollarını yeniden atar.
+Sohbeti bu bilgisayarda çalıştırır.
+Codex oturumunu kapatır.
+Bellek ayarlarını gösterir.
+Bir talimata dosya veya klasör ekler.
+Codex'in sormadan neler yapabileceğini gösterir veya ayarlar.
+Terminal evcil hayvanını seçer veya gizler.
+Hiçbir şeyi değiştirmeden bir plan ister.
+Yüklü eklentileri listeler.
+İstemleri veya komutları kaydeder ve çalıştırır.
+Yeni sohbetler için bir proje seçer.
+Arka plan terminallerini gösterir.
+Çalışma klasörünü gösterir.
+Ham kaydırma geçmişini açar veya kapatır.
+Akıl yürütme çabasını ayarlar.
+Buraya kadarki konuşmayı özetler.
+Bu oturumu yeniden adlandırır.
+Kayıtlı oturumları listeler veya birini yeni bir notta açar.
+Yükseltilmiş Windows korumalı alanını kurar.
+Bu oturumun geçmişine girmeyen bir yan soru sorar.
+Terminal alt bilgisinin ne göstereceğini seçer.
+Arka plan terminallerini durdurur.
+Başka bir alt ajanın iş parçacığına geçer.
+Bir söz dizimi vurgulama teması seçer.
+Terminal başlığının ne göstereceğini seçer.
+Kaydırma geçmişi veya tam ekran modunu seçer.
+Hesabınızın belirteç kullanımını gösterir.
+Giriş alanında Vim modunu açar veya kapatır.
+Sesli bir konuşma başlatır veya yönetir.
+Codex'in başlangıçta bildirdiği uyarıları gösterir.
+Yönetilen bir Git çalışma ağacında çalışır.
+Bu not için akıl yürütme çabası.
+Bu not için hız katmanı (standart için off).
+Codex'in ne zaman onay istediği.
+Onay isteklerini kimin incelediği.
+Tüm alt bilgi öğelerini kaldırır.
+Tüm başlık öğelerini kaldırır.
+Etkileşimli Codex CLI'ı başlatır.
+Oturumlara göz atmak ve geçiş yapmak için ajan komuta merkezini açar.
+Codex masaüstü uygulamasını açar.
+Uygulama sunucusunu çalıştırır (deneysel).
+Bir Codex bulut görevinin son farkını çalışma ağacına uygular.
+Kayıtlı bir oturumu arşivler.
+Codex bulut görevlerine göz atar (deneysel).
+Bir Codex bulut görevi gönderir.
+Son Codex bulut görevlerini listeler.
+Bir kabuk tamamlama betiği yazdırır.
+Hata ayıklama araçları.
+Uygulama sunucusunda hata ayıklama araçları.
+Yerleşik test istemcisi üzerinden bir ileti gönderir.
+Model kataloğunu JSON olarak yazdırır.
+Modelin göreceği istem girdisini JSON olarak yazdırır.
+Kayıtlı bir oturumu kalıcı olarak siler.
+Kurulumu, yapılandırmayı, oturum açmayı ve çalışma ortamını denetler.
+Codex'i etkileşimli ekran olmadan çalıştırır.
+Kayıtlı bir oturumu yeni bir oturuma kopyalar ve orada devam eder.
+Kayıtlı bir oturumu etkileşimli ekran olmadan sürdürür.
+Komut kuralları için araçlar.
+Kuralların bir komuta izin verip vermediğini, sorduğunu veya engellediğini denetler.
+Özellik bayraklarını gösterir veya değiştirir.
+config.toml içinde bir özelliği kapatır.
+config.toml içinde bir özelliği açar.
+Özellikleri aşamaları ve durumlarıyla listeler.
+Önceki bir oturumu yeni bir sohbete dallandırır.
+Codex'te oturum açar.
+Oturum açıp açmadığınızı ve nasıl açtığınızı gösterir.
+Kayıtlı oturum açma bilgisini kaldırır.
+MCP sunucularını yönetir.
+Bir MCP sunucusu kaydeder.
+Bir MCP sunucusunun yapılandırmasını gösterir.
+Yapılandırılmış MCP sunucularını listeler.
+OAuth ile bir MCP sunucusunda oturum açar.
+Bir MCP sunucusunun kayıtlı OAuth oturumunu kaldırır.
+Bir MCP sunucusunu kaldırır.
+Eklentileri yönetir.
+Bir eklenti yükler.
+Eklentileri listeler.
+Eklenti pazar yerlerini yönetir.
+Yerel veya Git tabanlı bir pazar yeri ekler.
+Pazar yerlerini ve saklandıkları yerleri listeler.
+Bir pazar yerini kaldırır.
+Git pazar yerlerini yeniler.
+Bir eklentiyi kaldırır.
+Var olan bir oturum için bir iletiyi sıraya koyar.
+Uygulama sunucusunun uzaktan denetimini yönetir (deneysel).
+Önceki bir oturumu sürdürür.
+Etkileşimli ekran olmadan bir kod incelemesi çalıştırır.
+Bir komutu Codex'in korumalı alanında çalıştırır.
+Eski Windows korumalı alanını kaldırır.
+Arşivlenmiş bir oturumu geri yükler.
+Codex'i en son sürüme günceller.
+Bu klasöre de yazmaya izin verir.
+Yalnızca bu klasörün oturumlarını veya varsayılan denetimleri değil, her şeyi kapsar.
+Bu Unix soketine bağlantılara izin verir (macOS).
+Analizi varsayılan olarak açar.
+Onay isteklerini otomatik incelemeye yanıtlatır ve workspace-write korumalı alanını kullanır.
+Raporda yalnızca ASCII kullanır.
+Codex'in bir komutu çalıştırmadan önce ne zaman sorduğu.
+Çalıştırılacak deneme sayısı.
+Yüklü olmayan eklentileri de listeler.
+Değişiklikleri bu dala göre inceler.
+Bearer belirtecini tutan ortam değişkeni (HTTP sunucuları).
+Üzerinde çalıştırılacak Git dalı.
+Yalnızca bu sürüme gömülü kataloğu yazdırır.
+Bu klasörü çalışma klasörü olarak kullanır.
+Bulut becerilerini kayıtlı bir anlık görüntüden yükler.
+Uzak bir code-mode ana bilgisayarına bağlanır.
+Çıktıda ne zaman renk kullanılacağı.
+Bu işlemenin değişikliklerini inceler.
+Bir yapılandırma değerini geçersiz kılar (key=value).
+Listeyi bu konumdan sürdürür.
+Bir Cyber erişim programı ister (deneysel).
+Her şeyi sormadan ve korumalı alan olmadan çalıştırır. Tehlikelidir.
+Kancaları, güvenilir olup olmadıklarını denetlemeden çalıştırır. Tehlikelidir.
+Başka bir cihazda girilen bir kodla oturum açar.
+Bu çalıştırma için bir özelliği kapatır.
+Bu çalıştırma için bir özelliği açar.
+Ortam (bulut) veya sunucu için bir KEY=VALUE değişkeni (mcp add).
+Oturumu kaydetmez.
+Sormadan siler.
+Komut kuralı dosyalarını yüklemez.
+config.toml dosyanızı yüklemez.
+İlk iletiye görüntü dosyaları ekler.
+İzin profili çözümlenirken yönetilen gereksinimleri de kapsar.
+exec ile başlatılan oturumları da kapsar.
+Çıktıyı JSON olarak yazdırır.
+En son oturumu kullanır.
+En fazla öğe sayısı.
+Dinlenecek adres (stdio://, unix://, ws://).
+--oss ile kullanılacak yerel model sağlayıcısı (lmstudio veya ollama).
+Korumalı alanın reddettiklerini günlüğe yazar (macOS).
+Kullanılacak pazar yeri.
+İleti metni.
+Kullanılacak model.
+Yalnızca ağ denetimlerini çalıştırır.
+Terminalin alternatif ekranını kullanmaz.
+Tarayıcı açmak yerine oturum açma adresini yazdırır.
+Renk kullanmaz.
+Paylaşılan arka plan sunucusu olmadan çalışır.
+Bu sunucu için OAuth istemci kimliği.
+OAuth istemcisinin nasıl kaydedileceği.
+Bu sunucu için OAuth istemci gizli anahtarı.
+Oturum açarken gönderilecek OAuth resource parametresi.
+Yerel bir açık kaynak model sağlayıcısı kullanır.
+Son iletiyi bu dosyaya yazar.
+Son yanıtın uyması gereken JSON Schema dosyası.
+Uygulanacak izin profili.
+JSON çıktısını biçimlendirir.
+Yapılandırmayı denetler ve başlatmadan yazdırır.
+Adlandırılmış bir profili yapılandırmanın üzerine ekler.
+Getirilecek Git başvurusu.
+Uzak bir uygulama sunucusuna bağlanır.
+--remote için belirteci tutan ortam değişkeni.
+Sıraya koyduktan sonra oturumu sürdürmeyi dener.
+Denetimde kullanılacak kural dosyası.
+Komutlar için korumalı alan: read-only, workspace-write veya danger-full-access.
+Verilen korumalı alan durumunda ağ erişimini kapatır.
+Uygulanacak korumalı alan durumu, JSON olarak.
+Korumalı alan durumuna okunabilir bir klasör ekler.
+İstenecek OAuth kapsamları, virgülle ayrılmış.
+Canlı web aramasını kullanır.
+Bir Git deposunun dışında çalıştırmaya izin verir.
+Seyrek alma için yol.
+Başlangıçta kullanılacak istemci bilgisi, JSON olarak.
+Başlangıç gereksinimlerini yüklemeden önce oturumu kapatır.
+Aktarım olarak standart girdi ve çıktıyı kullanır.
+config.toml bu sürümün bilmediği alanlar içeriyorsa durur.
+Yalnızca özeti gösterir.
+Oturum kimliği veya tam oturum adı.
+Yeni veya dallanmış iş parçacığı için kaynak etiketi.
+İnceleme özetinde gösterilecek başlık.
+Giden TCP'yi yönetilen vekil sunucu üzerinden gönderir.
+Bu projeyi güvenilir olarak kaydeder.
+Hazırlanmış, hazırlanmamış ve izlenmeyen değişiklikleri inceler.
+Bir HTTP MCP sunucusunun adresi.
+Erişim belirtecini standart girdiden okur.
+API anahtarını standart girdiden okur.
+Yeni bir yönetilen Git çalışma ağacında çalışır.
+İmzalı belirteçlerin beklenen audience değeri.
+Gelen WebSocket bağlantılarının nasıl doğrulandığı.
+İmzalı belirteçlerin beklenen issuer değeri.
+İmzalı belirteçler denetlenirken izin verilen saat farkı.
+İmzalı belirteçler için paylaşılan gizli anahtarı tutan dosya.
+Yetenek belirtecini tutan dosya.
+Yetenek belirtecinin SHA-256 özeti, onaltılık olarak.

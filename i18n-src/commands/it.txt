@@ -1,0 +1,240 @@
+/{name} appartiene alla schermata propria di Codex (terminale o IDE). In una nota non ha nulla da fare.
+/{name} richiede un argomento: {hint}
+"{arg}" non può essere usato qui. Usa uno di questi valori: {list}
+Questa nota non ha ancora una sessione Codex. Esegui prima un'istruzione.
+{name} ora è {value}.
+Niente da mostrare.
+L'ultima risposta è stata copiata negli appunti.
+La sessione è stata esportata in {link}.
+Nuova sessione avviata: {link}
+La sessione Codex di questa nota è stata archiviata. Per ripristinarla, esegui /codex unarchive {id}
+La sessione Codex di questa nota è stata eliminata. La prossima istruzione ne avvierà una nuova.
+Eliminare la sessione Codex?
+La cronologia che Codex conserva per questa sessione viene eliminata definitivamente. La nota resta.
+Uscire da Codex?
+Tutti i programmi di questo computer che usano questo accesso a Codex vengono disconnessi.
+Disconnesso da Codex.
+La sessione è stata aperta in una nuova nota: {link}
+Nessuna sessione Codex con questo ID è stata trovata.
+"{cmd}" apre l'interfaccia a schermo intero di Codex, che richiede un terminale. Eseguilo in un terminale.
+Questo comando legge dallo standard input, che una nota non può fornire. Eseguilo in un terminale.
+Una virgoletta non è chiusa.
+Eseguire senza le protezioni di questa nota?
+Questo comando sceglie da sé la sandbox, quindi le cartelle, i tag e i pattern bloccati di questo plugin e le sue schede di approvazione non si applicano.
+Viene eseguito senza alcuna sandbox: Codex può leggere e modificare tutto ciò che puoi leggere e modificare tu.
+Solo piano: a Codex è stato chiesto di non modificare nulla e in questo turno i file sono in sola lettura.
+Domanda a margine: non fa parte della cronologia di questa sessione.
+Non trovato: {path}
+Questo comando non è disponibile su questo sistema operativo.
+Apre il centro di comando degli agenti.
+Continua nell'app desktop di Codex.
+Riprova un'azione che la revisione automatica ha negato.
+Elenca le app (connettori) che puoi menzionare con $.
+Archivia questa sessione.
+Mostra o cambia la cartella di lavoro.
+Esegue la chat nel cloud di Codex.
+Sceglie l'ambiente cloud.
+Esegue un comando di Codex CLI, come exec, mcp o doctor.
+Modifica le preferenze del terminale.
+Copia l'ultima risposta.
+Apre i controlli del server in background.
+Attiva o disattiva l'accesso a Daybreak.
+Mostra da dove proviene ogni impostazione e quali criteri si applicano.
+Elimina definitivamente questa sessione.
+Esce da Codex CLI.
+Elenca le funzionalità sperimentali e il loro stato.
+Esporta la conversazione come nota Markdown.
+Attiva o disattiva il livello di servizio Fast.
+Invia un feedback o salva un archivio di diagnostica.
+Dirama questa sessione in una nuova nota.
+Imposta, mostra, sospende, riprende o cancella l'obiettivo di questa sessione.
+Elenca gli hook del ciclo di vita.
+Include il contesto dell'IDE nel prossimo prompt.
+Attiva o disattiva il contesto automatico dell'IDE.
+Mostra le impostazioni e le chat di Claude Code o Cursor che si possono importare.
+Fa scrivere a Codex un AGENTS.md per questa cartella.
+Riassegna le scorciatoie del terminale.
+Esegue la chat su questo computer.
+Esce da Codex.
+Mostra le impostazioni della memoria.
+Allega un file o una cartella a un'istruzione.
+Mostra o imposta ciò che Codex può fare senza chiedere.
+Sceglie o nasconde la mascotte del terminale.
+Chiede un piano senza modificare nulla.
+Elenca i plugin installati.
+Salva ed esegue prompt o comandi.
+Sceglie un progetto per le nuove chat.
+Mostra i terminali in background.
+Mostra la cartella di lavoro.
+Attiva o disattiva lo scorrimento non formattato.
+Imposta l'impegno di ragionamento.
+Riassume la conversazione fin qui.
+Rinomina questa sessione.
+Elenca le sessioni salvate o ne apre una in una nuova nota.
+Configura la sandbox Windows con privilegi elevati.
+Fa una domanda a margine che resta fuori dalla cronologia di questa sessione.
+Sceglie che cosa mostra il piè di pagina del terminale.
+Ferma i terminali in background.
+Passa al thread di un altro subagente.
+Sceglie un tema per l'evidenziazione della sintassi.
+Sceglie che cosa mostra il titolo del terminale.
+Sceglie la modalità a scorrimento o a schermo intero.
+Mostra il consumo di token del tuo account.
+Attiva o disattiva la modalità Vim nel campo di immissione.
+Avvia o gestisce una conversazione vocale.
+Mostra gli avvisi segnalati da Codex all'avvio.
+Lavora in un worktree Git gestito.
+Impegno di ragionamento per questa nota.
+Livello di velocità per questa nota (off per quello standard).
+Quando Codex chiede l'approvazione.
+Chi esamina le richieste di approvazione.
+Rimuove tutti gli elementi del piè di pagina.
+Rimuove tutti gli elementi del titolo.
+Avvia Codex CLI interattivo.
+Apre il centro di comando degli agenti per sfogliare e cambiare sessione.
+Apre l'app desktop di Codex.
+Esegue il server dell'app (sperimentale).
+Applica all'albero di lavoro l'ultimo diff di un'attività di Codex cloud.
+Archivia una sessione salvata.
+Sfoglia le attività di Codex cloud (sperimentale).
+Invia un'attività a Codex cloud.
+Elenca le attività recenti di Codex cloud.
+Stampa uno script di completamento per la shell.
+Strumenti di debug.
+Strumenti per il debug del server dell'app.
+Invia un messaggio tramite il client di prova integrato.
+Stampa il catalogo dei modelli in JSON.
+Stampa in JSON l'input del prompt che il modello vedrebbe.
+Elimina definitivamente una sessione salvata.
+Controlla installazione, configurazione, accesso e ambiente di esecuzione.
+Esegue Codex senza la schermata interattiva.
+Copia una sessione salvata in una nuova e continua lì.
+Continua una sessione salvata senza la schermata interattiva.
+Strumenti per le regole dei comandi.
+Controlla se le regole consentono, chiedono conferma o bloccano un comando.
+Mostra o modifica le funzionalità opzionali.
+Disattiva una funzionalità in config.toml.
+Attiva una funzionalità in config.toml.
+Elenca le funzionalità con fase e stato.
+Dirama una sessione precedente in una nuova chat.
+Accede a Codex.
+Mostra se hai effettuato l'accesso e come.
+Rimuove l'accesso salvato.
+Gestisce i server MCP.
+Registra un server MCP.
+Mostra la configurazione di un server MCP.
+Elenca i server MCP configurati.
+Accede a un server MCP con OAuth.
+Rimuove l'accesso OAuth salvato di un server MCP.
+Rimuove un server MCP.
+Gestisce i plugin.
+Installa un plugin.
+Elenca i plugin.
+Gestisce i marketplace dei plugin.
+Aggiunge un marketplace locale o Git.
+Elenca i marketplace e dove sono archiviati.
+Rimuove un marketplace.
+Aggiorna i marketplace Git.
+Disinstalla un plugin.
+Mette in coda un messaggio per una sessione esistente.
+Gestisce il controllo remoto del server dell'app (sperimentale).
+Continua una sessione precedente.
+Esegue una revisione del codice senza la schermata interattiva.
+Esegue un comando nella sandbox di Codex.
+Rimuove la vecchia sandbox di Windows.
+Ripristina una sessione archiviata.
+Aggiorna Codex all'ultima versione.
+Consente di scrivere anche in questa cartella.
+Include tutto, non solo le sessioni di questa cartella o i controlli predefiniti.
+Consente le connessioni a questo socket Unix (macOS).
+Attiva le statistiche per impostazione predefinita.
+Lascia che la revisione automatica risponda alle richieste di approvazione, con la sandbox workspace-write.
+Usa solo ASCII nel rapporto.
+Quando Codex chiede prima di eseguire un comando.
+Numero di tentativi da eseguire.
+Elenca anche i plugin non installati.
+Esamina le modifiche rispetto a questo branch.
+Variabile d'ambiente che contiene il token bearer (server HTTP).
+Branch Git su cui eseguire.
+Stampa solo il catalogo incluso in questa versione.
+Usa questa cartella come cartella di lavoro.
+Carica le skill cloud da un'istantanea salvata.
+Si connette a un host code-mode remoto.
+Quando usare il colore nell'output.
+Esamina le modifiche di questo commit.
+Sostituisce un valore di configurazione (key=value).
+Continua l'elenco da questa posizione.
+Richiede un programma di accesso Cyber (sperimentale).
+Esegue tutto senza chiedere e senza sandbox. Pericoloso.
+Esegue gli hook senza verificare che siano attendibili. Pericoloso.
+Accede con un codice inserito su un altro dispositivo.
+Disattiva una funzionalità per questa esecuzione.
+Attiva una funzionalità per questa esecuzione.
+Ambiente (cloud), oppure una variabile KEY=VALUE per il server (mcp add).
+Non salva la sessione.
+Elimina senza chiedere.
+Non carica i file delle regole dei comandi.
+Non carica il tuo config.toml.
+Allega file immagine al primo messaggio.
+Include i requisiti gestiti nel risolvere il profilo di autorizzazioni.
+Include anche le sessioni avviate con exec.
+Stampa l'output in JSON.
+Usa la sessione più recente.
+Numero massimo di elementi.
+Indirizzo su cui restare in ascolto (stdio://, unix://, ws://).
+Provider di modelli locale da usare con --oss (lmstudio o ollama).
+Registra ciò che la sandbox ha negato (macOS).
+Marketplace da usare.
+Testo del messaggio.
+Modello da usare.
+Esegue solo i controlli di rete.
+Non usa la schermata alternativa del terminale.
+Stampa l'indirizzo di accesso invece di aprire un browser.
+Non usa il colore.
+Esegue senza il server condiviso in background.
+ID client OAuth per questo server.
+Come registrare il client OAuth.
+Segreto client OAuth per questo server.
+Parametro OAuth resource da inviare all'accesso.
+Usa un provider locale di modelli open source.
+Scrive il messaggio finale in questo file.
+File JSON Schema che la risposta finale deve rispettare.
+Profilo di autorizzazioni da applicare.
+Formatta l'output JSON.
+Controlla la configurazione e la stampa senza avviare.
+Sovrappone un profilo con nome alla configurazione.
+Ref Git da recuperare.
+Si connette a un server dell'app remoto.
+Variabile d'ambiente che contiene il token per --remote.
+Prova a riprendere la sessione dopo la messa in coda.
+File di regole con cui eseguire il controllo.
+Sandbox per i comandi: read-only, workspace-write o danger-full-access.
+Disattiva l'accesso alla rete nello stato di sandbox indicato.
+Stato di sandbox da applicare, in JSON.
+Aggiunge una cartella leggibile allo stato di sandbox.
+Ambiti OAuth da richiedere, separati da virgole.
+Usa la ricerca web in tempo reale.
+Consente l'esecuzione fuori da un repository Git.
+Percorso per un checkout parziale.
+Informazioni sul client da usare all'avvio, in JSON.
+Esce prima di caricare i requisiti di avvio.
+Usa standard input e output come trasporto.
+Si ferma se config.toml contiene campi che questa versione non conosce.
+Mostra solo il riepilogo.
+ID della sessione o nome esatto della sessione.
+Etichetta di origine per il thread nuovo o diramato.
+Titolo da mostrare nel riepilogo della revisione.
+Instrada il TCP in uscita attraverso il proxy gestito.
+Salva questo progetto come attendibile.
+Esamina le modifiche in stage, non in stage e non tracciate.
+Indirizzo di un server MCP HTTP.
+Legge il token di accesso dallo standard input.
+Legge la chiave API dallo standard input.
+Esegue in un nuovo worktree Git gestito.
+Audience attesa dei token firmati.
+Come vengono autenticate le connessioni WebSocket in ingresso.
+Issuer atteso dei token firmati.
+Scarto di orologio consentito nella verifica dei token firmati.
+File che contiene il segreto condiviso per i token firmati.
+File che contiene il token di capacità.
+Digest SHA-256 del token di capacità, in esadecimale.

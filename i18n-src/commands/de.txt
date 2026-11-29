@@ -1,0 +1,240 @@
+/{name} gehört zur eigenen Oberfläche von Codex (Terminal oder IDE). In einer Notiz gibt es dafür nichts zu tun.
+/{name} braucht ein Argument: {hint}
+"{arg}" kann hier nicht verwendet werden. Möglich sind: {list}
+Diese Notiz hat noch keine Codex-Sitzung. Führe zuerst eine Anweisung aus.
+{name} ist jetzt {value}.
+Nichts anzuzeigen.
+Die letzte Antwort wurde in die Zwischenablage kopiert.
+Die Sitzung wurde nach {link} exportiert.
+Neue Sitzung gestartet: {link}
+Die Codex-Sitzung dieser Notiz wurde archiviert. Zum Wiederherstellen: /codex unarchive {id}
+Die Codex-Sitzung dieser Notiz wurde gelöscht. Die nächste Anweisung beginnt eine neue.
+Codex-Sitzung löschen?
+Der Verlauf, den Codex für diese Sitzung speichert, wird endgültig gelöscht. Die Notiz selbst bleibt erhalten.
+Von Codex abmelden?
+Alle Programme auf diesem Computer, die diese Codex-Anmeldung nutzen, werden abgemeldet.
+Von Codex abgemeldet.
+Diese Sitzung wurde in einer neuen Notiz geöffnet: {link}
+Es wurde keine Codex-Sitzung mit dieser ID gefunden.
+"{cmd}" öffnet die Vollbildoberfläche von Codex und braucht ein Terminal. Führe den Befehl in einem Terminal aus.
+Dieser Befehl liest von der Standardeingabe, die eine Notiz nicht liefern kann. Führe ihn in einem Terminal aus.
+Ein Anführungszeichen ist nicht geschlossen.
+Ohne den Schutz dieser Notiz ausführen?
+Dieser Befehl wählt seine Sandbox selbst. Die gesperrten Ordner, Tags und Muster dieses Plugins und seine Genehmigungskarten gelten dafür nicht.
+Er läuft ganz ohne Sandbox: Codex kann alles lesen und ändern, was du lesen und ändern kannst.
+Nur Plan: Codex wurde gebeten, nichts zu ändern, und Dateien sind in diesem Zug schreibgeschützt.
+Nebenfrage: Sie gehört nicht zum Verlauf dieser Sitzung.
+Nicht gefunden: {path}
+Dieser Befehl ist auf diesem Betriebssystem nicht verfügbar.
+Öffnet die Agentenzentrale.
+Setzt in der Codex-Desktop-App fort.
+Wiederholt eine Aktion, die die automatische Prüfung abgelehnt hat.
+Listet die Apps (Konnektoren) auf, die du mit $ erwähnen kannst.
+Archiviert diese Sitzung.
+Zeigt oder ändert den Arbeitsordner.
+Führt den Chat in der Codex-Cloud aus.
+Wählt die Cloud-Umgebung.
+Führt einen Codex-CLI-Befehl aus, etwa exec, mcp oder doctor.
+Ändert die Terminal-Einstellungen.
+Kopiert die letzte Antwort.
+Öffnet die Steuerung des Hintergrundservers.
+Schaltet den Daybreak-Zugang ein oder aus.
+Zeigt, woher jede Einstellung stammt und welche Richtlinien gelten.
+Löscht diese Sitzung endgültig.
+Beendet die Codex CLI.
+Listet die experimentellen Funktionen und ihren Zustand auf.
+Exportiert die Unterhaltung als Markdown-Notiz.
+Schaltet die Dienststufe Fast ein oder aus.
+Sendet Feedback oder speichert ein Diagnosearchiv.
+Zweigt diese Sitzung in eine neue Notiz ab.
+Setzt, zeigt, pausiert, setzt fort oder löscht das Ziel dieser Sitzung.
+Listet die Lebenszyklus-Hooks auf.
+Nimmt den Kontext der IDE in den nächsten Prompt auf.
+Schaltet den automatischen IDE-Kontext ein oder aus.
+Zeigt die Einstellungen und Chats aus Claude Code oder Cursor, die importiert werden können.
+Lässt Codex eine AGENTS.md für diesen Ordner schreiben.
+Belegt die Tastenkürzel des Terminals neu.
+Führt den Chat auf diesem Computer aus.
+Meldet von Codex ab.
+Zeigt die Speichereinstellungen.
+Hängt eine Datei oder einen Ordner an eine Anweisung an.
+Zeigt oder legt fest, was Codex ohne Nachfrage tun darf.
+Wählt das Terminal-Haustier oder blendet es aus.
+Bittet um einen Plan, ohne etwas zu ändern.
+Listet die installierten Plugins auf.
+Speichert Prompts oder Befehle und führt sie aus.
+Wählt ein Projekt für neue Chats.
+Zeigt die Hintergrundterminals.
+Zeigt den Arbeitsordner.
+Schaltet die rohe Verlaufsanzeige ein oder aus.
+Legt den Denkaufwand fest.
+Fasst die bisherige Unterhaltung zusammen.
+Benennt diese Sitzung um.
+Listet gespeicherte Sitzungen auf oder öffnet eine in einer neuen Notiz.
+Richtet die Windows-Sandbox mit erhöhten Rechten ein.
+Stellt eine Nebenfrage, die nicht im Verlauf dieser Sitzung bleibt.
+Wählt, was die Fußzeile des Terminals zeigt.
+Stoppt die Hintergrundterminals.
+Wechselt zum Thread eines anderen Subagenten.
+Wählt ein Design für die Syntaxhervorhebung.
+Wählt, was der Terminaltitel zeigt.
+Wählt den Verlaufs- oder den Vollbildmodus.
+Zeigt den Token-Verbrauch deines Kontos.
+Schaltet den Vim-Modus im Eingabefeld ein oder aus.
+Startet oder steuert ein Sprachgespräch.
+Zeigt die Warnungen, die Codex beim Start gemeldet hat.
+Arbeitet in einem verwalteten Git-Worktree.
+Denkaufwand für diese Notiz.
+Geschwindigkeitsstufe für diese Notiz (off für Standard).
+Wann Codex um Genehmigung bittet.
+Wer Genehmigungsanfragen prüft.
+Entfernt alle Einträge der Fußzeile.
+Entfernt alle Einträge des Titels.
+Startet die interaktive Codex CLI.
+Öffnet die Agentenzentrale, um Sitzungen anzusehen und zu wechseln.
+Öffnet die Codex-Desktop-App.
+Führt den App-Server aus (experimentell).
+Wendet den neuesten Diff einer Codex-Cloud-Aufgabe auf den Arbeitsbaum an.
+Archiviert eine gespeicherte Sitzung.
+Durchsucht Codex-Cloud-Aufgaben (experimentell).
+Reicht eine Codex-Cloud-Aufgabe ein.
+Listet die letzten Codex-Cloud-Aufgaben auf.
+Gibt ein Skript für die Shell-Vervollständigung aus.
+Werkzeuge zur Fehlersuche.
+Werkzeuge zur Fehlersuche im App-Server.
+Sendet eine Nachricht über den eingebauten Testclient.
+Gibt den Modellkatalog als JSON aus.
+Gibt die Prompt-Eingabe, die das Modell sähe, als JSON aus.
+Löscht eine gespeicherte Sitzung endgültig.
+Prüft Installation, Konfiguration, Anmeldung und Laufzeitumgebung.
+Führt Codex ohne die interaktive Oberfläche aus.
+Kopiert eine gespeicherte Sitzung in eine neue und setzt dort fort.
+Setzt eine gespeicherte Sitzung ohne die interaktive Oberfläche fort.
+Werkzeuge für Befehlsregeln.
+Prüft, ob die Regeln einen Befehl erlauben, nachfragen oder sperren.
+Zeigt oder ändert Funktionsschalter.
+Schaltet eine Funktion in config.toml aus.
+Schaltet eine Funktion in config.toml ein.
+Listet die Funktionen mit Stufe und Zustand auf.
+Zweigt eine frühere Sitzung in einen neuen Chat ab.
+Meldet bei Codex an.
+Zeigt, ob und wie du angemeldet bist.
+Entfernt die gespeicherte Anmeldung.
+Verwaltet MCP-Server.
+Registriert einen MCP-Server.
+Zeigt die Konfiguration eines MCP-Servers.
+Listet die konfigurierten MCP-Server auf.
+Meldet per OAuth bei einem MCP-Server an.
+Entfernt die gespeicherte OAuth-Anmeldung eines MCP-Servers.
+Entfernt einen MCP-Server.
+Verwaltet Plugins.
+Installiert ein Plugin.
+Listet die Plugins auf.
+Verwaltet Plugin-Marktplätze.
+Fügt einen lokalen oder Git-Marktplatz hinzu.
+Listet die Marktplätze und ihre Speicherorte auf.
+Entfernt einen Marktplatz.
+Aktualisiert die Git-Marktplätze.
+Deinstalliert ein Plugin.
+Reiht eine Nachricht für eine bestehende Sitzung ein.
+Verwaltet die Fernsteuerung des App-Servers (experimentell).
+Setzt eine frühere Sitzung fort.
+Führt eine Codeprüfung ohne die interaktive Oberfläche aus.
+Führt einen Befehl in der Sandbox von Codex aus.
+Entfernt die alte Windows-Sandbox.
+Stellt eine archivierte Sitzung wieder her.
+Aktualisiert Codex auf die neueste Version.
+Erlaubt das Schreiben auch in diesem Ordner.
+Bezieht alles ein, nicht nur die Sitzungen dieses Ordners oder die Standardprüfungen.
+Erlaubt Verbindungen zu diesem Unix-Socket (macOS).
+Schaltet die Analyse standardmäßig ein.
+Lässt die automatische Prüfung Genehmigungsanfragen beantworten, mit der Sandbox workspace-write.
+Verwendet im Bericht nur ASCII.
+Wann Codex vor dem Ausführen eines Befehls fragt.
+Anzahl der Versuche.
+Listet auch nicht installierte Plugins auf.
+Prüft die Änderungen gegenüber diesem Branch.
+Umgebungsvariable mit dem Bearer-Token (HTTP-Server).
+Git-Branch, auf dem ausgeführt wird.
+Gibt nur den in dieser Version enthaltenen Katalog aus.
+Verwendet diesen Ordner als Arbeitsordner.
+Lädt Cloud-Skills aus einem gespeicherten Snapshot.
+Verbindet mit einem entfernten code-mode-Host.
+Wann die Ausgabe Farbe verwendet.
+Prüft die Änderungen dieses Commits.
+Überschreibt einen Konfigurationswert (key=value).
+Setzt die Liste ab dieser Position fort.
+Fordert ein Cyber-Zugangsprogramm an (experimentell).
+Führt alles ohne Nachfrage und ohne Sandbox aus. Gefährlich.
+Führt Hooks aus, ohne zu prüfen, ob ihnen vertraut wird. Gefährlich.
+Meldet mit einem Code an, der auf einem anderen Gerät eingegeben wird.
+Schaltet eine Funktion für diesen Lauf aus.
+Schaltet eine Funktion für diesen Lauf ein.
+Umgebung (Cloud) oder eine Variable KEY=VALUE für den Server (mcp add).
+Speichert die Sitzung nicht.
+Löscht ohne Nachfrage.
+Lädt keine Dateien mit Befehlsregeln.
+Lädt deine config.toml nicht.
+Hängt Bilddateien an die erste Nachricht an.
+Bezieht verwaltete Vorgaben ein, wenn das Berechtigungsprofil aufgelöst wird.
+Bezieht auch Sitzungen ein, die mit exec gestartet wurden.
+Gibt die Ausgabe als JSON aus.
+Verwendet die neueste Sitzung.
+Höchstzahl der Einträge.
+Adresse, auf der gelauscht wird (stdio://, unix://, ws://).
+Lokaler Modellanbieter für --oss (lmstudio oder ollama).
+Protokolliert, was die Sandbox verweigert hat (macOS).
+Zu verwendender Marktplatz.
+Text der Nachricht.
+Zu verwendendes Modell.
+Führt nur die Netzwerkprüfungen aus.
+Verwendet den alternativen Bildschirm des Terminals nicht.
+Gibt die Anmeldeadresse aus, statt einen Browser zu öffnen.
+Verwendet keine Farbe.
+Läuft ohne den gemeinsamen Hintergrundserver.
+OAuth-Client-ID für diesen Server.
+Wie der OAuth-Client registriert wird.
+OAuth-Client-Secret für diesen Server.
+OAuth-Parameter resource, der bei der Anmeldung gesendet wird.
+Verwendet einen lokalen Open-Source-Modellanbieter.
+Schreibt die letzte Nachricht in diese Datei.
+JSON-Schema-Datei, der die endgültige Antwort folgen muss.
+Anzuwendendes Berechtigungsprofil.
+Formatiert die JSON-Ausgabe.
+Prüft die Konfiguration und gibt sie aus, ohne zu starten.
+Legt ein benanntes Profil über die Konfiguration.
+Abzurufender Git-Ref.
+Verbindet mit einem entfernten App-Server.
+Umgebungsvariable mit dem Token für --remote.
+Versucht nach dem Einreihen, die Sitzung fortzusetzen.
+Regeldatei, gegen die geprüft wird.
+Sandbox für Befehle: read-only, workspace-write oder danger-full-access.
+Schaltet den Netzwerkzugriff im angegebenen Sandbox-Zustand ab.
+Anzuwendender Sandbox-Zustand als JSON.
+Fügt dem Sandbox-Zustand einen lesbaren Ordner hinzu.
+Anzufordernde OAuth-Scopes, durch Kommas getrennt.
+Verwendet die Live-Websuche.
+Erlaubt die Ausführung außerhalb eines Git-Repositorys.
+Pfad für einen Sparse-Checkout.
+Client-Informationen für den Start, als JSON.
+Meldet ab, bevor die Startvorgaben geladen werden.
+Verwendet Standardein- und -ausgabe als Transport.
+Bricht ab, wenn config.toml Felder enthält, die diese Version nicht kennt.
+Zeigt nur die Zusammenfassung.
+Sitzungs-ID oder genauer Sitzungsname.
+Herkunftskennzeichnung für den neuen oder abgezweigten Thread.
+Titel, der in der Prüfzusammenfassung gezeigt wird.
+Leitet ausgehendes TCP über den verwalteten Proxy.
+Speichert dieses Projekt als vertrauenswürdig.
+Prüft vorgemerkte, nicht vorgemerkte und unverfolgte Änderungen.
+Adresse eines HTTP-MCP-Servers.
+Liest das Zugriffstoken von der Standardeingabe.
+Liest den API-Schlüssel von der Standardeingabe.
+Läuft in einem neuen verwalteten Git-Worktree.
+Erwartete Audience signierter Token.
+Wie eingehende WebSocket-Verbindungen authentifiziert werden.
+Erwarteter Issuer signierter Token.
+Erlaubte Uhrenabweichung beim Prüfen signierter Token.
+Datei mit dem gemeinsamen Geheimnis für signierte Token.
+Datei mit dem Capability-Token.
+SHA-256-Hash des Capability-Tokens, hexadezimal.

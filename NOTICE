@@ -1,0 +1,49 @@
+Codex Note CLI
+Copyright (c) 2026 Matthew
+
+This plugin (main.js, styles.css, manifest.json, and the user-interface
+translations they contain) is licensed under the MIT License. See LICENSE.
+
+main.js bundles one third-party library, xterm.js (with its fit add-on),
+which draws the interactive screen; styles.css includes its stylesheet. Its
+licence is reproduced below. Codex itself is not included: the plugin starts
+the Codex CLI executable that is already installed on the user's computer
+("codex app-server", and "codex" in the interactive screen), and the
+interactive screen's pseudo-terminal is made by the Python already installed
+on the user's computer, from a small script of this project's own that is
+carried inside main.js. The protocol types used during development are
+generated from the installed Codex CLI and are erased at build time; if they
+are ever committed to the repository, they come from the Codex project
+(https://github.com/openai/codex), licensed under the Apache License 2.0.
+
+The user-interface translations started from those of Claude Note CLI 0.5.1
+by the same author (MIT License).
+
+"OpenAI" and "Codex" are trademarks of OpenAI. "Obsidian" is a trademark of
+its owner. This is an independent project and is not affiliated with,
+endorsed by, or sponsored by those companies.
+
+----------------------------------------------------------------------------
+xterm.js 6.0.0 and @xterm/addon-fit 0.11.0 (https://github.com/xtermjs/xterm.js)
+
+Copyright (c) 2017-2019, The xterm.js authors (https://github.com/xtermjs/xterm.js)
+Copyright (c) 2014-2016, SourceLair Private Company (https://www.sourcelair.com)
+Copyright (c) 2012-2013, Christopher Jeffrey (https://github.com/chjj/)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

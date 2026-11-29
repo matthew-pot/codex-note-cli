@@ -1,0 +1,240 @@
+/{name} adalah perintah untuk layar Codex sendiri (terminal atau IDE). Di catatan, tidak ada yang bisa dilakukannya.
+/{name} memerlukan argumen: {hint}
+"{arg}" tidak bisa dipakai di sini. Gunakan salah satu dari: {list}
+Catatan ini belum punya sesi Codex. Jalankan sebuah instruksi dulu.
+{name} sekarang {value}.
+Tidak ada yang bisa ditampilkan.
+Balasan terakhir disalin ke papan klip.
+Sesi diekspor ke {link}.
+Sesi baru dimulai: {link}
+Sesi Codex catatan ini diarsipkan. Untuk memulihkannya, jalankan /codex unarchive {id}
+Sesi Codex catatan ini dihapus. Instruksi berikutnya akan memulai sesi baru.
+Hapus sesi Codex?
+Riwayat yang disimpan Codex untuk sesi ini akan dihapus permanen. Catatannya tetap ada.
+Keluar dari Codex?
+Semua program di komputer ini yang memakai login Codex ini akan ikut keluar.
+Sudah keluar dari Codex.
+Sesi itu dibuka di catatan baru: {link}
+Tidak ditemukan sesi Codex dengan ID itu.
+"{cmd}" membuka antarmuka layar penuh Codex, yang memerlukan terminal. Jalankan di terminal.
+Perintah ini membaca dari masukan standar, yang tidak bisa disediakan catatan. Jalankan di terminal.
+Ada tanda kutip yang belum ditutup.
+Jalankan tanpa perlindungan catatan ini?
+Perintah ini memilih sandbox-nya sendiri, jadi folder, tag, dan pola yang diblokir plugin ini serta kartu persetujuannya tidak berlaku.
+Perintah ini berjalan tanpa sandbox sama sekali: Codex bisa membaca dan mengubah semua yang bisa Anda baca dan ubah.
+Hanya rencana: Codex diminta tidak mengubah apa pun, dan berkas hanya-baca untuk giliran ini.
+Pertanyaan sampingan: tidak masuk riwayat sesi ini.
+Tidak ditemukan: {path}
+Perintah ini tidak tersedia di sistem operasi ini.
+Membuka pusat komando agen.
+Melanjutkan di aplikasi desktop Codex.
+Mencoba lagi satu tindakan yang ditolak tinjauan otomatis.
+Menampilkan aplikasi (konektor) yang bisa Anda sebut dengan $.
+Mengarsipkan sesi ini.
+Menampilkan atau mengganti folder kerja.
+Menjalankan obrolan di Codex cloud.
+Memilih lingkungan cloud.
+Menjalankan perintah Codex CLI seperti exec, mcp, atau doctor.
+Mengubah preferensi terminal.
+Menyalin balasan terakhir.
+Membuka kontrol server latar belakang.
+Menyalakan atau mematikan akses Daybreak.
+Menampilkan asal tiap pengaturan dan kebijakan yang berlaku.
+Menghapus sesi ini secara permanen.
+Keluar dari Codex CLI.
+Menampilkan fitur eksperimental beserta statusnya.
+Mengekspor percakapan sebagai catatan Markdown.
+Menyalakan atau mematikan tingkat layanan Fast.
+Mengirim masukan atau menyimpan arsip diagnostik.
+Mencabangkan sesi ini ke catatan baru.
+Menetapkan, menampilkan, menjeda, melanjutkan, atau menghapus tujuan sesi ini.
+Menampilkan hooks siklus hidup.
+Menyertakan konteks IDE di prompt berikutnya.
+Menyalakan atau mematikan konteks IDE otomatis.
+Menampilkan pengaturan dan obrolan Claude Code atau Cursor yang bisa diimpor.
+Meminta Codex menulis AGENTS.md untuk folder ini.
+Mengatur ulang pintasan terminal.
+Menjalankan obrolan di komputer ini.
+Keluar dari akun Codex.
+Menampilkan pengaturan memori.
+Melampirkan berkas atau folder ke instruksi.
+Menampilkan atau mengatur apa yang boleh dilakukan Codex tanpa bertanya.
+Memilih atau menyembunyikan peliharaan terminal.
+Meminta rencana tanpa mengubah apa pun.
+Menampilkan plugin yang terpasang.
+Menyimpan dan menjalankan prompt atau perintah.
+Memilih proyek untuk obrolan baru.
+Menampilkan terminal latar belakang.
+Menampilkan folder kerja.
+Menyalakan atau mematikan gulir balik mentah.
+Mengatur tingkat upaya penalaran.
+Merangkum percakapan sejauh ini.
+Mengganti nama sesi ini.
+Menampilkan sesi tersimpan, atau membuka salah satunya di catatan baru.
+Menyiapkan sandbox Windows dengan hak tinggi.
+Mengajukan pertanyaan sampingan yang tidak masuk riwayat sesi ini.
+Memilih apa yang ditampilkan di kaki terminal.
+Menghentikan terminal latar belakang.
+Beralih ke utas subagen lain.
+Memilih tema penyorotan sintaks.
+Memilih apa yang ditampilkan di judul terminal.
+Memilih mode gulir balik atau layar penuh.
+Menampilkan pemakaian token akun Anda.
+Menyalakan atau mematikan mode Vim di kolom masukan.
+Memulai atau mengelola percakapan suara.
+Menampilkan peringatan yang dilaporkan Codex saat mulai.
+Bekerja di Git worktree terkelola.
+Tingkat upaya penalaran untuk catatan ini.
+Tingkat kecepatan untuk catatan ini (off untuk standar).
+Kapan Codex meminta persetujuan.
+Siapa yang meninjau permintaan persetujuan.
+Menghapus semua item dari kaki terminal.
+Menghapus semua item dari judul.
+Memulai Codex CLI interaktif.
+Membuka pusat komando agen untuk melihat dan berpindah sesi.
+Membuka aplikasi desktop Codex.
+Menjalankan server aplikasi (eksperimental).
+Menerapkan diff terbaru dari tugas Codex cloud ke pohon kerja.
+Mengarsipkan sesi tersimpan.
+Menjelajahi tugas Codex cloud (eksperimental).
+Mengirim tugas ke Codex cloud.
+Menampilkan tugas Codex cloud terbaru.
+Mencetak skrip pelengkapan untuk shell.
+Alat debug.
+Alat untuk men-debug server aplikasi.
+Mengirim satu pesan lewat klien uji bawaan.
+Mencetak katalog model sebagai JSON.
+Mencetak sebagai JSON masukan prompt yang akan dilihat model.
+Menghapus sesi tersimpan secara permanen.
+Memeriksa instalasi, pengaturan, login, dan lingkungan jalan.
+Menjalankan Codex tanpa layar interaktif.
+Menyalin sesi tersimpan ke sesi baru dan melanjutkan di sana.
+Melanjutkan sesi tersimpan tanpa layar interaktif.
+Alat untuk aturan perintah.
+Memeriksa apakah aturan mengizinkan, menanyakan, atau memblokir sebuah perintah.
+Menampilkan atau mengubah flag fitur.
+Mematikan fitur di config.toml.
+Menyalakan fitur di config.toml.
+Menampilkan fitur beserta tahap dan statusnya.
+Mencabangkan sesi sebelumnya ke obrolan baru.
+Masuk ke Codex.
+Menampilkan apakah Anda sudah masuk, dan dengan cara apa.
+Menghapus kredensial login tersimpan.
+Mengelola server MCP.
+Mendaftarkan server MCP.
+Menampilkan pengaturan satu server MCP.
+Menampilkan server MCP yang dikonfigurasi.
+Masuk ke server MCP dengan OAuth.
+Menghapus login OAuth tersimpan milik server MCP.
+Menghapus server MCP.
+Mengelola plugin.
+Memasang plugin.
+Menampilkan plugin.
+Mengelola marketplace plugin.
+Menambahkan marketplace lokal atau Git.
+Menampilkan marketplace dan tempat penyimpanannya.
+Menghapus marketplace.
+Menyegarkan marketplace Git.
+Mencopot plugin.
+Mengantrekan pesan untuk sesi yang sudah ada.
+Mengelola kendali jarak jauh server aplikasi (eksperimental).
+Melanjutkan sesi sebelumnya.
+Menjalankan tinjauan kode tanpa layar interaktif.
+Menjalankan perintah di dalam sandbox Codex.
+Menghapus sandbox Windows lama.
+Memulihkan sesi yang diarsipkan.
+Memperbarui Codex ke versi terbaru.
+Mengizinkan penulisan di folder ini juga.
+Menyertakan semuanya, bukan hanya sesi folder ini atau pemeriksaan bawaan.
+Mengizinkan koneksi ke soket Unix ini (macOS).
+Menyalakan analitik secara bawaan.
+Membiarkan tinjauan otomatis menjawab permintaan persetujuan, dengan sandbox workspace-write.
+Hanya memakai ASCII di laporan.
+Kapan Codex bertanya sebelum menjalankan perintah.
+Jumlah percobaan yang dijalankan.
+Menampilkan juga plugin yang belum terpasang.
+Meninjau perubahan terhadap cabang ini.
+Variabel lingkungan yang berisi bearer token (server HTTP).
+Cabang Git tempat menjalankan.
+Hanya mencetak katalog yang disertakan versi ini.
+Memakai folder ini sebagai folder kerja.
+Memuat skill cloud dari snapshot tersimpan.
+Menyambung ke host code-mode jarak jauh.
+Kapan memakai warna di keluaran.
+Meninjau perubahan commit ini.
+Menimpa satu nilai pengaturan (key=value).
+Melanjutkan daftar dari posisi ini.
+Meminta program akses Cyber (eksperimental).
+Menjalankan semuanya tanpa bertanya dan tanpa sandbox. Berbahaya.
+Menjalankan hooks tanpa memeriksa apakah tepercaya. Berbahaya.
+Masuk dengan kode yang dimasukkan di perangkat lain.
+Mematikan fitur untuk kali jalan ini.
+Menyalakan fitur untuk kali jalan ini.
+Lingkungan (cloud), atau variabel KEY=VALUE untuk server (mcp add).
+Tidak menyimpan sesi.
+Menghapus tanpa bertanya.
+Tidak memuat berkas aturan perintah.
+Tidak memuat config.toml Anda.
+Melampirkan berkas gambar ke pesan pertama.
+Menyertakan persyaratan terkelola saat menentukan profil izin.
+Menyertakan juga sesi yang dimulai dengan exec.
+Mencetak keluaran sebagai JSON.
+Memakai sesi paling baru.
+Jumlah item maksimum.
+Alamat untuk mendengarkan (stdio://, unix://, ws://).
+Penyedia model lokal yang dipakai dengan --oss (lmstudio atau ollama).
+Mencatat apa yang ditolak sandbox (macOS).
+Marketplace yang dipakai.
+Teks pesan.
+Model yang dipakai.
+Hanya menjalankan pemeriksaan jaringan.
+Tidak memakai layar alternatif terminal.
+Mencetak URL login alih-alih membuka peramban.
+Tidak memakai warna.
+Berjalan tanpa server latar belakang bersama.
+OAuth client ID untuk server ini.
+Cara mendaftarkan klien OAuth.
+OAuth client secret untuk server ini.
+Parameter resource OAuth yang dikirim saat login.
+Memakai penyedia model sumber terbuka lokal.
+Menulis pesan terakhir ke berkas ini.
+Berkas JSON Schema yang harus diikuti jawaban akhir.
+Profil izin yang diterapkan.
+Mencetak keluaran JSON dengan format rapi.
+Memeriksa pengaturan lalu mencetaknya tanpa memulai.
+Melapiskan profil bernama di atas pengaturan.
+Git ref yang diambil.
+Menyambung ke server aplikasi jarak jauh.
+Variabel lingkungan yang berisi token untuk --remote.
+Mencoba melanjutkan sesi setelah mengantrekan.
+Berkas aturan yang dipakai untuk memeriksa.
+Sandbox untuk perintah: read-only, workspace-write, atau danger-full-access.
+Mematikan akses jaringan pada keadaan sandbox yang diberikan.
+Keadaan sandbox yang diterapkan, sebagai JSON.
+Menambahkan folder yang bisa dibaca ke keadaan sandbox.
+Cakupan OAuth yang diminta, dipisahkan koma.
+Memakai penelusuran web langsung.
+Mengizinkan jalan di luar repositori Git.
+Jalur untuk sparse checkout.
+Info klien yang dipakai saat mulai, sebagai JSON.
+Keluar sebelum memuat persyaratan awal.
+Memakai masukan dan keluaran standar sebagai transport.
+Berhenti jika config.toml berisi kolom yang tidak dikenal versi ini.
+Hanya menampilkan ringkasan.
+ID sesi atau nama sesi yang persis.
+Label sumber untuk utas baru atau hasil cabang.
+Judul yang ditampilkan di ringkasan tinjauan.
+Merutekan TCP keluar lewat proksi terkelola.
+Menyimpan proyek ini sebagai tepercaya.
+Meninjau perubahan staged, unstaged, dan untracked.
+URL server MCP lewat HTTP.
+Membaca access token dari masukan standar.
+Membaca API key dari masukan standar.
+Berjalan di Git worktree terkelola yang baru.
+Audience yang diharapkan pada token bertanda tangan.
+Cara koneksi WebSocket masuk diautentikasi.
+Issuer yang diharapkan pada token bertanda tangan.
+Selisih jam yang diizinkan saat memeriksa token bertanda tangan.
+Berkas yang berisi rahasia bersama untuk token bertanda tangan.
+Berkas yang berisi capability token.
+Digest SHA-256 dari capability token, dalam heksadesimal.

@@ -1,0 +1,240 @@
+/{name} belongs to Codex's own screen (terminal or IDE). There is nothing for it to do in a note.
+/{name} needs an argument: {hint}
+"{arg}" cannot be used here. Use one of: {list}
+This note has no Codex session yet. Run an instruction first.
+{name} is now {value}.
+Nothing to show.
+Copied the latest reply to the clipboard.
+Exported the session to {link}.
+Started a new session: {link}
+Archived this note's Codex session. To restore it, run /codex unarchive {id}
+Deleted this note's Codex session. The next instruction starts a new one.
+Delete the Codex session?
+The history that Codex keeps for this session is deleted for good. The note itself stays.
+Sign out of Codex?
+Every program on this computer that uses this Codex sign-in is signed out.
+Signed out of Codex.
+Opened that session in a new note: {link}
+No Codex session with that ID was found.
+"{cmd}" opens Codex's full-screen interface, which needs a terminal. Run it in a terminal.
+This command reads from standard input, which a note cannot supply. Run it in a terminal.
+A quotation mark is not closed.
+Run without this note's protections?
+This command chooses its own sandbox, so this plugin's blocked folders, tags and patterns and its approval cards do not apply to it.
+It runs with no sandbox at all: Codex can read and change anything that you can.
+Plan only: Codex was asked not to change anything, and files are read-only for this turn.
+Side question: it is not part of this session's history.
+Not found: {path}
+This command is not available on this operating system.
+Open the agent command center.
+Continue in the Codex desktop app.
+Retry one action that automatic review denied.
+List the apps (connectors) you can mention with $.
+Archive this session.
+Show or change the working folder.
+Run the chat in Codex cloud.
+Choose the cloud environment.
+Run a Codex CLI command, such as exec, mcp or doctor.
+Change the terminal preferences.
+Copy the latest reply.
+Open the background server controls.
+Turn Daybreak access on or off.
+Show where each setting comes from and which policies apply.
+Permanently delete this session.
+Exit the Codex CLI.
+List the experimental features and their state.
+Export the conversation as a Markdown note.
+Turn the Fast service tier on or off.
+Send feedback or save a diagnostic archive.
+Branch this session into a new note.
+Set, show, pause, resume or clear the goal of this session.
+List the lifecycle hooks.
+Include the IDE's context in the next prompt.
+Turn automatic IDE context on or off.
+Show the Claude Code or Cursor settings and chats that can be imported.
+Have Codex write an AGENTS.md for this folder.
+Remap the terminal shortcuts.
+Run the chat on this computer.
+Sign out of Codex.
+Show the memory settings.
+Attach a file or folder to an instruction.
+Show or set what Codex may do without asking.
+Choose or hide the terminal pet.
+Ask for a plan without changing anything.
+List the installed plugins.
+Save and run prompts or commands.
+Choose a project for new chats.
+Show the background terminals.
+Show the working folder.
+Turn raw scrollback on or off.
+Set the reasoning effort.
+Summarize the conversation so far.
+Rename this session.
+List saved sessions, or open one in a new note.
+Set up the elevated Windows sandbox.
+Ask a side question that stays out of this session's history.
+Choose what the terminal footer shows.
+Stop the background terminals.
+Switch to another subagent's thread.
+Choose a syntax highlighting theme.
+Choose what the terminal title shows.
+Choose scrollback or full-screen mode.
+Show your account's token usage.
+Turn Vim mode on or off in the composer.
+Start or manage a voice conversation.
+Show the warnings Codex reported at startup.
+Work in a managed Git worktree.
+Reasoning effort for this note.
+Speed tier for this note (off for standard).
+When Codex asks for approval.
+Who reviews approval requests.
+Remove all footer items.
+Remove all title items.
+Start the interactive Codex CLI.
+Open the agent command center to browse and switch sessions.
+Open the Codex desktop app.
+Run the app server (experimental).
+Apply the latest diff from a Codex cloud task to the working tree.
+Archive a saved session.
+Browse Codex cloud tasks (experimental).
+Submit a Codex cloud task.
+List recent Codex cloud tasks.
+Print a shell completion script.
+Debugging tools.
+Tools for debugging the app server.
+Send one message through the built-in test client.
+Print the model catalog as JSON.
+Print the prompt input the model would see, as JSON.
+Permanently delete a saved session.
+Check the installation, configuration, sign-in and runtime.
+Run Codex without the interactive screen.
+Copy a saved session into a new one and continue there.
+Continue a saved session without the interactive screen.
+Tools for command rules.
+Check whether the rules allow, ask about or block a command.
+Show or change feature flags.
+Turn a feature off in config.toml.
+Turn a feature on in config.toml.
+List the features with their stage and state.
+Fork a previous session into a new chat.
+Sign in to Codex.
+Show whether you are signed in, and how.
+Remove the saved sign-in.
+Manage MCP servers.
+Register an MCP server.
+Show one MCP server's configuration.
+List the configured MCP servers.
+Sign in to an MCP server with OAuth.
+Remove an MCP server's saved OAuth sign-in.
+Remove an MCP server.
+Manage plugins.
+Install a plugin.
+List the plugins.
+Manage plugin marketplaces.
+Add a local or Git marketplace.
+List the marketplaces and where they are stored.
+Remove a marketplace.
+Refresh the Git marketplaces.
+Uninstall a plugin.
+Queue a message for an existing session.
+Manage remote control of the app server (experimental).
+Continue a previous session.
+Run a code review without the interactive screen.
+Run a command inside Codex's sandbox.
+Remove the legacy Windows sandbox.
+Restore an archived session.
+Update Codex to the latest version.
+Also allow writing in this folder.
+Include everything, not only this folder's sessions or the default checks.
+Allow connections to this Unix socket (macOS).
+Turn analytics on by default.
+Let automatic review answer approval requests, with the workspace-write sandbox.
+Use plain ASCII in the report.
+When Codex asks before running a command.
+Number of attempts to run.
+Also list plugins that are not installed.
+Review the changes against this branch.
+Environment variable that holds the bearer token (HTTP servers).
+Git branch to run on.
+Print only the catalog built into this version.
+Use this folder as the working folder.
+Load cloud skills from a saved snapshot.
+Connect to a remote code-mode host.
+When to use color in the output.
+Review the changes of this commit.
+Override a configuration value (key=value).
+Continue the list from this position.
+Request a Cyber access program (experimental).
+Run everything without asking and without a sandbox. Dangerous.
+Run hooks without checking that they are trusted. Dangerous.
+Sign in with a code entered on another device.
+Turn a feature off for this run.
+Turn a feature on for this run.
+Environment (cloud), or a KEY=VALUE variable for the server (mcp add).
+Do not save the session.
+Delete without asking.
+Do not load command rule files.
+Do not load your config.toml.
+Attach image files to the first message.
+Include managed requirements when resolving the permission profile.
+Also include sessions started with exec.
+Print the output as JSON.
+Use the most recent session.
+Maximum number of items.
+Address to listen on (stdio://, unix://, ws://).
+Local model provider to use with --oss (lmstudio or ollama).
+Log what the sandbox denied (macOS).
+Marketplace to use.
+Text of the message.
+Model to use.
+Run only the network checks.
+Do not use the terminal's alternate screen.
+Print the sign-in address instead of opening a browser.
+Do not use color.
+Run without the shared background server.
+OAuth client ID for this server.
+How to register the OAuth client.
+OAuth client secret for this server.
+OAuth resource parameter to send when signing in.
+Use a local open-source model provider.
+Write the final message to this file.
+JSON Schema file that the final answer must follow.
+Permission profile to apply.
+Format the JSON output.
+Check the configuration and print it without starting.
+Layer a named profile over the configuration.
+Git ref to fetch.
+Connect to a remote app server.
+Environment variable that holds the token for --remote.
+Try to resume the session after queueing.
+Rule file to check against.
+Sandbox for commands: read-only, workspace-write or danger-full-access.
+Turn off network access in the given sandbox state.
+Sandbox state to apply, as JSON.
+Add a readable folder to the sandbox state.
+OAuth scopes to request, separated by commas.
+Use live web search.
+Allow running outside a Git repository.
+Path for a sparse checkout.
+Client information to use at startup, as JSON.
+Sign out before loading the startup requirements.
+Use standard input and output as the transport.
+Stop when config.toml has fields this version does not know.
+Show only the summary.
+Session ID or exact session name.
+Source label for the new or forked thread.
+Title to show in the review summary.
+Send outgoing TCP through the managed proxy.
+Save this project as trusted.
+Review staged, unstaged and untracked changes.
+Address of an HTTP MCP server.
+Read the access token from standard input.
+Read the API key from standard input.
+Run in a new managed Git worktree.
+Expected audience of signed tokens.
+How incoming WebSocket connections are authenticated.
+Expected issuer of signed tokens.
+Allowed clock difference when checking signed tokens.
+File that holds the shared secret for signed tokens.
+File that holds the capability token.
+SHA-256 digest of the capability token, in hex.

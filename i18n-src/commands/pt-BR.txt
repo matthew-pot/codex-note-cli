@@ -1,0 +1,240 @@
+/{name} pertence à tela própria do Codex (terminal ou IDE). Não há nada para ele fazer em uma nota.
+/{name} precisa de um argumento: {hint}
+"{arg}" não pode ser usado aqui. Use uma destas opções: {list}
+Esta nota ainda não tem uma sessão do Codex. Execute primeiro uma instrução.
+{name} agora é {value}.
+Nada para mostrar.
+A resposta mais recente foi copiada para a área de transferência.
+A sessão foi exportada para {link}.
+Uma nova sessão foi iniciada: {link}
+A sessão do Codex desta nota foi arquivada. Para restaurá-la, execute /codex unarchive {id}
+A sessão do Codex desta nota foi excluída. A próxima instrução inicia uma nova.
+Excluir a sessão do Codex?
+O histórico que o Codex guarda desta sessão é excluído definitivamente. A nota permanece.
+Sair do Codex?
+Todos os programas deste computador que usam este login do Codex serão desconectados.
+Você saiu do Codex.
+Essa sessão foi aberta em uma nova nota: {link}
+Nenhuma sessão do Codex com esse ID foi encontrada.
+"{cmd}" abre a interface em tela cheia do Codex, que precisa de um terminal. Execute-o em um terminal.
+Este comando lê da entrada padrão, que uma nota não pode fornecer. Execute-o em um terminal.
+Há uma aspa não fechada.
+Executar sem as proteções desta nota?
+Este comando escolhe o próprio sandbox, então as pastas, tags e padrões bloqueados deste plugin e os cartões de aprovação não se aplicam a ele.
+Ele é executado sem nenhum sandbox: o Codex pode ler e alterar tudo o que você pode.
+Somente plano: foi pedido ao Codex que não altere nada, e os arquivos são somente leitura neste turno.
+Pergunta paralela: não faz parte do histórico desta sessão.
+Não encontrado: {path}
+Este comando não está disponível neste sistema operacional.
+Abre a central de comando de agentes.
+Continua no aplicativo de desktop do Codex.
+Tenta de novo uma ação que a revisão automática negou.
+Lista os aplicativos (conectores) que você pode mencionar com $.
+Arquiva esta sessão.
+Mostra ou altera a pasta de trabalho.
+Executa o chat na nuvem do Codex.
+Escolhe o ambiente da nuvem.
+Executa um comando do Codex CLI, como exec, mcp ou doctor.
+Altera as preferências do terminal.
+Copia a resposta mais recente.
+Abre os controles do servidor em segundo plano.
+Ativa ou desativa o acesso ao Daybreak.
+Mostra de onde vem cada configuração e quais políticas se aplicam.
+Exclui esta sessão definitivamente.
+Sai do Codex CLI.
+Lista os recursos experimentais e seu estado.
+Exporta a conversa como uma nota Markdown.
+Ativa ou desativa o nível de serviço Fast.
+Envia feedback ou salva um arquivo de diagnóstico.
+Ramifica esta sessão em uma nova nota.
+Define, mostra, pausa, retoma ou limpa o objetivo desta sessão.
+Lista os hooks de ciclo de vida.
+Inclui o contexto do IDE no próximo prompt.
+Ativa ou desativa o contexto automático do IDE.
+Mostra as configurações e os chats do Claude Code ou do Cursor que podem ser importados.
+Faz o Codex escrever um AGENTS.md para esta pasta.
+Remapeia os atalhos do terminal.
+Executa o chat neste computador.
+Sai do Codex.
+Mostra as configurações de memória.
+Anexa um arquivo ou uma pasta a uma instrução.
+Mostra ou define o que o Codex pode fazer sem perguntar.
+Escolhe ou oculta o mascote do terminal.
+Pede um plano sem alterar nada.
+Lista os plugins instalados.
+Salva e executa prompts ou comandos.
+Escolhe um projeto para novos chats.
+Mostra os terminais em segundo plano.
+Mostra a pasta de trabalho.
+Ativa ou desativa a rolagem sem formatação.
+Define o esforço de raciocínio.
+Resume a conversa até aqui.
+Renomeia esta sessão.
+Lista as sessões salvas ou abre uma delas em uma nova nota.
+Configura o sandbox elevado do Windows.
+Faz uma pergunta paralela que fica fora do histórico desta sessão.
+Escolhe o que o rodapé do terminal mostra.
+Interrompe os terminais em segundo plano.
+Muda para a thread de outro subagente.
+Escolhe um tema de realce de sintaxe.
+Escolhe o que o título do terminal mostra.
+Escolhe o modo de rolagem ou de tela cheia.
+Mostra o uso de tokens da sua conta.
+Ativa ou desativa o modo Vim no editor de mensagens.
+Inicia ou gerencia uma conversa por voz.
+Mostra os avisos que o Codex relatou ao iniciar.
+Trabalha em uma worktree Git gerenciada.
+Esforço de raciocínio para esta nota.
+Nível de velocidade para esta nota (off para o normal).
+Quando o Codex pede aprovação.
+Quem revisa os pedidos de aprovação.
+Remove todos os itens do rodapé.
+Remove todos os itens do título.
+Inicia o Codex CLI interativo.
+Abre a central de comando de agentes para ver e alternar sessões.
+Abre o aplicativo de desktop do Codex.
+Executa o servidor de aplicativos (experimental).
+Aplica à árvore de trabalho o diff mais recente de uma tarefa do Codex na nuvem.
+Arquiva uma sessão salva.
+Navega pelas tarefas do Codex na nuvem (experimental).
+Envia uma tarefa ao Codex na nuvem.
+Lista as tarefas recentes do Codex na nuvem.
+Imprime um script de preenchimento automático para o shell.
+Ferramentas de depuração.
+Ferramentas para depurar o servidor de aplicativos.
+Envia uma mensagem pelo cliente de teste integrado.
+Imprime o catálogo de modelos como JSON.
+Imprime como JSON a entrada do prompt que o modelo veria.
+Exclui definitivamente uma sessão salva.
+Verifica a instalação, a configuração, o login e o ambiente de execução.
+Executa o Codex sem a tela interativa.
+Copia uma sessão salva para uma nova e continua nela.
+Continua uma sessão salva sem a tela interativa.
+Ferramentas para regras de comandos.
+Verifica se as regras permitem, perguntam ou bloqueiam um comando.
+Mostra ou altera os sinalizadores de recursos.
+Desativa um recurso no config.toml.
+Ativa um recurso no config.toml.
+Lista os recursos com seu estágio e estado.
+Ramifica uma sessão anterior em um novo chat.
+Faz login no Codex.
+Mostra se você está conectado e como.
+Remove o login salvo.
+Gerencia servidores MCP.
+Registra um servidor MCP.
+Mostra a configuração de um servidor MCP.
+Lista os servidores MCP configurados.
+Faz login em um servidor MCP com OAuth.
+Remove o login OAuth salvo de um servidor MCP.
+Remove um servidor MCP.
+Gerencia plugins.
+Instala um plugin.
+Lista os plugins.
+Gerencia os marketplaces de plugins.
+Adiciona um marketplace local ou do Git.
+Lista os marketplaces e onde estão armazenados.
+Remove um marketplace.
+Atualiza os marketplaces do Git.
+Desinstala um plugin.
+Coloca uma mensagem na fila de uma sessão existente.
+Gerencia o controle remoto do servidor de aplicativos (experimental).
+Continua uma sessão anterior.
+Executa uma revisão de código sem a tela interativa.
+Executa um comando dentro do sandbox do Codex.
+Remove o sandbox antigo do Windows.
+Restaura uma sessão arquivada.
+Atualiza o Codex para a versão mais recente.
+Permite gravar também nesta pasta.
+Inclui tudo, não apenas as sessões desta pasta ou as verificações padrão.
+Permite conexões com este socket Unix (macOS).
+Ativa a análise por padrão.
+Deixa a revisão automática responder aos pedidos de aprovação, com o sandbox workspace-write.
+Usa apenas ASCII no relatório.
+Quando o Codex pergunta antes de executar um comando.
+Número de tentativas a executar.
+Lista também os plugins não instalados.
+Revisa as alterações em relação a este branch.
+Variável de ambiente que contém o token bearer (servidores HTTP).
+Branch do Git em que executar.
+Imprime apenas o catálogo incluído nesta versão.
+Usa esta pasta como pasta de trabalho.
+Carrega as skills da nuvem a partir de um snapshot salvo.
+Conecta a um host remoto de code-mode.
+Quando usar cores na saída.
+Revisa as alterações deste commit.
+Substitui um valor de configuração (key=value).
+Continua a lista a partir desta posição.
+Solicita um programa de acesso Cyber (experimental).
+Executa tudo sem perguntar e sem sandbox. Perigoso.
+Executa hooks sem verificar se são confiáveis. Perigoso.
+Faz login com um código digitado em outro dispositivo.
+Desativa um recurso nesta execução.
+Ativa um recurso nesta execução.
+Ambiente (nuvem), ou uma variável KEY=VALUE para o servidor (mcp add).
+Não salva a sessão.
+Exclui sem perguntar.
+Não carrega os arquivos de regras de comandos.
+Não carrega o seu config.toml.
+Anexa arquivos de imagem à primeira mensagem.
+Inclui os requisitos gerenciados ao resolver o perfil de permissões.
+Inclui também as sessões iniciadas com exec.
+Imprime a saída como JSON.
+Usa a sessão mais recente.
+Número máximo de itens.
+Endereço em que escutar (stdio://, unix://, ws://).
+Provedor local de modelos a usar com --oss (lmstudio ou ollama).
+Registra o que o sandbox negou (macOS).
+Marketplace a usar.
+Texto da mensagem.
+Modelo a usar.
+Executa apenas as verificações de rede.
+Não usa a tela alternativa do terminal.
+Imprime o endereço de login em vez de abrir um navegador.
+Não usa cores.
+Executa sem o servidor compartilhado em segundo plano.
+ID de cliente OAuth para este servidor.
+Como registrar o cliente OAuth.
+Segredo de cliente OAuth para este servidor.
+Parâmetro resource do OAuth a enviar no login.
+Usa um provedor local de modelos de código aberto.
+Grava a mensagem final neste arquivo.
+Arquivo JSON Schema que a resposta final deve seguir.
+Perfil de permissões a aplicar.
+Formata a saída JSON.
+Verifica a configuração e a imprime sem iniciar.
+Sobrepõe um perfil nomeado à configuração.
+Ref do Git a buscar.
+Conecta a um servidor de aplicativos remoto.
+Variável de ambiente que contém o token para --remote.
+Tenta retomar a sessão depois de colocar na fila.
+Arquivo de regras para a verificação.
+Sandbox para comandos: read-only, workspace-write ou danger-full-access.
+Desativa o acesso à rede no estado de sandbox fornecido.
+Estado de sandbox a aplicar, como JSON.
+Adiciona uma pasta legível ao estado de sandbox.
+Escopos OAuth a solicitar, separados por vírgulas.
+Usa a pesquisa na web ao vivo.
+Permite executar fora de um repositório Git.
+Caminho para um checkout esparso.
+Informações do cliente a usar na inicialização, como JSON.
+Sai antes de carregar os requisitos de inicialização.
+Usa a entrada e a saída padrão como transporte.
+Para quando o config.toml tem campos que esta versão não conhece.
+Mostra apenas o resumo.
+ID da sessão ou nome exato da sessão.
+Rótulo de origem para a thread nova ou ramificada.
+Título a mostrar no resumo da revisão.
+Envia o TCP de saída pelo proxy gerenciado.
+Salva este projeto como confiável.
+Revisa as alterações preparadas, não preparadas e não rastreadas.
+Endereço de um servidor MCP HTTP.
+Lê o token de acesso da entrada padrão.
+Lê a chave de API da entrada padrão.
+Executa em uma nova worktree Git gerenciada.
+Audience esperada dos tokens assinados.
+Como as conexões WebSocket recebidas são autenticadas.
+Issuer esperado dos tokens assinados.
+Diferença de relógio permitida ao verificar tokens assinados.
+Arquivo que contém o segredo compartilhado para tokens assinados.
+Arquivo que contém o token de capacidade.
+Resumo SHA-256 do token de capacidade, em hexadecimal.
