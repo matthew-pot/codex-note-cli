@@ -1,9 +1,9 @@
 {
 	"id": "codex-note-cli",
 	"name": "Codex Note CLI",
-	"version": "0.4.2",
+	"version": "0.4.3",
 	"minAppVersion": "1.11.4",
-	"description": "Turn a note into a Codex session. Write instructions in the note and get the answers, approvals and results back in it.",
+	"description": "Merged into Claude Note CLI, which now works with Codex too. This plugin is no longer developed; please install Claude Note CLI instead.",
 	"author": "Matthew",
 	"isDesktopOnly": true
 }

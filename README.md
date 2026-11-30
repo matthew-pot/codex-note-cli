@@ -1,8 +1,11 @@
 # Codex Note CLI
 
+> [!IMPORTANT]
+> **Codex Note CLI has been merged into [Claude Note CLI](https://github.com/matthew-pot/claude-note-cli).** Claude Note CLI (1.2.0 and later) works with Codex as well as Claude Code, and new features and fixes go there. This plugin will not be developed further. Please install Claude Note CLI instead.
+
 Turn an Obsidian note into a Codex session. You write an instruction in the note, press a key, and Codex's answer, its approval requests and the files it touched come back into the same note. The note keeps the whole conversation, so you can read it later, link to it, and pick the session up again.
 
-> **Status:** development version (0.4.2). Tested on Linux with Codex CLI 0.172.0. macOS and Windows are not yet tested; see [Limitations](#limitations).
+> **Status:** final version (0.4.3), no longer developed. The plugin itself is the same as 0.4.2. Tested on Linux with Codex CLI 0.172.0. macOS and Windows are not yet tested; see [Limitations](#limitations).
 
 > **Not affiliated with OpenAI.** This is an independent plugin. "OpenAI" and "Codex" are trademarks of OpenAI. The plugin starts the Codex CLI that you install yourself; it does not include or redistribute any OpenAI software.
 
